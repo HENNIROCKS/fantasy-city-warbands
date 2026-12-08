@@ -27,18 +27,20 @@ The data is kept in the shape of the Warband Deck's hand-kept ruleset and follow
 
 ## Black Death City
 
-Transcribed from the Playtest v1.11, where the Fighters List, the scrolls, the Armoury lists and the tables do not always agree.
+Transcribed from the Playtest v1.20, where the Fighters List, the scrolls, the Armoury lists and the tables do not always agree.
 
 - [ ] Wargear is named as the Armoury list names it: Lantern/Torch (item page: Torchlight/Lantern)
 - [ ] Rotling: its Demonic Rot Strike has Rend –, as its scroll prints it, where the Cloister's melee table prints -1
-- [ ] Rotling: as a Beast and a Demon, it rolls on the Beast Injury Table, as the Playtest v1.03 named it, where v1.11 names both tables (p. 149)
-- [ ] Relics: named and numbered as their entries print them – 21–22 Ring of Roses, which the Relics table leaves out, and 46 Iron Ward, which it calls Talisman of Protection (pp. 163–165)
-- [ ] Relics count in the warband rating at their price, as step seven says (p. 156), where the Relics page says they do not (p. 163)
-- [ ] Barrow Lord and Barrow Champion: as Skeletons, they roll on the Skeleton & Thrall Injury Table, as printed, though they earn experience as no Thrall does (p. 149)
+- [ ] Rotling: as a Beast and a Demon, it rolls on the Beast Injury Table, as the Playtest v1.03 named it, where v1.20 names both tables (p. 173)
+- [ ] Relics: named and numbered as their entries print them – 21–22 Ring of Roses, which the Relics table leaves out, and 46 Iron Ward, which it calls Talisman of Protection (pp. 187–189)
+- [ ] Relics count in the warband rating at their price, as step seven says (p. 180), where the Relics page says they do not (p. 187)
+- [ ] Barrow Lord and Barrow Champion: as Skeletons, they roll on the Skeleton, Thrall & Wraith Injury Table, as printed, though they earn experience as no Thrall does (p. 173)
 - [ ] The Find: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Attacker's arrive then and the Defender's start in the 3rd round; which warband is the Attacker is decided by a roll-off the app does not take (p. 45)
 
 ### Open upstream
 
+- [ ] No Quarter: three twists say domination marks, where the scenario scores victory marks; the app shows them as printed
+- [ ] Street of Death: the Ambusher's warband has 3 battle groups, but "The other battle group starts in reserve"; the app shows it as printed
 - [ ] Blighted Cloister: Blessed Rabble has the same leader as Priesthood of Sorcerers
 - [ ] Street of Death, Heavy Downpour: the sentence on when the rain ends breaks off; the app shows it as printed
 

@@ -30,7 +30,7 @@
 		},
 		{
 			"id": "skeleton-thrall",
-			"name": "Skeleton & Thrall Injury Table",
+			"name": "Skeleton, Thrall & Wraith Injury Table",
 			"dice": "D6",
 			"keywords": ["skeleton", "thrall"],
 			"results": [

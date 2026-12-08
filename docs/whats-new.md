@@ -7,7 +7,8 @@ a cost, a rule, a new button. What is still to come is on the
 ## 8 Dec 2026
 
 - **Black Death City**
-  - First changes of the Playtest v1.20.
+  - The app follows the Playtest v1.20 (was v1.11).
+  - The Skeleton & Thrall Injury Table is now the Skeleton, Thrall & Wraith Injury Table.
   - A reinforcement roll of 1–2 is Delayed: the fighter arrives next round without a roll (was No Sight, No Sound, rolling again).
   - Thralls can hold and escape with treasure (was not).
   - Guard is reworded and now says outright that the miss cannot parry a critical hit.
