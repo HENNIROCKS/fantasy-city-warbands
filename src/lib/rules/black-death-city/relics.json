@@ -75,8 +75,8 @@
 					{ "roll": 1, "name": "Defender", "traits": ["brace"], "text": "It has the Brace weapon trait." },
 					{ "roll": 2, "name": "Smiter", "traits": ["bludgeon"], "text": "It has the Bludgeon weapon trait." },
 					{ "roll": 3, "name": "Greatblade", "traits": ["two-handed", "unwieldy"], "damage": 1, "critical": 1, "text": "It has the Two-handed and Unwieldy weapon traits. Increase the Damage and Critical Damage values by 1." },
-					{ "roll": 4, "name": "Exorcism", "rule": { "name": "Exorcism", "text": "You can re-roll attack rolls of a natural 1 for attacks that target an *Undead*." }, "text": "Exorcism: you can re-roll attack rolls of a natural 1 for attacks that target an Undead." },
-					{ "roll": 5, "name": "Demonsbane", "rule": { "name": "Demonsbane", "text": "You can re-roll attack rolls of a natural 1 for attacks that target a *Demon*." }, "text": "Demonsbane: you can re-roll attack rolls of a natural 1 for attacks that target a Demon." },
+					{ "roll": 4, "name": "Exorcism", "rule": { "name": "Exorcism", "text": "You can re-roll attack rolls of a natural 1 for attacks made with this weapon that target an *Undead*." }, "text": "Exorcism: you can re-roll attack rolls of a natural 1 for attacks made with this weapon that target an Undead." },
+					{ "roll": 5, "name": "Demonsbane", "rule": { "name": "Demonsbane", "text": "You can re-roll attack rolls of a natural 1 for attacks made with this weapon that target a *Demon*." }, "text": "Demonsbane: you can re-roll attack rolls of a natural 1 for attacks made with this weapon that target a Demon." },
 					{ "roll": 6, "name": "Martyr", "rule": { "name": "Martyr", "text": "If a fighter equipped with this weapon is taken down during a melee attack action, they are not taken down until the action ends and can continue to make attacks and parry." }, "text": "Martyr: if the bearer is taken down during a melee attack action, they are not taken down until the action ends and can continue to make attacks and parry." }
 				]
 			},
@@ -97,7 +97,7 @@
 					{ "roll": 2, "name": "Reaper", "attacks": 4, "text": "Increase the Attacks value to 4." },
 					{ "roll": 3, "name": "Greatblade", "traits": ["two-handed", "unwieldy"], "damage": 1, "critical": 1, "text": "It has the Two-handed and Unwieldy weapon traits. Increase the Damage and Critical Damage values by 1." },
 					{ "roll": 4, "name": "Blasphemy", "critical": 1, "text": "Increase the Critical Damage value by 1." },
-					{ "roll": 5, "name": "Witchslayer", "rule": { "name": "Witchslayer", "text": "You can re-roll attack rolls of a natural 1 for attacks that target a *Wizard* or *Priest*." }, "text": "Witchslayer: you can re-roll attack rolls of a natural 1 for attacks that target a Wizard or Priest." },
+					{ "roll": 5, "name": "Witchslayer", "rule": { "name": "Witchslayer", "text": "You can re-roll attack rolls of a natural 1 for attacks made with this weapon that target a *Wizard* or *Priest*." }, "text": "Witchslayer: you can re-roll attack rolls of a natural 1 for attacks made with this weapon that target a Wizard or Priest." },
 					{ "roll": 6, "name": "Soul-drinker", "rule": { "name": "Soul-drinker", "text": "Each time an attack made with this weapon scores a critical hit, the fighter equipped with this weapon heals 1 life." }, "text": "Soul-drinker: each time an attack made with this weapon scores a critical hit, the bearer heals 1 life." }
 				]
 			}

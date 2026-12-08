@@ -27,7 +27,7 @@
 	{
 		"id": "guard",
 		"name": "Guard",
-		"text": "When a fighter makes a parry, instead of using a hit they can use a missed attack roll from this weapon. They can do this once each melee attack."
+		"text": "Each time this weapon is used to make a melee attack, 1 miss from this weapon can be used to parry a hit (but not a critical hit)."
 	},
 	{
 		"id": "heavy",

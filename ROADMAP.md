@@ -35,6 +35,9 @@
 - [x] ⚔️ Necropolis' battle: who is fielded within the Deployment Limit, the ten Victory Conditions with the Environments and the Dread Omens
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
+- [ ] 📚 Black Death City Playtest v1.20: Burn the Witch, Rumours of Relics and the 2d6 scenario table
+- [ ] 📚 Black Death City's Nachtwraiths
+- [ ] 📚 Black Death City's second skill table for each faction
 
 ## Ideas
 
@@ -46,3 +49,5 @@ Nothing promised, nothing planned.
 - 🎨 Keep the screen awake, or make it easy to jump back to where you were – both just soften the screen going dark
 - 📄 Photos in the JSON export beside the warband, their crop kept, the file's version unchanged
 - 📦 Ready-to-go warbands for each game, to start playing at once and tweak later
+- 📈 Black Death City: turn a Skeleton Warrior into a Skeleton Guard in the aftermath
+- 📈 Black Death City: count the stronghold upgrades’ tallies on the warband card

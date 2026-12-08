@@ -20,7 +20,7 @@
 		{ "id": "herbalists-garden", "name": "Herbalist's Garden", "gives": [{ "wargear": "healing-tonic", "count": 1 }], "rules": [{ "name": "Medicinal Remedies", "text": "In step six of the aftermath sequence, you receive 1 Healing Tonic." }] },
 		{ "id": "ritual-chamber", "name": "Ritual Chamber", "rules": [{ "name": "Unholy Pacts", "text": "In step 3 of the aftermath sequence you can pick 1 friendly Demon to earn d6 bonus experience." }] },
 		{ "id": "bell-tower", "name": "Bell Tower", "rules": [{ "name": "The Bell Tolls", "text": "Once per battle, when you activate your Leader, you can say the Bell Tower tolls. If you do so, friendly fighters gain the Unshakeable rule until the end of the round: this fighter ignores the Fear special rule and all rules that would make them scatter (eg. the Scare weapon trait)." }] },
-		{ "id": "flykeeper", "name": "Flykeeper", "rules": [{ "name": "Hive-spawn", "text": "In step 6 of the aftermath sequence, you can roll a dice. On a 5+, you can recruit 1 Bloat Fly to your warband for 0 silver." }] },
+		{ "id": "flykeeper", "name": "Flykeeper", "rules": [{ "name": "Hive-spawn", "text": "Keep a hive tally on your warband roster. In step 6 of the aftermath sequence roll a dice and add it to the tally. Then, if the tally is 7 or more, you can recruit 1 Bloat Fly to your warband for 0 silver and reset the tally to zero." }] },
 		{ "id": "alms-box", "name": "Alms Box", "rules": [{ "name": "Congregation Collection", "text": "When you collect income from your stronghold, if you lost the battle, you receive an additional 3d6 silver." }] }
 	]
 }

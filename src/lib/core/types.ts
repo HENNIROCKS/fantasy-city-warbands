@@ -687,6 +687,8 @@ export interface StrongholdUpgrade {
 	id: string;
 	name: string;
 	rules: Rule[];
+	/** No longer offered; a warband that has it keeps it and its rules. */
+	retired?: true;
 	gives?: { wargear: string; count: number }[];
 }
 

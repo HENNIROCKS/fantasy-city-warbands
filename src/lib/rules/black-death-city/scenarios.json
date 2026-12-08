@@ -4,7 +4,7 @@
 	"reinforcements": {
 		"roll": "d6",
 		"results": [
-			{ "roll": "1–2", "label": "No Sight, No Sound", "arrives": false, "text": "The fighter does not arrive this round. Make another reinforcement roll for them next round." },
+			{ "roll": "1–2", "label": "Delayed", "arrives": false, "text": "The fighter does not arrive this round. They automatically arrive next round using the 'Arrival' result below." },
 			{ "roll": "3–5", "label": "Arrival", "arrives": true, "text": "Set up the fighter within 3\" horizontally of a battlefield edge connected to their entry point and more than 6\" from all enemy fighters." },
 			{ "roll": "6", "label": "Outflank", "arrives": true, "text": "Set up the fighter anywhere on the battlefield wholly within 3\" of a battlefield edge more than 6\" from all enemy fighters." }
 		]
@@ -34,7 +34,7 @@
 				{ "roll": 1, "name": "A Brewing Storm", "text": "Dark clouds gather in the skies above, telling of coming rains.\nFrom the **2nd round** onwards, at the start of each round, one of the players rolls a dice. On a 1-4, the rain hasn’t started yet. On a 5+, the rain begins and no more rain rolls are made this battle.\nOnce the rain begins:\n- Fighters can only see for 12\". Other fighters and points on the battlefield, are not visible to a fighter while they are more than 12\" away.\n- Subtract 1 from **misfire rolls**, (to a minimum of 1)." },
 				{ "roll": 2, "name": "Battle for the Tower", "text": "A vantage point lies at the centre of this district. An old tower that can be used to scout out the surrounding area.\nWhen setting up the battlefield, place a tower terrain feature in the centre.\nWhile a warband has any *Leaders* or *Champions* wholly within 6\" horizontally of the centre of the battlefield, they can automatically pass their flee test. In addition, if a warband scores victory marks for 'Hold the Centre', they score 3 victory marks instead of d3.\nThe winner of the battle can use the tower to scout the nearby city. To represent this, the winner of the battle gains 1 **exploration re-roll** in the aftermath sequence." },
 				{ "roll": 3, "name": "Encircle", "text": "Both warbands are attempting to surround the other and catch them in a deadly trap.\nWhen making reinforcement rolls, rolls of 5 are 'Outflank' instead of 'Arrival'.", "groups": { "reinforcements": { "roll": "d6", "results": [
-					{ "roll": "1–2", "label": "No Sight, No Sound", "arrives": false, "text": "The fighter does not arrive this round. Make another reinforcement roll for them next round." },
+					{ "roll": "1–2", "label": "Delayed", "arrives": false, "text": "The fighter does not arrive this round. They automatically arrive next round using the 'Arrival' result below." },
 					{ "roll": "3–4", "label": "Arrival", "arrives": true, "text": "Set up the fighter within 3\" horizontally of a battlefield edge connected to their entry point and more than 6\" from all enemy fighters." },
 					{ "roll": "5–6", "label": "Outflank", "arrives": true, "text": "Set up the fighter anywhere on the battlefield wholly within 3\" of a battlefield edge more than 6\" from all enemy fighters." }
 				] } } },
@@ -51,8 +51,8 @@
 			"score": { "label": "Victory marks", "ends": 4 },
 			"marks": [
 				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true },
-				{ "key": "treasure", "label": "Holding treasure", "except": ["beast", "thrall"], "lasts": "battle", "dropsOnOut": true },
-				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast", "thrall"], "lasts": "battle", "off": true, "clears": ["treasure"] }
+				{ "key": "treasure", "label": "Holding treasure", "except": ["beast"], "lasts": "battle", "dropsOnOut": true },
+				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast"], "lasts": "battle", "off": true, "clears": ["treasure"] }
 			],
 			"groups": { "count": 3, "arrives": 2 },
 			"intro": "There are rumours abound of treasure hidden amidst a ruined district of the city, and now two rival warbands race to be the first to claim it.",
@@ -69,7 +69,7 @@
 			"twists": [
 				{ "roll": 1, "name": "Cursed Coin", "text": "At the end of a fighter’s activation, if they are holding treasure they must pass a Willpower test else suffer 1 damage (they do not test to see if they drop the treasure after suffering this damage).\n*Demon* and *Undead* fighters are not affected." },
 				{ "roll": 2, "name": "False Riches", "text": "Players alternate setting up treasure tokens until there are 5 placed on the battlefield instead of 3.\nFor each treasure token, the first time a fighter moves within 3\" of it, a dice is rolled. On a 1-2, the treasure token is found to be worthless and is removed from play." },
-				{ "roll": 3, "name": "Thieves in the Dark", "text": "The battle takes place in the dead of night. Fighters can only see for 9\". Other fighters and points on the battlefield, are not visible to a fighter while they are more than 9\" away." },
+				{ "roll": 3, "name": "Thieves in the Night", "text": "The battle takes place in the dead of night. Fighters can only see for 9\". Other fighters and points on the battlefield, are not visible to a fighter while they are more than 9\" away." },
 				{ "roll": 4, "name": "Beggar’s Desperation", "text": "Add 1 to attack rolls for melee attacks made by fighters while they do not hold treasure and are engaged in melee with an enemy fighter that does." },
 				{ "roll": 5, "name": "Saint Trickster’s Game", "text": "A mischievous spirit lingers in this place. The wind echoes with laughing mockery.\nInstead of placing treasure tokens on the battlefield before the battle begins, only 1 is placed, by the underdog, within 3\" of the centre of the battlefield.\nWhen this treasure token is picked up for the first time, another treasure token is also placed on the battlefield, scattered 3d6\" from the centre.\nWhen this new treasure token is picked up, the sequence is repeated. In total, 5 treasure tokens can be placed." },
 				{ "roll": 6, "name": "Upturned Wagon", "text": "A wagon travelling through the City was ambushed at dawn. The only sign of the driver and horses is a grisly trail of blood. The contents of the wagon have spilled out onto the road.\nIf the players have a suitable terrain feature in their collection, place a wagon at the centre of the battlefield.\nInstead of the players placing 3 treasure tokens, the underdog places 6 treasure tokens, each within 3\" of the centre and more than 1\" from all other treasure tokens." }
@@ -112,8 +112,8 @@
 			"score": { "label": "Victory marks", "ends": 8 },
 			"marks": [
 				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true },
-				{ "key": "treasure", "label": "Holding treasure", "except": ["beast", "thrall"], "lasts": "battle", "dropsOnOut": true },
-				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast", "thrall"], "lasts": "battle", "off": true, "clears": ["treasure"] }
+				{ "key": "treasure", "label": "Holding treasure", "except": ["beast"], "lasts": "battle", "dropsOnOut": true },
+				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast"], "lasts": "battle", "off": true, "clears": ["treasure"] }
 			],
 			"groups": { "count": 3, "arrives": 3 },
 			"intro": "Here lies once hallowed ground. A chapel dedicated to one of the city’s many saints. Now destroyed and its roof caved in. It may have been stripped of all its treasures long ago, but the only way to find out is to first venture inside.",
@@ -142,17 +142,17 @@
 			"score": { "label": "Victory marks", "ends": 4 },
 			"marks": [
 				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true },
-				{ "key": "treasure", "label": "Holding treasure", "except": ["beast", "thrall"], "lasts": "battle", "dropsOnOut": true },
-				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast", "thrall"], "lasts": "battle", "off": true, "clears": ["treasure"] }
+				{ "key": "treasure", "label": "Holding treasure", "except": ["beast"], "lasts": "battle", "dropsOnOut": true },
+				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast"], "lasts": "battle", "off": true, "clears": ["treasure"] }
 			],
 			"groups": { "count": 2, "arrives": 2 },
 			"intro": "A band of fighters have discovered a stash of treasure hidden in a ruined holding, now they must defend it from their rivals and hold out until their allies arrive.",
 			"sections": [
 				{ "phase": "before", "name": "Attacker & Defender", "text": "The players roll off, the winner is the **Attacker**, the loser is the **Defender**. Roll again in the case of a tie." },
-				{ "phase": "before", "name": "The Battlefield", "text": "The players set up the battlefield with a **holding** at the centre. The holding is an area 8\" by 8\" denoted with four corner ruins or other suitable terrain features.\nOutside the holding should consist of narrow streets and ruined buildings." },
-				{ "phase": "before", "name": "Treasure", "text": "The Defender places 5 treasure tokens within 3\" of the centre of the holding." },
+				{ "phase": "before", "name": "The Battlefield", "text": "The players set up the battlefield with a **ruined holding** at the centre. The ruined holding is an area 8\" by 8\" denoted with four corner ruins or other suitable terrain features.\nBeyond the ruined holding should consist of narrow streets and ruined buildings." },
+				{ "phase": "before", "name": "Treasure", "text": "The Defender places 5 treasure tokens within 3\" of the centre of the ruined holding." },
 				{ "phase": "before", "name": "Battle Groups", "text": "Each warband is divided into **2 battle groups**." },
-				{ "phase": "before", "name": "Deployment", "text": "The Attacker picks 1 of the entry points to be theirs. That player then randomly picks one of their battle groups and sets up the fighters from it wholly within **6\" horizontally** of their entry point.\nThe diagonally opposite entry point is the Defender's.\nThe Defender randomly picks one of their battle groups and sets up fighters from it wholly within **3\" horizontally** of the holding.\nThe other battle groups start in reserve." },
+				{ "phase": "before", "name": "Deployment", "text": "The Attacker picks 1 of the entry points to be theirs. That player then randomly picks one of their battle groups and sets up the fighters from it wholly within **6\" horizontally** of their entry point.\nThe diagonally opposite entry point is the Defender's.\nThe Defender randomly picks one of their battle groups and sets up fighters from it wholly within **3\" horizontally** of the ruined holding.\nThe other battle groups start in reserve." },
 				{ "phase": "during", "name": "Arriving Reinforcements", "text": "The Attacker's reinforcements begin arriving from the start of the **2nd round**. The Defender’s reinforcements begin arriving from the start of the **3rd round**." },
 				{ "phase": "during", "name": "Picking up Treasure", "text": "Fighters in the Defender’s warband cannot pick up treasure until the 3rd round." },
 				{ "phase": "during", "name": "Winning the Battle", "text": "**Claim Treasure:** At the end of each round, if 1 warband holds more treasure (including fighters who have escaped with treasure), they score **1 victory mark**.\nAt the end of any round, if a warband has 4 or more victory marks, the battle ends and they win.\nOtherwise, the battle ends when a warband flees, the opposing warband wins." },
@@ -163,8 +163,8 @@
 				{ "roll": 1, "name": "On Fire", "text": "A fire has started in the holding that threatens to grow rapidly.\nThe fire is *smouldering* to begin with and has no effect. From the **3rd round** onwards, a dice is rolled at the start of each round. On a 4+, the fire becomes a *blaze*. If the fire is already a blaze, it becomes an *inferno* (and no more dice are rolled for it that battle).\n**Blaze:** Each time a fighter finishes a move where they passed within the holding, they suffer d3 damage.\n**Inferno:** In addition to the ‘blaze’ effect, at the end of each round, roll a dice for each treasure token within the holding. On a 4+ it is destroyed and removed from the battlefield." },
 				{ "roll": 2, "name": "Defiant Stand", "text": "The Defender’s warband does not take flee tests this battle." },
 				{ "roll": 3, "name": "Barricaded Holdout", "text": "When setting up the battlefield, keep 3 wall pieces, each no longer than 5\", to one side.\nWhen the Defender sets up fighters in Deployment, they can roll a d3 and place that many of the wall sections on the edge of the holding." },
-				{ "roll": 4, "name": "Delayed Arrival", "text": "When making reinforcement rolls, rolls of 3 are 'No Sight, No Sound' instead of 'Arrival'.", "groups": { "reinforcements": { "roll": "d6", "results": [
-					{ "roll": "1–3", "label": "No Sight, No Sound", "arrives": false, "text": "The fighter does not arrive this round. Make another reinforcement roll for them next round." },
+				{ "roll": 4, "name": "Stragglers", "text": "When making reinforcement rolls, rolls of 3 are 'Delayed' instead of 'Arrival'.", "groups": { "reinforcements": { "roll": "d6", "results": [
+					{ "roll": "1–3", "label": "Delayed", "arrives": false, "text": "The fighter does not arrive this round. They automatically arrive next round using the 'Arrival' result below." },
 					{ "roll": "4–5", "label": "Arrival", "arrives": true, "text": "Set up the fighter within 3\" horizontally of a battlefield edge connected to their entry point and more than 6\" from all enemy fighters." },
 					{ "roll": "6", "label": "Outflank", "arrives": true, "text": "Set up the fighter anywhere on the battlefield wholly within 3\" of a battlefield edge more than 6\" from all enemy fighters." }
 				] } } },
@@ -218,8 +218,8 @@
 			"score": { "label": "Victory marks", "ends": 8 },
 			"marks": [
 				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true },
-				{ "key": "treasure", "label": "Holding treasure", "except": ["beast", "thrall"], "lasts": "battle", "dropsOnOut": true },
-				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast", "thrall"], "lasts": "battle", "off": true, "clears": ["treasure"] }
+				{ "key": "treasure", "label": "Holding treasure", "except": ["beast"], "lasts": "battle", "dropsOnOut": true },
+				{ "key": "escaped", "label": "Escaped with treasure", "except": ["beast"], "lasts": "battle", "off": true, "clears": ["treasure"] }
 			],
 			"groups": { "count": 3, "arrives": 2 },
 			"intro": "Your warband has discovered a ruined estate. Its halls and chambers may still hold valuable treasures within, but to lay claim, you must first drive off any rivals.",

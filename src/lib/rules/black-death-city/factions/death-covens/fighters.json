@@ -165,10 +165,10 @@
 		"description": "“Yes, m'lord?”",
 		"cost": 45,
 		"starting_experience": "20+d6",
-		"limit": { "min": 0, "max": 3 },
+		"limit": { "min": 0, "max": 1 },
 		"keywords": ["henchman", "demi-human"],
 		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 6, "initiative": 3, "willpower": 3, "life": 4 },
-		"abilities": [],
+		"abilities": ["masters-bidding"],
 		"wargear_lists": ["main"],
 		"gear": []
 	},
@@ -180,7 +180,7 @@
 		"limit": { "min": 0, "max": null },
 		"keywords": ["henchman", "undead", "skeleton", "thrall"],
 		"profile": { "move": 4, "blade": 4, "bow": 4, "armour": 6, "initiative": 3, "willpower": 2, "life": 4 },
-		"abilities": ["unshakeable"],
+		"abilities": ["unshakeable", "hollow-existence"],
 		"wargear_lists": ["main", "skeleton-warrior"],
 		"gear": []
 	},
@@ -192,7 +192,7 @@
 		"limit": { "min": 0, "max": null },
 		"keywords": ["henchman", "undead", "zombie", "thrall"],
 		"profile": { "move": 4, "blade": 5, "bow": 6, "armour": 6, "initiative": 1, "willpower": 2, "life": 4 },
-		"abilities": ["unshakeable"],
+		"abilities": ["unshakeable", "hollow-existence"],
 		"wargear_lists": [],
 		"gear": ["zombie-bite"]
 	},
@@ -204,7 +204,7 @@
 		"limit": { "min": 0, "max": null },
 		"keywords": ["brute", "undead", "zombie", "thrall"],
 		"profile": { "move": 4, "blade": 4, "bow": 6, "armour": 6, "initiative": 1, "willpower": 2, "life": 8 },
-		"abilities": ["unshakeable"],
+		"abilities": ["unshakeable", "hollow-existence"],
 		"wargear_lists": ["zombie-ogre"],
 		"gear": []
 	},
@@ -216,7 +216,7 @@
 		"limit": { "min": 0, "max": null },
 		"keywords": ["brute", "undead", "gargoyle", "thrall", "fly"],
 		"profile": { "move": 6, "blade": 3, "bow": 6, "armour": 6, "initiative": 3, "willpower": 3, "life": 8 },
-		"abilities": ["unshakeable"],
+		"abilities": ["unshakeable", "hollow-existence"],
 		"wargear_lists": [],
 		"gear": ["stone-talons"]
 	},

@@ -35,9 +35,9 @@ the other side of the scenario's rules.
 **Reinforcements.** From the round the scenario names, **Battle →
 Reinforcements** lists the fighters in reserve by group. Roll for each fighter
 of the group you choose, as the scenario says, and tap what the dice show; the
-fighter comes onto the field. A fighter that does not arrive stays in the list
-for next round. Where a twist lets a group arrive without a roll, tap the
-group.
+fighter comes onto the field. A fighter that does not arrive stays in the list.
+A *Delayed* fighter arrives next round without a roll: tap **Arrival** then.
+Where a twist lets a group arrive without a roll, tap the group.
 
 **Damage.** Under a fighter's card, **−** takes one point of life and **+**
 gives it back. With one point left the card says *Bloodied*. At none the
@@ -58,7 +58,7 @@ count your marks and your opponent's. Once a warband has enough and the score is
 battle**.
 
 **Treasure.** In the scenarios with treasure, **State** offers *Holding
-treasure* and *Escaped with treasure* – not for beasts and thralls. A fighter
+treasure* and *Escaped with treasure* – not for beasts. A fighter
 taken out of action drops what it holds, and a fighter out of action can be marked with neither. A fighter marked as escaped no longer holds the treasure. The dice for dropping it, for fleeing
 with it and for the cursed coin stay on the table. An escaped fighter no longer
 has to act. Where the warband that holds more treasure at the end of a round,

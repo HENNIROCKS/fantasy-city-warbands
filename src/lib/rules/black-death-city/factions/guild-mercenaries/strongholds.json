@@ -20,9 +20,9 @@
 	"upgrades": [
 		{ "id": "prayer-room", "name": "Prayer Room", "rules": [{ "name": "Communion with the Saints", "text": "Your warband can include 0-2 Guild Clerics. In addition, each battle, you can ignore the first miscast by a friendly Priest." }] },
 		{ "id": "apothecary", "name": "Apothecary", "gives": [{ "wargear": "healing-tonic", "count": 1 }], "rules": [{ "name": "The Apothecary's Potion", "text": "In step six of the aftermath sequence, you receive 1 Healing Tonic." }] },
-		{ "id": "kennels", "name": "Kennels", "rules": [{ "name": "Raised Canine", "text": "In step 6 of the aftermath sequence, you can roll a dice. On a 5+, you can recruit 1 Hunting Dog to your warband for 0 silver." }] },
+		{ "id": "kennels", "name": "Kennels", "rules": [{ "name": "Raised Canines", "text": "Keep a kennels tally on your warband roster. In step 6 of the aftermath sequence roll a dice and add it to the tally. Then, if the tally is 5 or more, you can recruit 1 Hunting Dog to your warband for 0 silver and reset the tally to zero." }] },
 		{ "id": "gunsmiths-workshop", "name": "Gunsmith's Workshop", "rules": [{ "name": "Maintained Firearms", "text": "Each battle, you can ignore the first misfire by a friendly fighter." }] },
 		{ "id": "chirurgeons-practice", "name": "Chirurgeon's Practice", "rules": [{ "name": "Tend the Wounded", "text": "If your warband includes a Plague Doctor, they can use their 'Sawbones' special rule twice each aftermath sequence." }] },
-		{ "id": "armourer", "name": "Armourer", "rules": [{ "name": "Heavy Infantry", "text": "Up to 3 Henchman in your warband can be equipped with Full-plate Armour." }] }
+		{ "id": "armourer", "name": "Armourer", "rules": [{ "name": "Heavy Infantry", "text": "Up to 3 Henchman in your warband can be equipped with Full-plate Armour. In addition, keep an armourer tally on your warband roster. In step 6 of the aftermath sequence roll a dice and add it to the tally. Then, if the tally is 10 or more, you can add a set of Full-plate armour to your stash and reset the tally to zero." }] }
 	]
 }

@@ -77,7 +77,7 @@
 		"abilities": ["darkcloven-magic", "ram-horns"],
 		"prepares": ["blessed-maggots", "rot"],
 		"wargear_lists": ["practitioner", "practitioner-items"],
-		"gear": []
+		"gear": ["ram-horns"]
 	},
 	{
 		"id": "demonic-rot-herald",
@@ -133,7 +133,7 @@
 		"profile": { "move": 5, "blade": 4, "bow": 5, "armour": 6, "initiative": 3, "willpower": 3, "life": 4 },
 		"abilities": ["ram-horns"],
 		"wargear_lists": ["main"],
-		"gear": []
+		"gear": ["ram-horns"]
 	},
 	{
 		"id": "rot-demon",

@@ -134,7 +134,7 @@ export const game: GameSystem = {
 		},
 		modifiers: [],
 		marked: null,
-		/* Thralls and Beasts never earn experience (p. 150). */
+		/* Beasts never earn experience, nor Thralls, whose Hollow Existence says so (p. 150). */
 		excluded: ['thrall', 'beast'],
 		gainLevels: (fighter) => fighter,
 		explore: blackDeathCityExplore(exploreRules)
@@ -304,6 +304,8 @@ interface RawLore {
 interface RawWargear extends Omit<Wargear, 'rules'> {
 	traits?: string[];
 	held?: boolean;
+	/** A weapon the fighter attacks with beside any others, such as Ram Horns: it fills no slot. */
+	free?: boolean;
 }
 
 const trait = new Map(weaponTraits.map((t) => [t.id, t]));
@@ -324,7 +326,7 @@ function traitRule(id: string): Rule[] {
  * `adjust` gives the card. Full-Plate goes with no two-handed ranged weapon
  * but a Brace of Pistols.
  * Wargear the scroll says the fighter is equipped with fills its slot too: the
- * Rat-Mutant's claw is one of its two melee weapons.
+ * Rat-Mutant's claw is one of its two melee weapons. A `free` one fills none.
  */
 
 const SLOTS = { melee: 2, ranged: 1, armour: 1, item: 2 } as const;
@@ -359,7 +361,7 @@ const HELD_MESSAGE = 'A fighter cannot be equipped with a Held Item and a two-ha
 /** Why the fighter cannot take `w` beside what it already holds, or null when it can. */
 function refuse(held: RawWargear[], w: RawWargear): { message: string; short: string } | null {
 	const slot = slotOf(w);
-	if (held.filter((h) => slotOf(h) === slot).length >= SLOTS[slot]) {
+	if (held.filter((h) => !h.free && slotOf(h) === slot).length >= SLOTS[slot]) {
 		const message =
 			slot === 'melee' ? 'A fighter carries up to 2 melee weapons, Held Items included'
 			: slot === 'ranged' ? 'A fighter carries 1 ranged weapon'

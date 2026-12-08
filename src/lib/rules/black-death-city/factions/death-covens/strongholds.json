@@ -17,10 +17,10 @@
 	],
 	"upgrades": [
 		{ "id": "blackrose-orchard", "name": "Blackrose Orchard", "rules": [{ "name": "Dark Harvest", "text": "In step six of the aftermath sequence, roll a dice. On a 5+, you receive 1 Blackrose Balm." }] },
-		{ "id": "ossuary", "name": "Ossuary", "rules": [{ "name": "Ossified Remains", "text": "Reduce the cost of recruiting Skeleton fighters to your warband by 10 silver." }] },
+		{ "id": "ossuary", "name": "Ossuary", "rules": [{ "name": "Skeleton Guard", "text": "In step 6 of the aftermath sequence, you can pick 1 friendly Skeleton Warrior to become a Skeleton Guard. Your warband can have up to 3 Skeleton Guards at any time. Skeleton Guards have the following profile: Move 4\", Blade 3+, Bow 4+, Armour 6+, Initiative 3, Willpower 3, Life 5." }] },
 		{ "id": "exhumed-crypt", "name": "Exhumed Crypt", "rules": [{ "name": "Treasure of the Crypt", "text": "When this upgrade is picked, you can roll once on the Relics table." }] },
 		{ "id": "household-poisoner", "name": "Household Poisoner", "gives": [{ "wargear": "vial-of-poison", "count": 1 }], "rules": [{ "name": "A Night's Work", "text": "In step six of the aftermath sequence, you receive 1 Vial of Poison." }] },
-		{ "id": "gargoyles-tower", "name": "Gargoyle's Tower", "rules": [{ "name": "Circle the Skies Above", "text": "If a friendly Gargoyle starts the battle in reserve, instead of making a reinforcement roll for them, you can say they are circling the skies above. If you do so, they arrive in the Start of Round step of the next round, before any reinforcement rolls are made. They can be set up anywhere on the battlefield more than 9\" away from all enemy fighters." }] },
+		{ "id": "gargoyles-tower", "name": "Gargoyle's Tower", "rules": [{ "name": "Circle the Skies Above", "text": "If a friendly Gargoyle starts the battle in reserve, instead of making a reinforcement roll for them, they can circle the skies above. If they do so, they arrive in the Start of Round step of the next round, before any reinforcement rolls are made. They can be set up anywhere on the battlefield more than 9\" away from all enemy fighters." }] },
 		{ "id": "necromancers-mausoleum", "name": "Necromancer's Mausoleum", "rules": [{ "name": "Nexus of Dark Magic", "text": "Each battle, you can ignore the first miscast by a friendly Wizard." }] }
 	]
 }

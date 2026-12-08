@@ -4,6 +4,33 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 8 Dec 2026
+
+- **Black Death City**
+  - First changes of the Playtest v1.20.
+  - A reinforcement roll of 1–2 is Delayed: the fighter arrives next round without a roll (was No Sight, No Sound, rolling again).
+  - Thralls can hold and escape with treasure (was not).
+  - Guard is reworded and now says outright that the miss cannot parry a critical hit.
+  - The Find: the twist Delayed Arrival is now Stragglers. Glimmers in the Dark: the twist Thieves in the Dark is now Thieves in the Night.
+  - Exorcism, Demonsbane and Witchslayer re-roll only attacks made with the Legendary Blade itself.
+  - Blighted Cloister: Heavy Axe 42 silver (was 40), Sling 12 (was 14), Cloister Icon 15 (was 25).
+  - Blighted Cloister: Ram Horns are a weapon of their own, 1 attack, Rend -1, damage 1/d3, used beside any others after a charge (was 2 hits of damage 1 after a Charge Move).
+  - Blighted Cloister: the Flykeeper adds a dice to a tally and gives a Bloat Fly at 7 (was on a 5+). Rain of Filth heals friendly fighters only. A summoned Rotling stays until the end of the battle at most.
+  - Death Covens: 0-1 Manservant (was 0-3), with the new rule Master’s Bidding. Skeleton Warriors, Zombies, Zombie Ogres and Gargoyles have Hollow Existence: no experience, no off-hand attacks.
+  - Death Covens: Heavy Axe 42 silver (was 40), Ancient Banner 15 (was 25).
+  - Death Covens: the Ossuary gives Skeleton Guard, to note by hand (was Skeletons 10 silver cheaper). Mesmeric Gaze takes 1 Attack from an attacker that did not charge (was a Willpower roll-off once per battle).
+  - Death Covens: Spirit Guardian no longer ignores the Rend of Arcane weapons. The Dire Wolf’s Trackers asks for a Dire Wolf (was a Hunting Dog). A summoned Zombie or Skeleton Warrior stays until the end of the battle at most.
+  - Guild Mercenaries: Heavy Axe 42 silver (was 40), Flamethrower 70 (was 80), Guild Banner 15 (was 25), now in the Main List (was Champion List).
+  - Guild Mercenaries: new Silver Bullets for 20 silver. Witch Hunters can take the Bomb-bolt from their list too.
+  - Guild Mercenaries: Rallying Cry heals each friendly fighter within 6" by 1 (was this fighter only). Healing Essence is a critical cast on 9+ (was 10+).
+  - Guild Mercenaries: the Kennels add a dice to a tally and give a Hunting Dog at 5 (was on a 5+). The Armourer also gives Full-plate for the stash when its tally reaches 10.
+  - Verminkin: Sparkseer 125 silver (was 130), Sparkseer’s Apprentice 80 (was 85), Assassin’s Apprentice 95 (was 90) with Blade 3+ (was 4+). Engineer reaches 3" (was 1").
+  - Verminkin: the Nightfang Assassin and the Assassin’s Apprentice have Uncanny Dodge and take the Main List and a new Assassin List (was Champion List), with Ensorcelled Throwing Stars for 20 silver.
+  - Verminkin: Poison Blade 25 silver (was 20), Flame-Canister 40 (was 50), Clan Banner 15 (was 25), now in the Main List (was Champion List). The Champion List has the Cuirass.
+  - Verminkin: Smuggler’s Den can no longer be picked; a warband that has it keeps it. New upgrade Scrap-heap Armourer. The Breeding Pens use a tally of 5 (was a 5+).
+  - Verminkin: Run the Roofs sets up a fighter with an Outflank result on the roofs, more than 6" from all enemies (was up to d3 fighters at deployment, more than 9" away and near the centre).
+  - Verminkin: Stitch and Splice has a third option, Spare Organs: roll a Rat-Mutant’s injury twice and pick either result. Fighting Pits rules out bonus actions too.
+
 ## 15 Nov 2026
 
 - **Necropolis**

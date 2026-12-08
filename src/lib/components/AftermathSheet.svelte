@@ -1068,7 +1068,7 @@
 						<section>
 							<p class="note">This is the warband's battle that raises its stronghold to the {ordinal(levelUp)} level. Pick an upgrade for it.</p>
 							<div class="results-table" role="group" aria-label="Stronghold upgrade">
-								{#each holdings.upgrades(faction).filter((u) => !(warband.upgrades ?? []).includes(u.id)) as upgrade (upgrade.id)}
+								{#each holdings.upgrades(faction).filter((u) => !u.retired && !(warband.upgrades ?? []).includes(u.id)) as upgrade (upgrade.id)}
 									{@const open = seize.upgrade === upgrade.id}
 									<div class="unfold" class:open>
 										<button class="unfold-head" aria-pressed={open} onclick={() => (seize.upgrade = open ? null : upgrade.id)}>
