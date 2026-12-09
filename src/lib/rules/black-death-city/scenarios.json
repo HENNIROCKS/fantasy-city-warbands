@@ -1,5 +1,5 @@
 {
-	"roll": "d6",
+	"roll": "2d6",
 	"reserve": "reserve",
 	"reinforcements": {
 		"roll": "d6",
@@ -12,7 +12,7 @@
 	"scenarios": [
 		{
 			"id": "a-deadly-encounter",
-			"roll": 1,
+			"roll": 7,
 			"name": "A Deadly Encounter",
 			"page": 37,
 			"score": { "label": "Victory marks", "ends": 6 },
@@ -45,7 +45,7 @@
 		},
 		{
 			"id": "glimmers-in-the-dark",
-			"roll": 2,
+			"roll": 6,
 			"name": "Glimmers in the Dark",
 			"page": 39,
 			"score": { "label": "Victory marks", "ends": 4 },
@@ -77,7 +77,7 @@
 		},
 		{
 			"id": "no-quarter",
-			"roll": 3,
+			"roll": 8,
 			"name": "No Quarter",
 			"page": 41,
 			"score": { "label": "Victory marks", "ends": 8 },
@@ -106,7 +106,7 @@
 		},
 		{
 			"id": "the-chapel",
-			"roll": 4,
+			"roll": 5,
 			"name": "The Chapel",
 			"page": 43,
 			"score": { "label": "Victory marks", "ends": 8 },
@@ -136,7 +136,7 @@
 		},
 		{
 			"id": "the-find",
-			"roll": 5,
+			"roll": 9,
 			"name": "The Find",
 			"page": 45,
 			"score": { "label": "Victory marks", "ends": 4 },
@@ -174,8 +174,7 @@
 		},
 		{
 			"id": "street-of-death",
-			"roll": 6,
-			"reroll": "1–3",
+			"roll": 4,
 			"name": "Street of Death",
 			"page": 47,
 			"groups": { "count": 3, "arrives": 3, "reinforcements": { "roll": "d6", "results": [
@@ -211,8 +210,7 @@
 		},
 		{
 			"id": "ruined-halls",
-			"roll": 6,
-			"reroll": "4–6",
+			"roll": 10,
 			"name": "Ruined Halls",
 			"page": 49,
 			"score": { "label": "Victory marks", "ends": 8 },
@@ -237,6 +235,70 @@
 				{ "roll": 1, "name": "Plague Hospice", "text": "Once a place of refuge for the sick and dying, the stench of death lingers in these forsaken ruins.\nEach time a fighter searches a hall, roll on the table below:\n- **1-3 Infested with Rot:** Make a note of each fighter that finishes an activation within this hall. In step 2 of the aftermath sequence, they gain 1 level of Black Rot in addition to any other injuries they might suffer. (A fighter can only gain 1 additional level of Black Rot in this manner.)\n- **4-5 Blackrose Balm:** The searching fighter is now holding treasure. If the searching fighter cannot hold treasure, the commanding player instead places a treasure token inside the hall. This treasure token is not worth any silver. Instead, the player who claims it receives 1 Blackrose Balm.\n- **6 Blackrose Candle:** As the 'Blackrose Balm' result (see above), however the player who claims this treasure token receives 1 Blackrose Candle instead." },
 				{ "roll": 2, "name": "Alchemist’s Estate", "text": "The former workshop of a wealthy alchemist, its chambers contain strange contraptions, dangerous traps and there are rumours of a hidden vault...\nEach time a fighter searches a hall, roll on the table below:\n- **1 Poison Trap:** Each time a fighter finishes an activation within this hall (including the fighter who searched this hall), they must pass a Willpower test else they become poisoned (see the Poison weapon trait).\n- **2 Stripped Hall:** This hall cannot be controlled.\n- **3-5 Mundane Hall:** No effect.\n- **6 Hidden Vault:** At the end of each round, a player that controls this hall scores 1 additional victory mark. In addition, in step 5 of the aftermath sequence, the winner receives 2d6x5 silver.\nThere is only one Hidden Vault. Treat any further rolls of 6 on this table as 3-5 instead." },
 				{ "roll": 3, "name": "Guild Hall", "text": "Here was the seat of one of the City’s many guilds and its halls may contain valuable records and forgotten treasures.\nEach time a fighter searches a hall, roll on the table below:\n- **1 Blackpowder Storage Room:** At the end of each round, a player that controls this hall scores 1 additional victory mark. Each time a fighter in this hall makes an attack, or is targeted by an attack, with any of the following Weapon Traits; Blast, Flame, Misfire, after the attack is resolved, test to see if the blackpowder explodes. To do so, roll 2d6. On a 10+ the blackpowder explodes. If it does so, each fighter in the hall suffers d6 damage. The hall can no longer be controlled, and no more tests are made to see if the blackpowder explodes.\n- **2 Stripped Hall:** This hall cannot be controlled.\n- **3 Mundane Hall:** No effect.\n- **4-5 Treasure Chamber:** The searching fighter is now holding treasure. If the searching fighter cannot hold treasure, the commanding player instead places a treasure token inside the hall.\n- **6 Guildmaster’s Office:** At the end of each round, a player that controls this hall scores 1 additional victory mark. In addition, in step 6 of the aftermath sequence, the winner of the battle can make 1 additional roll on the Curiosity table.\nThere is only one Guildmaster’s Office. Treat any further rolls of 6 on this table as 3 instead." }
+			]
+		},
+		{
+			"id": "burn-the-witch",
+			"roll": "2–3",
+			"name": "Burn the Witch",
+			"page": 51,
+			"groups": { "count": 3, "arrives": 2 },
+			"marks": [
+				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true }
+			],
+			"intro": "From Witch Hunter trials to the blood sacrifices of dark cults, the smoke of burning pyres and the screams of the condemned oft fill the sky above the City. On this night, however, while one warband guards their pyre, another seeks to disrupt the ritual...",
+			"sections": [
+				{ "phase": "before", "name": "Disruptor & Ritualist", "text": "In this battle, one warband is the **Disruptor** and their opponent is the **Ritualist**. The underdog picks which warband is the Disruptor." },
+				{ "phase": "before", "name": "The Battlefield", "text": "In the centre of the battlefield is a town square, devoid of terrain features except for the **pyre** in its centre. Upon the pyre burns the witch.\nThe pyre should be represented by an **impassable terrain feature**. If the players have nothing suitable, a 40mm circular base can be used.\nBeyond the town square, the rest of the battlefield consists of clusters of ruined buildings and narrow, winding streets between them." },
+				{ "phase": "before", "name": "Battle Groups", "text": "Each warband is divided into **3 battle groups**.\nWhen making battle groups, the Ritualist picks 1 of their fighters to be the **Ritual Master**. This fighter must be a *Priest* or a *Wizard*, if possible. No other *Leaders* or *Champions* can be in the same battle group as the Ritual Master." },
+				{ "phase": "before", "name": "Deployment", "text": "The Ritualist sets up the fighters from the battle group that includes the Ritual Master within the town square.\nThe Disruptor then picks 1 of the entry points to be theirs. That player then randomly picks one of their battle groups and sets up the fighters from it wholly within **6\" horizontally** of their entry point.\nThe diagonally opposite entry point is the Ritualist's (used for the purposes of reinforcements).\nThe other battle groups start in reserve." },
+				{ "phase": "during", "name": "Arriving Reinforcements", "text": "The Disruptor's reinforcements begin arriving from the start of the **2nd round**. The Ritualist's reinforcements begin arriving from the start of the **3rd round**." },
+				{ "phase": "during", "name": "The Pyre Burns", "text": "The pyre has a **burn score**, which starts the battle at 0. At the end of each round, the Ritualist makes a **pyre roll** by rolling a dice. The result is added to the burn score. Once the burn score reaches 25 or more, the **witch perishes**.\nWhile the Ritual Master is within 3\" of the pyre and not engaged in melee, the Ritualist can re-roll the pyre roll." },
+				{ "phase": "during", "name": "Winning the Battle", "text": "At the end of any round, before making the pyre roll, if there are no fighters from the Ritualist's warband within 3\" of the pyre, and there are 1 or more fighters from the Disruptor's warband within 3\" of the pyre, the battle ends and the Disruptor is the winner.\nAfter the pyre roll has been made, if the witch perishes, the battle ends and the Ritualist is the winner.\nOtherwise, the battle ends when a warband flees, the opposing warband wins." },
+				{ "phase": "campaign", "name": "Rewards", "text": "The winner of the battle can pick 1 of the following rewards:\n**The Disruptor**\n**Join the Ranks:** The witch joins the warband. In step 6 of the aftermath sequence, the warband that was the disruptor can recruit a *Wizard Champion* or a *Priest Champion* for 0 silver.\n**A Chest of Silver:** The Disruptor receives 2d6×10 silver.\n**The Ritualist**\n**Cleansing Ritual:** In step 6 of the aftermath sequence, remove all levels of Black Rot from every fighter in the Ritualist's warband.\n**Favour of the Gods:** The Ritual Master gains 50 bonus experience." }
+			],
+			"twistRoll": "d6",
+			"twists": [
+				{ "roll": 1, "name": "Howling Winds", "text": "During the battle, fighters and points on the battlefield more than 12\" from the activating fighter cannot be picked as the target of ranged attack actions.\nFrom the start of the 2nd round onwards, roll a dice at the start of each round. On a 6, the wind momentarily lulls and this Twist does not apply for the round." },
+				{ "roll": 2, "name": "Blade in the Dark", "text": "During deployment, when the Ritualist sets up their fighters, they can set up 1 fighter anywhere on the battlefield, touching terrain and not within the town square. This fighter starts the battle hidden." },
+				{ "roll": 3, "name": "Pails of Water", "text": "When setting up the battlefield, a well or fountain is placed on the battlefield at a location picked by the Ritualist. It must be more than 3\" from the town square, but no more than 6\" from it.\nDuring the battle, if a fighter from the Disruptor's warband finishes a move touching this terrain feature, they can pick up a **pail of water**. Pails of water are treasure tokens that are worth no silver.\nIf a fighter holding a pail of water finishes a move within 1\" of the pyre and is not engaged in melee, they can throw the pail of water onto the fire. If they do so, the pail of water is removed and the burn score is reduced by d3 (to a minimum of 1)." },
+				{ "roll": 4, "name": "The Curious Corpse", "text": "After setting up the battlefield, a player rolls the Random Direction dice and sets up a treasure token on the battlefield floor exactly 12\" from the centre of the battlefield. If the players have a suitable miniature, a small corpse is placed next to this treasure token for decoration.\nThe treasure token is worth no silver. However, at the end of the battle, a warband that claims it can make 1 roll on the Curiosity table." },
+				{ "roll": 5, "name": "Red Moon Rises", "text": "A red moon hangs high in the sky, casting the battlefield in scarlet light and sending both warbands into a frenzy for blood. Add 1 to the Attacks values of melee weapons this battle." },
+				{ "roll": 6, "name": "The Witch Speaks", "text": "Through screams of pain, the witch begins to utter magical incantations. From the 3rd round onwards, the Disruptor rolls a dice at the start of each round. On a 6, the witch on the pyre casts a spell.\nWhen they do so, the Disruptor picks a spell lore from their faction's spell lores and randomly determines a spell from it. That spell is resolved as if it were successfully cast. Use the pyre as the position of the caster." }
+			]
+		},
+		{
+			"id": "rumours-of-relics",
+			"roll": "11–12",
+			"name": "Rumours of Relics",
+			"page": 53,
+			"score": { "label": "Victory marks", "ends": 10 },
+			"groups": { "count": 2, "arrives": 2 },
+			"marks": [
+				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true }
+			],
+			"intro": "Your warband has heard rumours of a relic housed here in the old City. As you scour the ruins for it, you learn your rivals are just a few steps behind. Seize the relic for yourself and make sure it does not fall into the hands of the enemy.",
+			"sections": [
+				{ "phase": "before", "name": "The Rumours", "text": "The underdog rolls 3 times on the Relic table and announces the results. These are the **rumours** of the Relic to be found here. The underdog has learned 1 of the rumours to be false, they pick 1 of rumours and it is removed. They label the remaining 2 rumours as the **1st rumour** and the **2nd rumour**.\nIf either rumour is the Legendary Blade, do not determine its properties until after the battle." },
+				{ "phase": "before", "name": "The Battlefield", "text": "The battlefield features 2 **vaults**. Each vault should be represented by an **impassable terrain feature**, such as a sarcophagus, mechanism or a trapdoor. If the players have nothing suitable, 40mm circular bases can be used.\nAround each vault should be placed the ruins of a larger structure.\nThe rest of the battlefield with clusters of ruined buildings and narrow winding streets between them." },
+				{ "phase": "before", "name": "Battle Groups", "text": "Each warband is divided into **2 battle groups**." },
+				{ "phase": "before", "name": "Deployment", "text": "The players roll off. The winner picks 1 of the entry points to be theirs, (note there are only 2 entry point in this scenario). That player then randomly picks one of their battle groups and sets up the fighters from it wholly within **12\" horizontally** of their entry point. The diagonally opposite entry point is their opponent’s. They do the same.\nThe other battle groups start in reserve." },
+				{ "phase": "during", "name": "Arriving Reinforcements", "text": "Reinforcements begin arriving from the start of the **2nd round**. Reinforcements cannot be set up within 12\" of a vault." },
+				{ "phase": "during", "name": "Claim the Vaults", "text": "From the **2nd round** onwards, at the end of the round, if a warband has more friendly non-*Beast* fighters within 3\" of a vault, than there are enemy non-*Beast* fighters within 3\" of it, they claim that vault.\nWhile a warband claims a vault, they do not need to make flee tests." },
+				{ "phase": "during", "name": "Opening the Vaults", "text": "After determining which warbands claim each vault, the warbands can attempt to open any vaults they claim that have not yet been opened.\nIf both players each claim a different vault yet to be opened, the underdog can attempt to open a vault first.\nTo attempt to open a vault, the commanding player rolls a dice. They add the number of friendly non-*Beast* fighters within 3\" of the vault to the roll and subract the number of enemy non-*Beast* fighter within 3\" of the vault from the roll.\nIf the result is 6 or more, the vault is **opened**. When the vault is opened, roll on the Opened Vault table. Otherwise the attempt **fails**." },
+				{ "phase": "during", "name": "Opened Vault (d6)", "text": "**1–2 Empty:** No relic is inside. If the other vault was already found to be empty, re-roll this result until you get a different result.\n**3–4 The 1st Rumour is True:** This relic of the 1st rumour is found inside. If the relic of the 1st rumour has already been found in the other vault, treat this result as 'Empty' instead.\n**5–6 The 2nd Rumour is True:** This relic of the 2nd rumour is found inside. If the relic of the 2nd rumour has already been found in the other vault, treat this result as 'Empty' instead." },
+				{ "phase": "during", "name": "Winning the Battle", "text": "From the **2nd round** onwards, after any attempts to open the vaults have been made, players score victory marks as follows:\n- **Claiming a vault that is yet to be opened:** 1 victory mark.\n- **Claiming a vault with a relic inside:** 3 victory marks.\nAt the end of any round, if a warband has 10 or more victory marks, and the score is not tied, the battle ends and the warband with the most victory marks wins.\nOtherwise, the battle ends when a warband flees, the opposing warband wins." },
+				{ "phase": "campaign", "name": "Relics", "text": "When the battle ends, each player receives any relic for a vault they claim. If a warband flees, they do not claim any vault.\nIf the battle ends and a vault is yet to be opened, the warband that claims it immediately opens it." },
+				{ "phase": "campaign", "name": "Bonus Experience", "text": "**+5 Opening a Vault.** A fighter earns 5 bonus experience if they were within 3\" of a vault their warband claimed when it was opened." }
+			],
+			"twistRoll": "d6",
+			"twists": [
+				{ "roll": 1, "name": "Dead of Night", "text": "The battle takes place in the dead of night. Fighters can only see for 9\". Other fighters and points on the battlefield, are not visible to a fighter while they are more than 9\" away." },
+				{ "roll": 2, "name": "Arcane Wards", "text": "Each time an attempt to open the vault fails, each fighter within 3\" of the vault suffers 1 damage." },
+				{ "roll": 3, "name": "Vault Keys", "text": "Keys are required to open each vault. Starting with the underdog, each player places 1 treasure token within 6\" horizontally of the centre of the battlefield. These treasure tokens are worth no silver, however, a warband cannot attempt to open a vault unless a friendly fighter carrying a treasure token is within 3\" of the vault." },
+				{ "roll": 4, "name": "First to Arrive", "text": "During deployment, the underdog can set up fighters from their battle group wholly within 12\" horizontally of their entry point instead of 6\"." },
+				{ "roll": 5, "name": "Eldritch Storm", "text": "An intense magical storm rages in the skies above. Add 1 to casting rolls this battle. In addition, each time a spell miscasts, the result is *Arcane Explosion* (do not roll on the miscast table)." },
+				{ "roll": 6, "name": "Riches Galore", "text": "Each vault has 3 treasure tokens placed within 3\" of it. The players alternate placing these treasure tokens, starting with the underdog." }
 			]
 		}
 	]

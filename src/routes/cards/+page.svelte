@@ -25,7 +25,7 @@
 	import { adjustCounter, adjustScore, allocate, hire, isWavering, nextRound, release, rollFor, settingUp, start, stateOf, toggleActivated, toggleMark, toggleWaiting, undoRound, unuseItem, useItem, type BattleState } from '$lib/core/battle';
 	import { applyAftermath, startAftermath, usedInBattle, type AftermathDraft } from '$lib/core/aftermath';
 	import { bonusBlocked, freeHireOpen, setOpponent, setTieWon, toggleBonus, underdogOf, underdogSide, type UnderdogState } from '$lib/core/underdog';
-	import { battleMarks, scenarioOf, scoreOf, setScenario, setTwist, setupValues, takesFleeTest, twistsOf } from '$lib/core/scenario';
+	import { battleMarks, byRoll, ranged, scenarioOf, scoreOf, setScenario, setTwist, setupValues, takesFleeTest, twistsOf } from '$lib/core/scenario';
 	import { applyGroups, arrive, groupRule, groupSide, groupsFor, inReserve, moveFighter, reinforcementTable, resetGroups, swapFighters, toggleStart } from '$lib/core/groups';
 	import { fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
 	import { toFragment } from '$lib/core/link';
@@ -1248,10 +1248,10 @@
 				{#if scenarios}
 					<p class="field-label" id="scenario-roll">{scenarios.label ?? 'Scenario'} · {scenarios.roll}</p>
 					<div class="mb-4 space-y-1.5" role="group" aria-labelledby="scenario-roll">
-						{#each scenarios.list as scenario (scenario.id)}
+						{#each byRoll(scenarios.list) as scenario (scenario.id)}
 							{@const on = picked?.scenario.id === scenario.id}
 							<button type="button" class="choice" aria-pressed={on} onclick={() => setBattle(setScenario(system.game, battle, on ? null : scenario.id))}>
-								<span class="inline-block w-6 font-semibold">{scenario.roll}</span>{scenario.name}{#if scenario.reroll}{' '}<span class="text-zinc-400">({scenario.reroll})</span>{/if}
+								<span class="inline-block font-semibold {ranged(scenarios.list) ? 'w-12' : 'w-6'}">{scenario.roll}</span>{scenario.name}
 							</button>
 						{/each}
 					</div>
@@ -1263,7 +1263,7 @@
 								{#each twists.list as twist (twist.roll)}
 									{@const on = picked.twist?.roll === twist.roll}
 									<button type="button" class="choice" aria-pressed={on} onclick={() => setBattle(keepGroups(setTwist(battle, on ? null : twist.roll)))}>
-										<span class="inline-block w-6 font-semibold">{twist.roll}</span>{twist.name}
+										<span class="inline-block font-semibold {ranged(scenarios.list) ? 'w-12' : 'w-6'}">{twist.roll}</span>{twist.name}
 									</button>
 								{/each}
 							</div>

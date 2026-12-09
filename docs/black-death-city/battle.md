@@ -37,7 +37,9 @@ Reinforcements** lists the fighters in reserve by group. Roll for each fighter
 of the group you choose, as the scenario says, and tap what the dice show; the
 fighter comes onto the field. A fighter that does not arrive stays in the list.
 A *Delayed* fighter arrives next round without a roll: tap **Arrival** then.
-Where a twist lets a group arrive without a roll, tap the group.
+Where a twist lets a group arrive without a roll, tap the group. In The Find
+and Burn the Witch one warband's reinforcements come a round later than the
+other's; the menu opens for both from the earlier round, so wait for yours.
 
 **Damage.** Under a fighter's card, **−** takes one point of life and **+**
 gives it back. With one point left the card says *Bloodied*. At none the
@@ -55,7 +57,7 @@ to round …** undoes it, until you tap something new.
 the warband card, and the round moves into the Battle menu. Tap the score to
 count your marks and your opponent's. Once a warband has enough and the score is not tied, it says
 *Battle ends*, and at the end of the round the Battle menu offers only **End
-battle**.
+battle**. The burn score of Burn the Witch is not counted: keep it on the table.
 
 **Treasure.** In the scenarios with treasure, **State** offers *Holding
 treasure* and *Escaped with treasure* – not for beasts. A fighter
@@ -72,7 +74,8 @@ menu asks for your roll: **2+** leads to the next round, **1** means your
 warband flees and ends the battle. To flee of your own will, or when the
 scenario is won, tap **End battle**. In Street of Death the Defender takes no
 flee test and cannot flee; once **Before the battle** says who the underdog
-is, the app asks the Defender for none.
+is, the app asks the Defender for none. In Rumours of Relics a warband that
+claims a vault takes no flee test that round; the app still asks, so tap **2+**.
 
 **Stopping.** The battle stays on your phone, even if you close the app.
 **End battle** opens the [aftermath](aftermath.md), which starts with the

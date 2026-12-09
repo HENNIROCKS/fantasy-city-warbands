@@ -353,10 +353,8 @@ export interface UnderdogBonus {
 /** A scenario a battle is fought to: what it asks before, during and after the battle, and its own twists. */
 export interface Scenario {
 	id: string;
-	/** The result on the scenario table that picks it. */
-	roll: number;
-	/** Where the table sends a result on to a second dice: `1–3`. Its place in the list is the number the rulebook gives it. */
-	reroll?: string;
+	/** The result on the scenario table that picks it: `7`, or a range as printed, `2–3`. Its place in the list is the number the rulebook gives it. */
+	roll: number | string;
 	name: string;
 	/** The page it is printed on, for questions about it. */
 	page: number;

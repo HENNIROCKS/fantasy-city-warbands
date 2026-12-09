@@ -7,6 +7,8 @@ a cost, a rule, a new button. What is still to come is on the
 ## 9 Dec 2026
 
 - **Black Death City**
+  - Two new scenarios: Burn the Witch and Rumours of Relics.
+  - The scenario is rolled on 2d6: A Deadly Encounter 7 (was 1), Glimmers in the Dark 6 (was 2), No Quarter 8 (was 3), The Chapel 5 (was 4), The Find 9 (was 5), Street of Death 4 (was 6, then 1–3), Ruined Halls 10 (was 6, then 4–6), Burn the Witch 2–3, Rumours of Relics 11–12. Before the battle lists them in the table's order.
   - Each faction has its second skill table, offered on the 6 of the advancement roll and when a fighter is recruited with a skill: Soldier’s Cunning, Tunnel Runners, Undying Lords and Blessings of Saint Rot.
   - Henchmen and Brutes are offered their faction’s second table too, except for the Death Covens (was the Veteran Skills only).
   - Blighted Cloister: a fighter with Vessel of Black Rot stops at 3 levels of Black Rot and is never killed by it.

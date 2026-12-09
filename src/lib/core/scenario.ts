@@ -22,6 +22,15 @@ export function scenarioOf(game: GameSystem, battle: BattleState | null): { scen
 	return { scenario, twist: twistsOf(game, scenario).list.find((t) => t.roll === picked.twist) ?? null };
 }
 
+/** The first number of a scenario's roll: `2` for `2–3`. */
+const firstOf = (roll: number | string) => (typeof roll === 'number' ? roll : parseInt(roll, 10));
+
+/** The scenarios in the order of the table that rolls for them, lowest result first. */
+export const byRoll = (list: Scenario[]): Scenario[] => [...list].sort((a, b) => firstOf(a.roll) - firstOf(b.roll));
+
+/** Whether a result on the table is a range, such as `11–12`, which needs a wider column than a number. */
+export const ranged = (list: Scenario[]): boolean => list.some((s) => typeof s.roll === 'string' && !/^\d+$/.test(s.roll));
+
 /** The twists a scenario is rolled for: its own, else those the game's scenarios share. */
 export function twistsOf(game: GameSystem, scenario: Scenario): { roll: string; list: Twist[] } {
 	return { roll: scenario.twistRoll ?? game.scenarios?.twistRoll ?? '', list: scenario.twists ?? game.scenarios?.twists ?? [] };
