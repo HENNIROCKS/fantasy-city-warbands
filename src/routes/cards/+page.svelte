@@ -28,6 +28,7 @@
 	import { battleMarks, byRoll, ranged, scenarioOf, scoreOf, setScenario, setTwist, setupValues, takesFleeTest, twistsOf } from '$lib/core/scenario';
 	import { applyGroups, arrive, groupRule, groupSide, groupsFor, inReserve, moveFighter, reinforcementTable, resetGroups, swapFighters, toggleStart } from '$lib/core/groups';
 	import { fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
+	import { gainsCounter } from '$lib/core/earns';
 	import { toFragment } from '$lib/core/link';
 	import { recordBattle, startBattleEnd, today, type BattleEnd } from '$lib/core/history';
 	import { deadLeaders, mayLead, takeLead } from '$lib/core/leader';
@@ -338,7 +339,8 @@
 	/**
 	 * What the back may correct of the fighter's campaign, as the game keeps it.
 	 * A counter the fighter never gains – experience for Wyrdcry's BEAST and
-	 * THRALL, Black Rot for Black Death City's Undead – is shown only where it
+	 * THRALL or under Black Death City's Hollow Existence, Black Rot for its
+	 * Undead – is shown only where it
 	 * holds some, to take down; with none left, the back has no section.
 	 */
 	function campaignOf(fighter: FighterInstance): BackCampaign | null {
@@ -347,7 +349,8 @@
 		const card = cards.find((c) => c.kind === 'fighter' && c.instanceId === fighter.instanceId);
 		const keywords = card?.kind === 'fighter' ? card.keywordIds : [];
 		/* A counter the fighter never gains, as experience for a BEAST, is shown only where it holds some, and not raised. */
-		const gains = (c: Counter) => !(c.excluded ?? game.aftermath?.excluded ?? []).some((k) => keywords.includes(k));
+		const ruleIds = card?.kind === 'fighter' ? card.ruleIds : [];
+		const gains = (c: Counter) => gainsCounter(c, game.aftermath, keywords, ruleIds);
 		const counters = game.campaign.fighter.filter((c) => gains(c) || (fighter.tally?.[c.key] ?? 0) > 0).map((c) => ({ ...c, raise: gains(c) }));
 		if (!counters.length) return null;
 		return {
@@ -675,7 +678,7 @@
 			return;
 		}
 		const fighters = cards.flatMap((c) =>
-			c.kind === 'fighter' && !c.hired ? [{ instanceId: c.instanceId, name: c.name, keywordIds: c.keywordIds, away: c.away !== null }] : []
+			c.kind === 'fighter' && !c.hired ? [{ instanceId: c.instanceId, name: c.name, keywordIds: c.keywordIds, ruleIds: c.ruleIds, away: c.away !== null }] : []
 		);
 		const hired = (battle?.hired ?? []).map((h, i) => ({
 			name: cards.find((c) => c.kind === 'fighter' && c.instanceId === h.instanceId)?.name ?? h.fighterId,

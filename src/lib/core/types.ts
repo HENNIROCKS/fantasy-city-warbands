@@ -589,6 +589,8 @@ export interface Aftermath {
 	extraMarks?: (warband: Warband, survivors: string[]) => { keyword: string; notes: string[] };
 	/** Fighters carrying one of these keywords never roll. */
 	excluded: string[];
+	/** Fighters with one of these rules, by `Rule.id`, never roll either, such as Black Death City's Hollow Existence. */
+	excludedBy?: string[];
 	/** The fighter with `levels` more. */
 	gainLevels: (fighter: FighterInstance, levels: number) => FighterInstance;
 	/** What to keep in mind while counting the shards, such as a fighter whose injury may take one, a line each. */
@@ -996,7 +998,7 @@ export interface StartRoll {
 export interface Counter {
 	key: string;
 	label: string;
-	/** Fighters carrying one of these keywords never gain it, such as Black Death City's Black Rot for the Undead; without it, the aftermath's `excluded`. */
+	/** Fighters carrying one of these keywords never gain it, such as Black Death City's Black Rot for the Undead; without it, the aftermath's `excluded` and `excludedBy`. */
 	excluded?: string[];
 }
 
@@ -1011,6 +1013,8 @@ export interface UniversalRule {
 
 /** A rule as the card prints it: `[Triple] Running Death`, the type only where the game names one. */
 export interface Rule {
+	/** The id the game's data gives it, where something asks for the rule by id, such as the aftermath's `excludedBy`. */
+	id?: string;
 	name: string;
 	text: string;
 	type?: string;

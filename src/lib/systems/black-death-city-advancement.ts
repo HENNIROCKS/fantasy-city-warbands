@@ -4,11 +4,12 @@
  * brings an advancement roll, spent on the back of its card. The d6 is tapped
  * first, then only what it gives can be picked: Initiative or Willpower, Move,
  * Life, Blade or Bow, or – Fated – a skill, a signature spell or any of those.
- * Thralls and Beasts never gain ranks.
+ * Beasts and fighters with Hollow Existence never gain ranks.
  */
 
 import type { Advance, AdvanceEffects, Advancement, Faction, Fighter, FighterInstance, LevelOffer, LevelRule, OpenLevel, StatDef, Warband } from '$lib/core/types';
 
+import { neverEarns } from '$lib/core/earns';
 import ranks from '$lib/rules/black-death-city/ranks.json';
 
 /**
@@ -52,7 +53,8 @@ const ROLL: NonNullable<LevelOffer['roll']> = {
 const TARGETS = ['blade', 'bow'];
 const BEST = 2;
 
-const NEVER = ['thrall', 'beast'];
+/** Who never earns experience, so never gains a level: Beasts (p. 174), and any fighter with Hollow Existence (pp. 118, 159). */
+export const NEVER_EARN = { keywords: ['beast'], rules: ['hollow-existence'] };
 
 interface Deps {
 	/** The game's characteristics, read when a level is offered. */
@@ -65,7 +67,8 @@ export function blackDeathCityAdvancement({ stats, skills }: Deps): Advancement 
 	const spentLevels = (instance: FighterInstance) => new Set((instance.advances ?? []).filter((a) => a.level > 0).map((a) => a.level));
 
 	function open(instance: FighterInstance, fighter: Fighter): OpenLevel[] {
-		if (NEVER.some((k) => fighter.keywords.includes(k)) || instance.fromRank === undefined) return [];
+		const ruleIds = fighter.rules.flatMap((r) => (r.id ? [r.id] : []));
+		if (neverEarns({ excluded: NEVER_EARN.keywords, excludedBy: NEVER_EARN.rules }, fighter.keywords, ruleIds) || instance.fromRank === undefined) return [];
 		const now = rankOf(instance.tally?.experience ?? 0);
 		const spent = spentLevels(instance);
 		const levels: OpenLevel[] = [];

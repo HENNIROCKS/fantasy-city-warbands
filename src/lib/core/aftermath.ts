@@ -17,6 +17,7 @@ import { LEADER, activeEffects, recruitCost } from './effects';
 import { encountersOf, findsOf, hasEffect, noExploration, partyOf, type EncounterAnswer, type ExploreAnswer, type FighterFind, type Finds } from './explore';
 import { applyHoldings, noCollecting, noSeizing, type CollectAnswer, type SeizeAnswer } from './holdings';
 import { battleRecord, startBattleEnd, type BattleEnd } from './history';
+import { neverEarns, ruleIdsOf } from './earns';
 import { canLead, disbandedAfter, keywordsOf, leaderOf } from './leader';
 import { priceOf } from './stash';
 import { warbandCost } from './validate';
@@ -86,11 +87,12 @@ export interface AftermathDraft extends BattleEnd {
 	collect: CollectAnswer;
 }
 
-/** A fighter as the aftermath needs it: its name, and the keywords it carries, as the rules write them. */
+/** A fighter as the aftermath needs it: its name, and the keywords it carries and the ids of the rules it has, as the rules write them. */
 export interface AftermathFighter {
 	instanceId: string;
 	name: string;
 	keywordIds: string[];
+	ruleIds: string[];
 	/** Whether an injury keeps it out of the battle, such as a capture: it is asked nothing and starts as not taking part. */
 	away?: boolean;
 }
@@ -109,7 +111,7 @@ export function startAftermath(
 	hired: AftermathDraft['hired'] = [],
 	underdog: UnderdogState | null = null
 ): AftermathDraft {
-	const earns = (f: AftermathFighter) => !f.keywordIds.some((k) => rules.excluded.includes(k));
+	const earns = (f: AftermathFighter) => !neverEarns(rules, f.keywordIds, f.ruleIds);
 	return {
 		...startBattleEnd(battle, history),
 		rows: fighters
@@ -431,7 +433,7 @@ export function foundOf(warband: Warband, game: GameSystem, faction: Faction, dr
 		if (!instance || !type) continue;
 		find.counters = find.counters.flatMap(({ key, amount }) => {
 			const held = (instance.tally?.[key] ?? 0) + (running.get(`${find.instanceId}:${key}`) ?? 0);
-			if (key === experience && keywords(find.instanceId).some((k) => game.aftermath?.excluded.includes(k))) return [];
+			if (key === experience && game.aftermath && neverEarns(game.aftermath, keywords(find.instanceId), ruleIdsOf(instance, type, faction, game))) return [];
 			if (amount < 0 && held <= 0) return [];
 			const outcome = amount > 0 ? game.injuries?.counter?.(instance, type, key, held + amount) : undefined;
 			if (outcome && !outcome.counts) return [];

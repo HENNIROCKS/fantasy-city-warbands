@@ -8,6 +8,7 @@
 import type { BattleLayer, UsedPiece } from './battle';
 import type { AdvanceEffects, AwayReason, Faction, Fighter, FighterChoiceOption, FighterInstance, GameSystem, NextBattle, Rule, StatFormat, Wargear, Warband } from './types';
 import { LEADER, activeEffects, pickedStats, reaches, type ActiveEffect } from './effects';
+import { gainsCounter, ruleIdsOf } from './earns';
 import { keywordsOf } from './leader';
 import { RESULT_LABELS, displayDate, newestFirst, opponent, results, tally } from './history';
 import { warbandCost } from './validate';
@@ -180,6 +181,8 @@ export interface FighterCardData {
 	keywords: string[];
 	/** As the rules write them, `hired-sword`, for what a battle asks of the fighter by keyword. */
 	keywordIds: string[];
+	/** The ids of the rules it has now, for what the aftermath asks of it by rule. */
+	ruleIds: string[];
 	stats: CardValue[];
 	/** The stat damage counts down, with its figure – 0 where the profile has none. */
 	health: { key: string; value: number };
@@ -282,6 +285,7 @@ export function fighterCard(
 	const advanced = fighter && game.advancement ? game.advancement.effects(instance, fighter, faction) : { rules: [], keywords: [], weapons: [], stats: [] };
 	/* What the injuries it keeps do to it. */
 	const injured = fighter && game.injuries ? game.injuries.effects(instance, fighter, faction) : { rules: [], keywords: [], weapons: [], stats: [], forbid: [] };
+	const ruleIds = fighter ? ruleIdsOf(instance, fighter, faction, game) : [];
 	const changed = [...advanced.weapons, ...injured.weapons];
 	const ids = carriedIds(instance, faction);
 	const carried = counted(ids, faction);
@@ -542,6 +546,7 @@ export function fighterCard(
 		subtitle: options.find((o) => o.title)?.title ?? type,
 		keywords: keywords.map((k) => k.replaceAll('-', ' ')),
 		keywordIds: keywords,
+		ruleIds,
 		stats: game.stats.map((s) => {
 			const raw = statLayers.get(s.key);
 			if (!raw) return { key: s.key, label: s.label, short: s.short, value: formatStat(s, profile?.[s.key]) };
@@ -568,9 +573,9 @@ export function fighterCard(
 		   rather than into one, where the game keeps a campaign. */
 		campaign: [
 			{ key: 'cost', label: game.costLabel, value: String(fighterCost(instance, faction, effects)) },
-			/* A counter the fighter never gains, as Black Rot for the Undead or experience for a Thrall, only where it holds some. */
+			/* A counter the fighter never gains, as Black Rot for the Undead or experience under Hollow Existence, only where it holds some. */
 			...(game.campaign?.fighter
-				.filter((c) => !(c.excluded ?? game.aftermath?.excluded ?? []).some((k) => keywords.includes(k)) || (instance.tally?.[c.key] ?? 0) > 0)
+				.filter((c) => gainsCounter(c, game.aftermath, keywords, ruleIds) || (instance.tally?.[c.key] ?? 0) > 0)
 				.map((c) => ({ key: c.key, label: c.label, value: String(instance.tally?.[c.key] ?? 0) })) ?? [])
 		],
 		weapons,

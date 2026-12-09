@@ -14,7 +14,7 @@ import scenarios from '$lib/rules/black-death-city/scenarios.json';
 import underdogBonuses from '$lib/rules/black-death-city/underdog.json';
 import holdingData from '$lib/rules/black-death-city/holdings.json';
 import { BLACK_ROT, blackRotCaps, injuries, injuryExperience } from './black-death-city-injuries';
-import { blackDeathCityAdvancement, rankOf, type SkillTable } from './black-death-city-advancement';
+import { NEVER_EARN, blackDeathCityAdvancement, rankOf, type SkillTable } from './black-death-city-advancement';
 import { foundFor } from './black-death-city-finds';
 import { blackDeathCityExplore, type SourcedRule } from './black-death-city-explore';
 
@@ -134,8 +134,9 @@ export const game: GameSystem = {
 		},
 		modifiers: [],
 		marked: null,
-		/* Beasts never earn experience, nor Thralls, whose Hollow Existence says so (pp. 118, 174). */
-		excluded: ['thrall', 'beast'],
+		/* Beasts never earn experience (p. 174), nor any fighter with Hollow Existence (pp. 118, 159). */
+		excluded: NEVER_EARN.keywords,
+		excludedBy: NEVER_EARN.rules,
 		gainLevels: (fighter) => fighter,
 		explore: blackDeathCityExplore(exploreRules)
 	},
@@ -501,7 +502,7 @@ function build(
 		f.abilities.map((id) => {
 			const a = ability.get(id);
 			if (!a) throw new Error(`Black Death City ${meta.id}/${f.id}: no ability ${id}`);
-			return { name: a.name, text: a.text, ...(a.type ? { type: a.type } : {}) };
+			return { id, name: a.name, text: a.text, ...(a.type ? { type: a.type } : {}) };
 		});
 	const tables = new Map([...veteranSkills, ...skills].map((t) => [t.id, t]));
 	skillTables.set(meta.id, [...tables.values()]);
