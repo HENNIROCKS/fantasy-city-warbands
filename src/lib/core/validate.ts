@@ -174,8 +174,9 @@ export function validate(warband: Warband, game: GameSystem, faction: Faction): 
 			}
 		}
 
-		/* An option that asks for a keyword the fighter does not carry, as Skitter does of a Plasm model. */
-		const carried = keywordsOf(instance, fighter, game);
+		/* An option that asks for a keyword the fighter does not carry, as Skitter does of a Plasm model. Its type's keywords
+		   count too: a Champion that assumed command keeps the Kingsguard it was recruited with. */
+		const carried = [...keywordsOf(instance, fighter, game), ...fighter.keywords];
 		for (const option of chosenOptions(instance, fighter).filter((o) => o.only && !o.only.some((k) => carried.includes(k)))) {
 			const names = option.only!.map((k) => k[0].toUpperCase() + k.slice(1)).join(' or ');
 			issues.push({

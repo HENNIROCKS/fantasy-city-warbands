@@ -1168,7 +1168,12 @@ export interface FighterChoiceOption {
 	raises?: { choice: string; by: number };
 	/** What picking it adds to the warband's purse when it is built, not to its deployment limit: Necropolis' Miserly, 50 obols. */
 	purse?: number;
-	/** Keywords of which the fighter must carry one, picked ones included, to have this option: Necropolis' Skitter only for a Blood or Bone model. */
+	/**
+	 * Keywords of which the fighter must carry one to have this option: Necropolis'
+	 * Skitter only for a Blood or Bone model, Black Death City's Kingsguard only
+	 * for a Champion. Picked keywords count, and so do those of its type, which a
+	 * Champion keeps for this once it assumes command.
+	 */
 	only?: string[];
 }
 
