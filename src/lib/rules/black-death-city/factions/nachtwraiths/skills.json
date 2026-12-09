@@ -1,0 +1,31 @@
+[
+	{
+		"id": "mighty-apparitions",
+		"name": "Mighty Apparitions",
+		"who": "Wraith Leaders and Champions only",
+		"keywords": ["wraith"],
+		"leaders": true,
+		"skills": [
+			{ "id": "phantom-strike", "name": "Phantom Strike", "text": "Once per battle, while this fighter is making melee attacks, after making the attack rolls, you can pick 1 of their critical hits. That critical hit cannot be parried." },
+			{ "id": "shepherd-the-lost", "name": "Shepherd the Lost", "text": "Once per battle, if this fighter is not engaged, this fighter can use the following bonus action:\n\n**Shepherd the Lost [Bonus Action]:** Make a willpower test for this fighter. If passed, pick a friendly *Henchman* fighter that is taken down. Set up that friendly fighter within 1\" of this fighter, not engaged in melee. That fighter is healed d3 life." },
+			{ "id": "feed-on-pain", "name": "Feed on Pain", "text": "Each time another fighter is taken down within 6\" of this fighter, this fighter can heal 1 life point." },
+			{ "id": "ghastly-visage", "name": "Ghastly Visage", "text": "This fighter *causes fear*. Enemy fighters that start their activation engaged in melee with a fighter that causes fear must pass a Willpower test. If they fail, their activation immediately ends.\n\nEnemy fighters that also cause fear can ignore this rule." },
+			{ "id": "impervious-to-steel", "name": "Impervious to Steel", "text": "This fighter has an Armour value of 4+" },
+			{ "id": "lead-the-procession", "name": "Lead the Procession", "text": "You can re-roll run rolls made for this fighter and for friendly *Henchman* while they are within 12\" of this fighter." }
+		]
+	},
+	{
+		"id": "gifts-beyond-the-grave",
+		"name": "Gifts Beyond the Grave",
+		"who": "Any Wraith fighter",
+		"keywords": ["wraith"],
+		"skills": [
+			{ "id": "lingering-essence", "name": "Lingering Essence", "text": "Each time this fighter activates, if it has suffered any damage, roll a dice. On a 4+, they heal 1 life point." },
+			{ "id": "rise-from-below", "name": "Rise from Below", "text": "When making a reinforcement roll for this fighter, they automatically Outflank (do not roll a dice). In addition, you can set them up anywhere on the battlefield floor, more than 6\" away from all enemy fighters." },
+			{ "id": "reaper", "name": "Reaper", "text": "If this fighter is equipped with a Scythe or an Ensorcelled Scythe, add 1 to its Attacks value." },
+			{ "id": "fade-from-existence", "name": "Fade from Existence", "text": "Once per battle, this fighter can use the following bonus action:\n\n**Fade from Existence [Bonus Action]:** This fighter's activation ends. Mark their location with a token and remove them from the battlefield. At the start of the next round, set them up on the battlefield, in their previous location or as close to it as possible." },
+			{ "id": "spectral-guardian", "name": "Spectral Guardian", "only": ["champion", "henchman", "brute"], "text": "This skill cannot be picked for a *Leader*.\n\nAdd 1 to the Attacks value of this fighter's melee weapons while they are within 3\" of your warband's Leader." },
+			{ "id": "incorporeal", "name": "Incorporeal", "text": "This fighter can move through terrain features as if they were not there. It cannot end its move in a terrain feature." }
+		]
+	}
+]

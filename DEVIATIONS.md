@@ -39,6 +39,10 @@ Transcribed from the Playtest v1.20, where the Fighters List, the scrolls, the A
 - [ ] Burn the Witch: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Disruptor's arrive then and the Ritualist's start in the 3rd round; which warband is the Disruptor the underdog picks, and the app does not ask (p. 51)
 - [ ] Rumours of Relics: the app asks for the flee test also while the warband claims a vault, where it need not take one; the player answers 2+ (p. 53)
 - [ ] Vessel of Black Rot: a fighter with 3 levels of Black Rot that rolls Black Rot or Chronic Black Rot again counts it as a Full Recovery, since it cannot gain any more levels (p. 134)
+- [ ] Nachtwraiths: Banshee Witch 135 silver, as her scroll prints it, where the Fighters List prints 145 (pp. 147, 157)
+- [ ] Nachtwraiths: Cursed Candelabra 15 silver and Flail 14, as the Champion List, the item page and the melee table print them, where the Wretch List prints 25 and 18 (pp. 148–150)
+- [ ] Nachtwraiths: the Executioner and the Wraith Champion are Wraith, Undead and Fly like the other Nachtwraiths, where their scrolls print Mercenary, Human and, for the Executioner, Witch Hunter (pp. 155, 158)
+- [ ] Nachtwraiths: names as spelled elsewhere in the book – Banshee Matriarch (Fighters List: Matriach), Mighty Apparitions (Apperations), Cursed Candelabra (both lists: Candelebra), Ivory Memento Mori (Momento) (pp. 146–148, 153)
 
 ### Open upstream
 
@@ -46,6 +50,10 @@ Transcribed from the Playtest v1.20, where the Fighters List, the scrolls, the A
 - [ ] Street of Death: the Ambusher's warband has 3 battle groups, but "The other battle group starts in reserve"; the app shows it as printed
 - [ ] Blighted Cloister: Blessed Rabble has the same leader as Priesthood of Sorcerers
 - [ ] Street of Death, Heavy Downpour: the sentence on when the rain ends breaks off; the app shows it as printed
+- [ ] Nachtwraiths: the Executioner leads but picks 1 skill under Immortal Champion, where the Wraith Lord picks 2; the app gives it 1 as printed
+- [ ] Nachtwraiths: Place of Gathering recruits a Shade, which the faction does not have; the app shows it as printed
+- [ ] Nachtwraiths: Reaper names an Ensorcelled Scythe, which no list sells; the app shows it as printed
+- [ ] Nachtwraiths: only the Banshee carries the Banshee keyword, so Wailing Lamentations leaves out the Banshee Witch and the Banshee Matriarch; the app shows it as printed
 
 ## Necropolis
 

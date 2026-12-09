@@ -80,6 +80,11 @@
 		"text": "After an attack by this weapon has been resolved, each fighter hit by the attack that is not engaged in melee takes a Willpower test. If they fail, they scatter d6\"."
 	},
 	{
+		"id": "sweep",
+		"name": "Sweep",
+		"text": "If a fighter suffers damage from a critical hit made with this weapon. The commanding player of the fighter making the attack can pick another enemy fighter within 2\" of their fighter. That enemy fighter suffers 1 damage."
+	},
+	{
 		"id": "two-handed",
 		"name": "Two-handed",
 		"text": "A fighter can only be equipped with 1 two-handed weapon.\n\nA fighter cannot make off-hand attacks if they are equipped with a two-handed weapon."

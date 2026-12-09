@@ -1,12 +1,13 @@
 /**
  * Black Death City's injuries, step 2 of the aftermath (Playtest v1.20,
  * pp. 172–173): a fighter taken out of action rolls a D66 on the Injury
- * Table, a Beast, Skeleton, Thrall or Demon a D6 on its own table instead – the
- * first of them its keywords name, so a Rotling, Beast and Demon, rolls as a
- * Beast. An [Injury] is kept, temporary or permanent as rolled for it; a
- * second of the same is a Full Recovery. Black Rot is counted under `tally`
- * and kills at its fourth level; Beasts, Demons and the Undead are immune, and
- * a skill such as Vessel of Black Rot stops the levels short of it.
+ * Table, a Beast, Skeleton, Thrall, Wraith or Demon a D6 on its own table
+ * instead – the first of them its keywords name, so a Rotling, Beast and
+ * Demon, rolls as a Beast. An [Injury] is kept, temporary or permanent as
+ * rolled for it; a second of the same is a Full Recovery. Black Rot is
+ * counted under `tally` and kills at its fourth level; Beasts, Demons and the
+ * Undead are immune, and a skill such as Vessel of Black Rot stops the levels
+ * short of it.
  */
 
 import type { Faction, Fighter, FighterInstance, InjuryEffects, InjuryOutcome, InjuryResolution, InjuryResult, InjuryTable, Injuries } from '$lib/core/types';

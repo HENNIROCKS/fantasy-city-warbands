@@ -1,0 +1,25 @@
+{
+	"strongholds": [
+		{ "id": "old-village-hall", "name": "Old Village Hall", "rules": [
+			{ "name": "Place of Gathering", "text": "In step 6 of the aftermath sequence, roll 2 dice. If either result is a 6 you can recruit a Shade to your warband for 0 silver. If both results are a 6, you can recruit a Wraith to your warband for 0 silver." },
+			{ "name": "Horde of Wraiths", "text": "When determining if your warband must makes a flee test, you can ignore up to 3 Grave-wretches that are bloodied or taken down." }
+		] },
+		{ "id": "astronomers-tower", "name": "Astronomer's Tower", "rules": [
+			{ "name": "Scry the Firmament", "text": "At the start of each battle, roll 4 dice. If you roll a **double**, a **triple**, a **pair of doubles** or a **quadruple**, resolve the following special rule:\n\n- **[Double] Clear Moon:** You can ignore the first miscast by a friendly *Wizard* this battle.\n- **[Triple] Veiled Moon:** In step 3 of the aftermath sequence, each friendly *Wizard* earns 10 bonus experience for each spell they critically cast this battle.\n- **[Pair of Doubles] Blood Moon:** Increase the Willpower value of each friendly *Wizard* by 1 for the rest of the campaign.\n- **[Quadruple] Lunar Eclipse:** Each friendly *Wizard* immediately learns a new signature spell." }
+		] },
+		{ "id": "abandoned-gaol", "name": "Abandoned Gaol", "rules": [
+			{ "name": "Death Sentence", "text": "In step 6 of the aftermath sequence, if you lost the battle, you can *sentence* 1 fighter in the enemy warband. Record their name on your warband roster, you can have any number of *sentenced* enemy fighters recorded on your warband roster.\n\nAdd 1 to hit rolls for melee attacks made by friendly fighters that target a *sentenced* enemy fighter. When a *sentenced* enemy fighter is taken down, they are no longer *sentenced*. Remove their record from your warband roster." }
+		] },
+		{ "id": "house-of-mercy", "name": "House of Mercy", "rules": [
+			{ "name": "Wailing Lamentations", "text": "Each time a fighter in this warband is killed, every *Banshee* in this warband earns 10 additional bonus experience in step 3 of the aftermath sequence." }
+		] }
+	],
+	"upgrades": [
+		{ "id": "oubliette", "name": "Oubliette", "rules": [{ "name": "The Oubliette's Prisoner", "text": "In step 6 of the aftermath sequence, if your warband has fewer than 2 *Brutes*, roll a dice and add the result to an ongoing tally recorded on your warband roster. When the tally reaches 10 or more, the Oubliette's Prisoner clambers free, and you can recruit a Revenant Host to your warband for 0 silver. Once the prisoner clambers free, stop recording the tally." }] },
+		{ "id": "warden-chambers", "name": "Warden Chambers", "rules": [{ "name": "Wardens", "text": "In step 6 of the aftermath sequence, you can pick 1 friendly Grave-wretch to become a warden. Your warband can have up to 3 wardens at any time. Wardens have the following profile: Move 5\", Blade 4+, Bow 6+, Armour 5+, Initiative 3, Willpower 3, Life 4." }] },
+		{ "id": "amethyst-lodestone", "name": "Amethyst Lodestone", "rules": [{ "name": "Anchored Spirit", "text": "In step 2 of the aftermath sequence you can re-roll 1 injury roll made for a friendly fighter." }] },
+		{ "id": "chandlery", "name": "Chandlery", "gives": [{ "wargear": "mortuary-candle", "count": 1 }], "rules": [{ "name": "The Candlemaker's Work", "text": "In step 6 of the aftermath sequence, you receive 1 Mortuary Candle. *Leaders* and *Champions* can be equipped with it. It is a consumable item." }] },
+		{ "id": "ferryman", "name": "Ferryman", "rules": [{ "name": "Waterway Passage", "text": "Each aftermath sequence, you gain 1 **exploration re-roll**." }] },
+		{ "id": "disenchantment-hall", "name": "Disenchantment Hall", "rules": [{ "name": "Arcane Extraction", "text": "Keep a tally on your warband roster of how many Curiosities you sell. In step 6 of the aftermath sequence, if the tally is 5 or more, you can pick 1 of the following items, then reset the tally to 0:\n\n- 3 Vials of Poison\n- Book of Funeral Rites\n- Writ of Sorcery\n- Ivory Memento Mori" }] }
+	]
+}

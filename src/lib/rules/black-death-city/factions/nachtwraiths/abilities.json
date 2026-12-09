@@ -1,0 +1,12 @@
+[
+	{ "id": "immortal-lord", "name": "Immortal Lord", "text": "When this fighter is recruited, pick 2 skills for them." },
+	{ "id": "immortal-champion", "name": "Immortal Champion", "text": "When this fighter is recruited, pick 1 skill for them." },
+	{ "id": "ethereal", "name": "Ethereal", "text": "Ignore the Rend value for attacks that target this fighter unless the weapon has the *Arcane* weapon trait." },
+	{ "id": "master-of-dark-magic", "name": "Master of Dark Magic", "text": "This fighter knows the **Lore of the Dark Moon**. When they are recruited, pick 2 spells from it to be their signature spells. In addition, at the start of each battle they prepare 1 random spell from it." },
+	{ "id": "master-of-pale-magic", "name": "Master of Pale Magic", "text": "This fighter knows the **Lore of the Pale Moon**. When they are recruited, pick 2 spells from it to be their signature spells. In addition, at the start of each battle they prepare 1 random spell from it." },
+	{ "id": "dark-magic", "name": "Dark Magic", "text": "This fighter knows the **Lore of the Dark Moon**. When they are recruited, pick 1 spell from it to be their signature spell. In addition, at the start of each battle they prepare 1 random spell from it." },
+	{ "id": "pale-magic", "name": "Pale Magic", "text": "This fighter knows the **Lore of the Pale Moon**. When they are recruited, pick 1 spell from it to be their signature spell. In addition, at the start of each battle they prepare 1 random spell from it." },
+	{ "id": "banshee-scream", "name": "Banshee Scream", "text": "**[Action]** The closest visible enemy fighter within 9\" is the target. Roll a dice for this fighter and add its Willpower value to the result. The commanding player of the target does the same for their fighter. If the result for this fighter is equal or higher than the result for the target, the target suffers d3 damage." },
+	{ "id": "hollow-existence", "name": "Hollow Existence", "text": "This fighter cannot:\n\n- Earn experience.\n- Make off-hand attacks." },
+	{ "id": "ride-them-down", "name": "Ride Them Down", "text": "When this fighter makes a melee attack action, if it charged this activation, it attacks with its Trampling Hooves, in addition to any other weapons." }
+]

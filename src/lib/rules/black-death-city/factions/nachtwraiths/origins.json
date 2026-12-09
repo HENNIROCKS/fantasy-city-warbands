@@ -1,0 +1,36 @@
+[
+	{
+		"id": "massacred-hamlet",
+		"name": "Massacred Hamlet",
+		"text": "You must recruit a Wraith Lord to lead your warband. You begin the campaign with the Old Village Hall stronghold.",
+		"leader": "wraith-lord",
+		"stronghold": "Old Village Hall"
+	},
+	{
+		"id": "amethyst-scholars",
+		"name": "Amethyst Scholars",
+		"text": "You must recruit an Amethyst High Mage to lead your warband. You begin the campaign with the Astronomer's Tower stronghold. Your warband can recruit 0-2 Amethyst Mages.",
+		"leader": "amethyst-high-mage",
+		"stronghold": "Astronomer's Tower",
+		"limits": [
+			{ "fighter": "amethyst-mage", "limit": { "min": 0, "max": 2 } }
+		]
+	},
+	{
+		"id": "condemned-souls",
+		"name": "Condemned Souls",
+		"text": "You must recruit an Executioner to lead your warband. You begin the campaign with the Abandoned Gaol stronghold.",
+		"leader": "executioner",
+		"stronghold": "Abandoned Gaol"
+	},
+	{
+		"id": "forsaken-convent",
+		"name": "Forsaken Convent",
+		"text": "You must recruit a Banshee Matriarch to lead your warband. You begin the campaign with the House of Mercy stronghold. Your warband can recruit 0-2 Banshee Witches.",
+		"leader": "banshee-matriarch",
+		"stronghold": "House of Mercy",
+		"limits": [
+			{ "fighter": "banshee-witch", "limit": { "min": 0, "max": 2 } }
+		]
+	}
+]

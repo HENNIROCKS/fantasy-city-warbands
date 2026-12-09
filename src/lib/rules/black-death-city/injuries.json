@@ -32,7 +32,7 @@
 			"id": "skeleton-thrall",
 			"name": "Skeleton, Thrall & Wraith Injury Table",
 			"dice": "D6",
-			"keywords": ["skeleton", "thrall"],
+			"keywords": ["skeleton", "thrall", "wraith"],
 			"results": [
 				{ "id": "laid-to-rest", "name": "Laid to Rest", "roll": "1", "outcome": "dead", "text": "The undead creature is undone. Treat this result as killed." },
 				{ "id": "thrall-full-recovery", "name": "Full Recovery", "roll": "2–6", "text": "The fighter suffers no lasting effects. Treat this result as full recovery." }

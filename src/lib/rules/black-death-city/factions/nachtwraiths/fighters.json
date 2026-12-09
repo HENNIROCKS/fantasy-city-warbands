@@ -1,0 +1,182 @@
+[
+	{
+		"id": "wraith-lord",
+		"name": "Wraith Lord",
+		"description": "“Follow my lantern's light, and let the living know thy wrath.”",
+		"cost": 145,
+		"starting_experience": "60+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["leader", "wraith", "undead", "fly"],
+		"profile": { "move": 5, "blade": 3, "bow": 6, "armour": 5, "initiative": 4, "willpower": 4, "life": 6 },
+		"abilities": ["immortal-lord", "ethereal"],
+		"wargear_lists": ["wraith", "champion"],
+		"gear": [],
+		"choices": [
+			{ "source": "immortal-lord", "pick": 2, "skills": ["mighty-apparitions", "gifts-beyond-the-grave", "veteran"] }
+		]
+	},
+	{
+		"id": "executioner",
+		"name": "Executioner",
+		"description": "“Thy judgement has come. Kneel before me.”",
+		"cost": 165,
+		"starting_experience": "60+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["leader", "wraith", "undead", "fly"],
+		"profile": { "move": 5, "blade": 3, "bow": 6, "armour": 5, "initiative": 3, "willpower": 3, "life": 6 },
+		"abilities": ["immortal-champion", "ethereal"],
+		"wargear_lists": ["wraith", "champion"],
+		"gear": ["executioners-axe"],
+		"choices": [
+			{ "source": "immortal-champion", "pick": 1, "skills": ["mighty-apparitions", "gifts-beyond-the-grave", "veteran"] }
+		]
+	},
+	{
+		"id": "amethyst-high-mage",
+		"name": "Amethyst High Mage",
+		"description": "“The body is merely a vessel for the soul.”",
+		"cost": 165,
+		"starting_experience": "60+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["leader", "wraith", "undead", "wizard", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 5, "life": 5 },
+		"abilities": ["master-of-dark-magic", "ethereal"],
+		"prepares": ["dark-moon"],
+		"wargear_lists": ["champion", "practitioner"],
+		"gear": [],
+		"choices": [
+			{ "source": "master-of-dark-magic", "pick": 2, "lore": "dark-moon" }
+		]
+	},
+	{
+		"id": "banshee-matriarch",
+		"name": "Banshee Matriarch",
+		"description": "“Gather unto me, wayward spirits.”",
+		"cost": 185,
+		"starting_experience": "60+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["leader", "wraith", "undead", "wizard", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 5, "life": 6 },
+		"abilities": ["master-of-pale-magic", "ethereal", "banshee-scream"],
+		"prepares": ["pale-moon"],
+		"wargear_lists": ["champion", "practitioner"],
+		"gear": ["spectral-touch"],
+		"choices": [
+			{ "source": "master-of-pale-magic", "pick": 2, "lore": "pale-moon" }
+		]
+	},
+	{
+		"id": "amethyst-mage",
+		"name": "Amethyst Mage",
+		"description": "“The veil between life and death thins below the waxing moon.”",
+		"cost": 120,
+		"starting_experience": "40+d6",
+		"limit": { "min": 0, "max": 1 },
+		"keywords": ["champion", "wraith", "undead", "wizard", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 4, "life": 4 },
+		"abilities": ["dark-magic", "ethereal"],
+		"prepares": ["dark-moon"],
+		"wargear_lists": ["champion", "practitioner"],
+		"gear": [],
+		"choices": [
+			{ "source": "dark-magic", "pick": 1, "lore": "dark-moon" }
+		]
+	},
+	{
+		"id": "banshee-witch",
+		"name": "Banshee Witch",
+		"description": "“In pale moonlight, hear my song.”",
+		"cost": 135,
+		"starting_experience": "40+d6",
+		"limit": { "min": 0, "max": 1 },
+		"keywords": ["champion", "wraith", "undead", "wizard", "fly"],
+		"profile": { "move": 5, "blade": 3, "bow": 6, "armour": 5, "initiative": 3, "willpower": 4, "life": 5 },
+		"abilities": ["pale-magic", "ethereal", "banshee-scream"],
+		"prepares": ["pale-moon"],
+		"wargear_lists": ["champion", "practitioner"],
+		"gear": ["spectral-touch"],
+		"choices": [
+			{ "source": "pale-magic", "pick": 1, "lore": "pale-moon" }
+		]
+	},
+	{
+		"id": "wraith-champion",
+		"name": "Wraith Champion",
+		"description": "“The harvest of souls has come.”",
+		"cost": 110,
+		"starting_experience": "40+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["champion", "wraith", "undead", "fly"],
+		"profile": { "move": 5, "blade": 3, "bow": 6, "armour": 5, "initiative": 3, "willpower": 3, "life": 5 },
+		"abilities": ["immortal-champion", "ethereal"],
+		"wargear_lists": ["wraith", "champion"],
+		"gear": [],
+		"choices": [
+			{ "source": "immortal-champion", "pick": 1, "skills": ["mighty-apparitions", "gifts-beyond-the-grave", "veteran"] }
+		]
+	},
+	{
+		"id": "wraith",
+		"name": "Wraith",
+		"description": "“Let the living suffer.”",
+		"cost": 70,
+		"starting_experience": "20+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["henchman", "wraith", "undead", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 4, "armour": 5, "initiative": 3, "willpower": 3, "life": 4 },
+		"abilities": ["ethereal"],
+		"wargear_lists": ["wraith"],
+		"gear": []
+	},
+	{
+		"id": "banshee",
+		"name": "Banshee",
+		"description": "“You shall know my sorrow...”",
+		"cost": 90,
+		"starting_experience": "20+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["henchman", "wraith", "banshee", "undead", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 3, "life": 4 },
+		"abilities": ["ethereal", "banshee-scream"],
+		"wargear_lists": [],
+		"gear": ["spectral-touch"]
+	},
+	{
+		"id": "grave-wretch",
+		"name": "Grave Wretch",
+		"cost": 30,
+		"starting_experience": "0",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["henchman", "wraith", "undead", "fly"],
+		"profile": { "move": 5, "blade": 5, "bow": 6, "armour": 6, "initiative": 2, "willpower": 2, "life": 3 },
+		"abilities": ["ethereal", "hollow-existence"],
+		"wargear_lists": ["wretch"],
+		"gear": []
+	},
+	{
+		"id": "revenant-host",
+		"name": "Revenant Host",
+		"description": "“We rise as one.”",
+		"cost": 145,
+		"starting_experience": "20+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["brute", "wraith", "undead", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 3, "life": 8 },
+		"abilities": ["ethereal"],
+		"wargear_lists": [],
+		"gear": ["spectral-claws"]
+	},
+	{
+		"id": "spectral-horseman",
+		"name": "Spectral Horseman",
+		"description": "“Death rides this night.”",
+		"cost": 130,
+		"starting_experience": "20+d6",
+		"limit": { "min": 0, "max": null },
+		"keywords": ["brute", "wraith", "undead", "fly"],
+		"profile": { "move": 8, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 3, "life": 6 },
+		"abilities": ["ethereal", "ride-them-down"],
+		"wargear_lists": ["horseman"],
+		"gear": ["trampling-hooves"]
+	}
+]

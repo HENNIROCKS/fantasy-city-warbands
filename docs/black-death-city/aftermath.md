@@ -12,8 +12,8 @@ playing** takes you back to the battle.
    which to give up. When the battle raises your stronghold a level, pick
    its upgrade.
 3. **Out of action.** Check who was taken out. For each of them, roll on the
-   injury table and tap the result. Beasts, skeletons, thralls and demons get
-   their own small table. An injury asks whether it is permanent or
+   injury table and tap the result. Beasts, skeletons, thralls, wraiths and
+   demons get their own small table. An injury asks whether it is permanent or
    temporary: roll once more and tap the answer.
 4. **A new leader.** If your leader was killed, pick the champion who assumes
    command. It leads until you recruit a new leader.

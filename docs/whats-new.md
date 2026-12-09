@@ -7,6 +7,9 @@ a cost, a rule, a new button. What is still to come is on the
 ## 9 Dec 2026
 
 - **Black Death City**
+  - New warband: the Nachtwraiths, with four origins, their strongholds and upgrades, the Spectral Armoury, the Lores of the Dark and the Pale Moon, and the skill tables Mighty Apparitions and Gifts Beyond the Grave.
+  - New weapon trait Sweep, on the Nachtwraiths’ Scythe.
+  - Wraiths roll on the Skeleton, Thrall & Wraith Injury Table.
   - Two new scenarios: Burn the Witch and Rumours of Relics.
   - The scenario is rolled on 2d6: A Deadly Encounter 7 (was 1), Glimmers in the Dark 6 (was 2), No Quarter 8 (was 3), The Chapel 5 (was 4), The Find 9 (was 5), Street of Death 4 (was 6, then 1–3), Ruined Halls 10 (was 6, then 4–6), Burn the Witch 2–3, Rumours of Relics 11–12. Before the battle lists them in the table's order.
   - Each faction has its second skill table, offered on the 6 of the advancement roll and when a fighter is recruited with a skill: Soldier’s Cunning, Tunnel Runners, Undying Lords and Blessings of Saint Rot.
