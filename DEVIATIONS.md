@@ -36,6 +36,7 @@ Transcribed from the Playtest v1.20, where the Fighters List, the scrolls, the A
 - [ ] Relics count in the warband rating at their price, as step seven says (p. 180), where the Relics page says they do not (p. 187)
 - [ ] Barrow Lord and Barrow Champion: as Skeletons, they roll on the Skeleton, Thrall & Wraith Injury Table, as printed, though they earn experience as no Thrall does (p. 173)
 - [ ] The Find: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Attacker's arrive then and the Defender's start in the 3rd round; which warband is the Attacker is decided by a roll-off the app does not take (p. 45)
+- [ ] Vessel of Black Rot: a fighter with 3 levels of Black Rot that rolls Black Rot or Chronic Black Rot again counts it as a Full Recovery, since it cannot gain any more levels (p. 134)
 
 ### Open upstream
 

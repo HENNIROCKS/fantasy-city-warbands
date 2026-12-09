@@ -429,15 +429,17 @@ export function foundOf(warband: Warband, game: GameSystem, faction: Faction, dr
 		const instance = instanceOf(find.instanceId);
 		const type = faction.fighters.find((f) => f.id === instance?.fighterId);
 		if (!instance || !type) continue;
-		find.counters = find.counters.filter(({ key, amount }) => {
+		find.counters = find.counters.flatMap(({ key, amount }) => {
 			const held = (instance.tally?.[key] ?? 0) + (running.get(`${find.instanceId}:${key}`) ?? 0);
-			if (key === experience && keywords(find.instanceId).some((k) => game.aftermath?.excluded.includes(k))) return false;
-			if (amount < 0 && held <= 0) return false;
+			if (key === experience && keywords(find.instanceId).some((k) => game.aftermath?.excluded.includes(k))) return [];
+			if (amount < 0 && held <= 0) return [];
 			const outcome = amount > 0 ? game.injuries?.counter?.(instance, type, key, held + amount) : undefined;
-			if (outcome && !outcome.counts) return false;
+			if (outcome && !outcome.counts) return [];
+			const counted = outcome?.max === undefined ? amount : Math.min(amount, outcome.max - held);
+			if (counted <= 0) return [];
 			if (outcome?.dies) find.remove = true;
-			running.set(`${find.instanceId}:${key}`, (running.get(`${find.instanceId}:${key}`) ?? 0) + amount);
-			return true;
+			running.set(`${find.instanceId}:${key}`, (running.get(`${find.instanceId}:${key}`) ?? 0) + counted);
+			return [{ key, amount: counted }];
 		});
 	}
 	finds.fighters = finds.fighters.filter(hasEffect);

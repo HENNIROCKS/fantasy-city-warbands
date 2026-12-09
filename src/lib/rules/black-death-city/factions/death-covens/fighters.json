@@ -63,7 +63,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": [],
 		"choices": [
-			{ "source": "noble-lineage", "pick": 2, "skills": ["veteran"] }
+			{ "source": "noble-lineage", "pick": 2, "skills": ["undying-lords", "veteran"] }
 		]
 	},
 	{
@@ -96,7 +96,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": [],
 		"choices": [
-			{ "source": "veteran-in-life", "pick": 1, "skills": ["veteran"] }
+			{ "source": "veteran-in-life", "pick": 1, "skills": ["undying-lords", "veteran"] }
 		]
 	},
 	{

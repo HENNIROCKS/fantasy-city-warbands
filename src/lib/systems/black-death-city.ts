@@ -13,7 +13,7 @@ import veteranSkills from '$lib/rules/black-death-city/skills.json';
 import scenarios from '$lib/rules/black-death-city/scenarios.json';
 import underdogBonuses from '$lib/rules/black-death-city/underdog.json';
 import holdingData from '$lib/rules/black-death-city/holdings.json';
-import { BLACK_ROT, injuries, injuryExperience } from './black-death-city-injuries';
+import { BLACK_ROT, blackRotCaps, injuries, injuryExperience } from './black-death-city-injuries';
 import { blackDeathCityAdvancement, rankOf, type SkillTable } from './black-death-city-advancement';
 import { foundFor } from './black-death-city-finds';
 import { blackDeathCityExplore, type SourcedRule } from './black-death-city-explore';
@@ -505,6 +505,7 @@ function build(
 		});
 	const tables = new Map([...veteranSkills, ...skills].map((t) => [t.id, t]));
 	skillTables.set(meta.id, [...tables.values()]);
+	for (const t of skills) for (const s of t.skills) if (s.blackRot) blackRotCaps.set(s.id, s.blackRot.max);
 	const lore = new Map(lores.map((l) => [l.id, l]));
 	/* Skills fall under No Duplicates (p. 57); signature spells do not. An id
 	   the faction's tables or lores do not hold is a slip in the data, and so

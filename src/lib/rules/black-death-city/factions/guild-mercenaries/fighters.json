@@ -12,7 +12,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": [],
 		"choices": [
-			{ "source": "veteran-of-the-city", "pick": 2, "skills": ["old-dogs", "veteran"] }
+			{ "source": "veteran-of-the-city", "pick": 2, "skills": ["old-dogs", "soldiers-cunning", "veteran"] }
 		]
 	},
 	{
@@ -28,7 +28,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": ["nobles-rapier"],
 		"choices": [
-			{ "source": "seasoned-warrior", "pick": 1, "skills": ["old-dogs", "veteran"] }
+			{ "source": "seasoned-warrior", "pick": 1, "skills": ["old-dogs", "soldiers-cunning", "veteran"] }
 		]
 	},
 	{
@@ -44,7 +44,7 @@
 		"wargear_lists": ["main", "champion", "witch-hunters"],
 		"gear": [],
 		"choices": [
-			{ "source": "seasoned-warrior", "pick": 1, "skills": ["old-dogs", "veteran"] }
+			{ "source": "seasoned-warrior", "pick": 1, "skills": ["old-dogs", "soldiers-cunning", "veteran"] }
 		]
 	},
 	{
@@ -111,7 +111,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": [],
 		"choices": [
-			{ "source": "seasoned-warrior", "pick": 1, "skills": ["old-dogs", "veteran"] }
+			{ "source": "seasoned-warrior", "pick": 1, "skills": ["old-dogs", "soldiers-cunning", "veteran"] }
 		]
 	},
 	{

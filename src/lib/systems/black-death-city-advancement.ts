@@ -11,12 +11,18 @@ import type { Advance, AdvanceEffects, Advancement, Faction, Fighter, FighterIns
 
 import ranks from '$lib/rules/black-death-city/ranks.json';
 
-/** A skill table as the data writes it; `keywords` are those a Leader or Champion needs for it, none for any fighter. */
+/**
+ * A skill table as the data writes it: `keywords` are those a fighter needs
+ * for it, none for any fighter, and `leaders` keeps it to Leaders and
+ * Champions. A skill with `only` can only be picked for a fighter with one of
+ * those keywords, and one with `blackRot` stops the levels at its `max`.
+ */
 export interface SkillTable {
 	id: string;
 	name: string;
 	keywords?: string[];
-	skills: { id: string; name: string; text: string }[];
+	leaders?: boolean;
+	skills: { id: string; name: string; text: string; only?: string[]; blackRot?: { max: number } }[];
 }
 
 /** The rank a fighter's experience gives it, 1 to 20. */
@@ -86,10 +92,10 @@ export function blackDeathCityAdvancement({ stats, skills }: Deps): Advancement 
 	/** The rules the fighter holds already, picked when recruited or taken with an advance. */
 	const held = (instance: FighterInstance) => new Set([...(instance.picks ?? []), ...(instance.advances ?? []).flatMap((a) => (a.rule ? [a.rule] : []))]);
 
-	/** The skill tables the fighter may pick from: the Veteran Skills, and its faction's own where it is a Leader or Champion with their keywords. */
+	/** The skill tables the fighter may pick from: the Veteran Skills, and its faction's own where it has their keywords and, for some, is a Leader or Champion. */
 	function tablesFor(fighter: Fighter, faction: Faction): SkillTable[] {
 		const leads = fighter.keywords.includes('leader') || fighter.keywords.includes('champion');
-		return skills(faction).filter((t) => !t.keywords || (leads && t.keywords.every((k) => fighter.keywords.includes(k))));
+		return skills(faction).filter((t) => (!t.leaders || leads) && (t.keywords ?? []).every((k) => fighter.keywords.includes(k)));
 	}
 
 	/** The spells of the lores a Wizard or Priest knows, from the choices it picks its signature spells under. */
@@ -98,12 +104,14 @@ export function blackDeathCityAdvancement({ stats, skills }: Deps): Advancement 
 
 	function offer(instance: FighterInstance, fighter: Fighter, faction: Faction): LevelOffer {
 		const has = held(instance);
-		const rule = (id: string, name: string, text: string, type?: string): LevelRule => ({
+		const only = (keywords?: string[]) =>
+			keywords && !keywords.some((k) => fighter.keywords.includes(k)) ? `Needs ${keywords.map((k) => k[0].toUpperCase() + k.slice(1)).join(' or ')}` : null;
+		const rule = (id: string, name: string, text: string, type?: string, keywords?: string[]): LevelRule => ({
 			id,
 			name,
 			text,
 			...(type ? { type } : {}),
-			blocked: has.has(id) ? 'Already has it' : null,
+			blocked: has.has(id) ? 'Already has it' : only(keywords),
 			weapons: null
 		});
 		return {
@@ -117,7 +125,7 @@ export function blackDeathCityAdvancement({ stats, skills }: Deps): Advancement 
 				return { stat, label, from: written(stat, now), to: written(stat, now + bonus), bonus, blocked };
 			}),
 			rules: [
-				...tablesFor(fighter, faction).map((t) => ({ heading: t.name, options: t.skills.map((s) => rule(s.id, s.name, s.text)) })),
+				...tablesFor(fighter, faction).map((t) => ({ heading: t.name, options: t.skills.map((s) => rule(s.id, s.name, s.text, undefined, s.only)) })),
 				...spellsFor(fighter).map((c) => ({ heading: 'Signature spells', options: c.options.map((o) => rule(o.id, o.name, o.text, o.type)) }))
 			],
 			rulesLabel: 'Skills and spells',

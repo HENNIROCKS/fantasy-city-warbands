@@ -916,10 +916,11 @@ export interface Injuries {
 	/**
 	 * What a campaign counter an encounter adds does to the fighter, as its new
 	 * `total`: whether it counts at all – Black Death City's Demons take no Black
-	 * Rot – and whether it kills, as the fourth level of Black Rot does. Without
-	 * it, every counter counts.
+	 * Rot – whether it kills, as the fourth level of Black Rot does, and the
+	 * most the fighter can hold, as Vessel of Black Rot stops it at three; what
+	 * goes beyond that is dropped. Without it, every counter counts.
 	 */
-	counter?: (instance: FighterInstance, fighter: Fighter, key: string, total: number) => { counts: boolean; dies: boolean };
+	counter?: (instance: FighterInstance, fighter: Fighter, key: string, total: number) => { counts: boolean; dies: boolean; max?: number };
 	/** What a fighter that dies leaves its bought wargear to, such as Wyrdcry's roll to recover it; without it, all of it is lost. */
 	salvage?: { label: string };
 	/**

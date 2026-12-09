@@ -4,6 +4,7 @@
 		"name": "Ordained of the Cloister",
 		"who": "Cloister Leaders and Champions only",
 		"keywords": ["cloister"],
+		"leaders": true,
 		"skills": [
 			{ "id": "shepherd-the-afflicted", "name": "Shepherd the Afflicted", "text": "Add 1 to the maximum distance other friendly fighters can move if they started the move within 6\" of this fighter." },
 			{ "id": "demonic-conduit", "name": "Demonic Conduit", "text": "Once per battle, when a friendly *Demon* fighter would be set up from reserve, they can instead be set up within 3\" of this fighter, not engaged in melee with any enemy fighters." },
@@ -11,6 +12,20 @@
 			{ "id": "last-rites", "name": "Last Rites", "text": "Each time another fighter is taken down within 6\" of this fighter, this fighter can heal 1 life point." },
 			{ "id": "unholy-sermon", "name": "Unholy Sermon", "text": "Once per battle, if this fighter is not engaged, this fighter can use the following bonus action:\n\n**Unholy Sermon [Bonus Action]:** Until the end of the round, add 1 to Attack rolls for melee attacks made by friendly fighters while they are within 6\" of this fighter." },
 			{ "id": "the-black-benediction", "name": "The Black Benediction", "text": "Subtract 1 from the Damage and Critical Damage values of weapons while they target this fighter (to a minimum of 1)." }
+		]
+	},
+	{
+		"id": "blessings-of-saint-rot",
+		"name": "Blessings of Saint Rot",
+		"who": "Any Cloister fighter",
+		"keywords": ["cloister"],
+		"skills": [
+			{ "id": "infested-with-maggots", "name": "Infested with Maggots", "text": "Each time this fighter activates, if it has suffered any damage, roll a dice. On a 4+, they heal 1 life point." },
+			{ "id": "black-blood", "name": "Black Blood", "text": "This fighter cannot be *poisoned*.\n\nIn addition, when this fighter is taken down, roll a dice for each enemy fighter within 6\". On a 4+, they become *poisoned* (see *Poison* weapon trait)." },
+			{ "id": "toxic-miasma", "name": "Toxic Miasma", "text": "Each time an enemy fighter activates while they are engaged in melee with this fighter, they must pass a Willpower test or suffer 1 point of damage." },
+			{ "id": "shroud-of-flies", "name": "Shroud of Flies", "text": "Subtract 1 from attack rolls that target this fighter." },
+			{ "id": "vessel-of-black-rot", "name": "Vessel of Black Rot", "blackRot": {"max": 3}, "text": "This fighter cannot be killed by the black rot. After they have gained a 3rd level of Black Rot, they cannot gain any more levels of Black Rot.\n\nIn addition, each battle, you can re-roll one attack roll for a melee attack made by this fighter for each level of Black Rot they have.\n\nFor example, if this fighter has 3 levels of Black Rot, you can re-roll 3 such attack rolls over the course of the battle." },
+			{ "id": "vector-of-entropy", "name": "Vector of Entropy", "text": "Worsen the Armour value of enemy fighters by 1 (to a minimum of '-') while they are engaged in melee with this fighter." }
 		]
 	}
 ]

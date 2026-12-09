@@ -29,7 +29,7 @@
 		"wargear_lists": ["main", "assassin"],
 		"gear": [],
 		"choices": [
-			{ "source": "skilled-killer", "pick": 1, "skills": ["masterful-schemes", "veteran"] }
+			{ "source": "skilled-killer", "pick": 1, "skills": ["masterful-schemes", "tunnel-runners", "veteran"] }
 		]
 	},
 	{
@@ -45,7 +45,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": [],
 		"choices": [
-			{ "source": "ambitious-warlord", "pick": 2, "skills": ["masterful-schemes", "veteran"] }
+			{ "source": "ambitious-warlord", "pick": 2, "skills": ["masterful-schemes", "tunnel-runners", "veteran"] }
 		]
 	},
 	{
@@ -61,7 +61,7 @@
 		"wargear_lists": ["main", "champion", "sparkseer"],
 		"gear": [],
 		"choices": [
-			{ "source": "tinkerers-know-how", "pick": 1, "skills": ["masterful-schemes", "veteran"] }
+			{ "source": "tinkerers-know-how", "pick": 1, "skills": ["masterful-schemes", "tunnel-runners", "veteran"] }
 		]
 	},
 	{
@@ -111,7 +111,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": [],
 		"choices": [
-			{ "source": "seasoned-warrior", "pick": 1, "skills": ["masterful-schemes", "veteran"] }
+			{ "source": "seasoned-warrior", "pick": 1, "skills": ["masterful-schemes", "tunnel-runners", "veteran"] }
 		]
 	},
 	{

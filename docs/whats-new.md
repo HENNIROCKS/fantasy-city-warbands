@@ -4,6 +4,14 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 9 Dec 2026
+
+- **Black Death City**
+  - Each faction has its second skill table, offered on the 6 of the advancement roll and when a fighter is recruited with a skill: Soldier’s Cunning, Tunnel Runners, Undying Lords and Blessings of Saint Rot.
+  - Henchmen and Brutes are offered their faction’s second table too, except for the Death Covens (was the Veteran Skills only).
+  - Blighted Cloister: a fighter with Vessel of Black Rot stops at 3 levels of Black Rot and is never killed by it.
+  - Death Covens: Undying Lords is for Skeleton Leaders and Champions, its Kingsguard for a Champion only.
+
 ## 8 Dec 2026
 
 - **Black Death City**

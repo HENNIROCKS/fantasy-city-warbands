@@ -12,7 +12,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": ["full-plate"],
 		"choices": [
-			{ "source": "lord-of-the-cloister", "pick": 2, "skills": ["ordained-of-the-cloister", "veteran"] }
+			{ "source": "lord-of-the-cloister", "pick": 2, "skills": ["ordained-of-the-cloister", "blessings-of-saint-rot", "veteran"] }
 		]
 	},
 	{
@@ -62,7 +62,7 @@
 		"wargear_lists": ["main", "champion"],
 		"gear": ["full-plate"],
 		"choices": [
-			{ "source": "lord-of-the-cloister-champion", "pick": 1, "skills": ["ordained-of-the-cloister", "veteran"] }
+			{ "source": "lord-of-the-cloister-champion", "pick": 1, "skills": ["ordained-of-the-cloister", "blessings-of-saint-rot", "veteran"] }
 		]
 	},
 	{

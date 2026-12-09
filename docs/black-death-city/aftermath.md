@@ -37,7 +37,7 @@ playing** takes you back to the battle.
 experience, the dead, the holdings, the silver, the finds in the stash and the
 battle history. A fighter that is killed leaves the roster with its
 equipment. Black Rot stands on the fighter's card; its fourth level kills the
-fighter.
+fighter, unless a skill such as Vessel of Black Rot stops it at the third.
 
 A page only appears when it has something to ask. Where an encounter does
 something the app does not keep, it says so: note that on the back of the

@@ -4,6 +4,7 @@
 		"name": "Dark Aristocracy",
 		"who": "Undead Aristocrat Leaders and Champions only",
 		"keywords": ["undead", "aristocrat"],
+		"leaders": true,
 		"skills": [
 			{ "id": "cloud-of-bats", "name": "Cloud of Bats", "text": "Once per battle, this fighter can use the following bonus action:\n\n**Cloud of Bats [Bonus Action]:** Remove the fighter from the battlefield, set them up again anywhere on the battlefield, wholly within 9\" horizontally of their previous location. They cannot be set up engaged in melee." },
 			{ "id": "mesmeric-gaze", "name": "Mesmeric Gaze", "text": "While this fighter is the defending fighter and the attacking fighter has not charged in the same activation, subtract 1 from the Attacks value of the attacking fighter's melee weapons (off-hand attacks are not affected)." },
@@ -11,6 +12,21 @@
 			{ "id": "supernatural-healing", "name": "Supernatural Healing", "text": "This fighter cannot suffer permanent injuries. If they suffer an injury it is always temporary.\n\nIn addition, if this fighter is killed. You can immediately make a Willpower test for them. If passed, they are not killed but miss the next d3 battles as they slumber. Pick a Champion in your warband to *assume command* in their absence." },
 			{ "id": "leech-blood", "name": "Leech Blood", "text": "Once per battle, this fighter can use the following bonus action:\n\n**Leech Blood [Bonus Action]:** Each enemy fighter within 9\" of this fighter must take a Willpower test. If they fail, they suffer 1 damage and this fighter heals 1 life." },
 			{ "id": "relentless-attacker", "name": "Relentless Attacker", "text": "Subtract 1 from parry rolls made against attacks made by this fighter." }
+		]
+	},
+	{
+		"id": "undying-lords",
+		"name": "Undying Lords",
+		"who": "Undead Skeleton Leaders and Champions only",
+		"keywords": ["undead", "skeleton"],
+		"leaders": true,
+		"skills": [
+			{ "id": "death-march", "name": "Death March", "text": "You can re-roll run rolls made for friendly *Skeletons* while they are within 12\" of this fighter." },
+			{ "id": "rise-again", "name": "Rise Again", "text": "When this fighter is taken down for the first time in battle, mark its location with a token. At the start of each subsequent round you can roll a dice, on a 6 the fighter returns.\n\nIf the fighter returns, set them up on the battlefield as close to the marked location as possible. They heal d3 life points. A fighter can only return once per battle in this manner." },
+			{ "id": "chill-touch", "name": "Chill Touch", "text": "Add 1 to the Critical Damage value of this fighter’s melee weapons." },
+			{ "id": "dread-aura", "name": "Dread Aura", "text": "This fighter *causes fear*. Enemy fighters that start their activation engaged in melee with a fighter that causes fear must pass a Willpower test. If they fail, their activation immediately ends.\n\nEnemy fighters that also cause fear can ignore this rule." },
+			{ "id": "drag-down-into-the-earth", "name": "Drag Down Into the Earth", "text": "When this fighter is taken down while engaged in melee, pick 1 fighter it is engaged with, they suffer d3 damage." },
+			{ "id": "kingsguard", "name": "Kingsguard", "only": ["champion"], "text": "This skill can only be picked for a *Champion*.\n\nIf an enemy fighter finishes a Charge Move engaged in melee with a friendly Leader, and this fighter is not engaged, this fighter can make a Charge Move. This fighter must finish that Charge Move engaged in melee with that enemy fighter. If it does so, the enemy fighter must target this fighter with any melee attack actions it makes this activation." }
 		]
 	}
 ]

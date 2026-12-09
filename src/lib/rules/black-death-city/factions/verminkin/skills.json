@@ -4,6 +4,7 @@
 		"name": "Masterful Schemes",
 		"who": "Verminkin Leaders and Champions only",
 		"keywords": ["verminkin"],
+		"leaders": true,
 		"skills": [
 			{ "id": "purveyor-of-poisons", "name": "Purveyor of Poisons", "text": "This fighter’s melee weapons gain the *Poison* weapon trait. If a weapon already has the *Poison* weapon trait, improve the Rend value of that weapon by 1 instead." },
 			{ "id": "dirty-fighter", "name": "Dirty Fighter", "text": "Subtract 1 from parry rolls made by enemy fighters against attacks made by this fighter. In addition, each time an enemy fighter fails such a parry roll, that enemy fighter suffers 1 damage." },
@@ -11,6 +12,20 @@
 			{ "id": "too-cunning-to-die", "name": "Too Cunning to Die", "text": "Each time you make an injury roll for this fighter, roll twice and pick either result." },
 			{ "id": "master-of-dark-science", "name": "Master of Dark Science", "text": "Add 3\" to the Range value of ranged weapons friendly fighters are equipped with while they are within 6\" of this fighter. In addition, you can re-roll misfire rolls made for friendly fighters while they are within 6\" of this fighter." },
 			{ "id": "from-unseen-quarter", "name": "From Unseen Quarter", "text": "If this fighter starts the battle in reserve, when it is set up on the battlefield for the first time they can be set up anywhere on the battlefield more than 9\" away from all enemy fighters. Then, up to 2 friendly *Henchmen* that are also in reserve and will be set up in the same round, can be set up anywhere on the battlefield that is within 3\" of this fighter and more than 9\" away from all enemy fighters." }
+		]
+	},
+	{
+		"id": "tunnel-runners",
+		"name": "Tunnel Runners",
+		"who": "Any Verminkin fighter",
+		"keywords": ["verminkin"],
+		"skills": [
+			{ "id": "impetuous", "name": "Impetuous", "text": "You can re-roll **charge rolls** made for this fighter." },
+			{ "id": "wall-scrambler", "name": "Wall Scrambler", "text": "This fighter can climb **high terrain** in the same manner as ladders. In addition, it can **jump** as far as its maximum move distance." },
+			{ "id": "ambush", "name": "Ambush", "text": "Add 1 to the Attacks value of this fighter’s melee weapons while they have made a Charge Move in the same activation." },
+			{ "id": "escape-artist", "name": "Escape Artist", "text": "Once per battle, if this fighter is engaged in melee, this fighter can use the following bonus action:\n\n**Escape Artist [Bonus Action]:** Remove this fighter from the battlefield and set it up again wholly within 2d6\" of its previous position and not engaged in melee." },
+			{ "id": "back-stabber", "name": "Back Stabber", "text": "Improve the Rend value of this fighter’s melee weapons by 1 while it is engaged in melee with an enemy fighter that is engaged in melee with multiple fighters." },
+			{ "id": "shadow-lurker", "name": "Shadow Lurker", "text": "While this fighter is within ½\" of any terrain, it is not visible to enemy fighters more than 9\" away." }
 		]
 	}
 ]
