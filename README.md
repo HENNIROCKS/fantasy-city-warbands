@@ -241,6 +241,11 @@ first and publishes it to GitHub Pages.
   ruleset, and following Wyrdcry 1.0: the Rulebook 1.0.1, the Campaign
   Book 1.0 and the factions at [wyrdcry.net](https://wyrdcry.net). Wyrdcry is by
   Johan Markström; the rules belong to the Wyrdcry project.
+- **Homebrew** – fan-made factions and hired swords, transcribed from their
+  authors' documents, which the app links where it shows them. Made by fans:
+  questions about their rules go to their authors, not to the app. A homebrew
+  warband of your own can be
+  [submitted](https://github.com/HENNIROCKS/fantasy-city-warbands/issues/new?template=homebrew.yml).
 
 Where the app reads a game differently from its page or its data, or settles a
 contradiction one way, [`DEVIATIONS.md`](DEVIATIONS.md) says so.

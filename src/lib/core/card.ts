@@ -702,6 +702,8 @@ export interface WarbandCardData {
 	unnamed: boolean;
 	/** `Wyrdcry • Clan Eshin` under the name. */
 	subtitle: string;
+	/** `Homebrew` on a line under the subtitle, for a faction not from the game's own books. */
+	originLabel?: string;
 	/** Two boxes side by side, each a column of label and value. */
 	tables: CardValue[][];
 	/** A heading of null where the game lists its fighters as one. */
@@ -792,6 +794,8 @@ export function warbandCard(warband: Warband, faction: Faction, game: GameSystem
 		name: unnamed ? 'Unnamed warband' : own,
 		unnamed,
 		subtitle: `${game.name} • ${faction.name}`,
+		/* The opponent cannot look a homebrew faction up in the game's own books. */
+		...(faction.origin === 'homebrew' ? { originLabel: 'Homebrew' } : {}),
 		tables: [
 			[
 				/* As on the Warband Deck's card: how many there are of how many the warband may have. */

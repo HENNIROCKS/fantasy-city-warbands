@@ -190,8 +190,16 @@
 		openFaction = warband?.factionId ?? null;
 	});
 
+	/** Whether the homebrew factions are shown in step 2. */
+	let homebrewOpen = $state(false);
+
+	$effect.pre(() => {
+		homebrewOpen = system?.factions.find((f) => f.id === warband?.factionId)?.origin === 'homebrew';
+	});
+
 	/* The official factions A to Z, then the playtest and the homebrew ones, each under a heading of its own:
-	   at the table it decides whether the opponent can look the faction up, and whether the group allows it. */
+	   at the table it decides whether the opponent can look the faction up, and whether the group allows it.
+	   The homebrew heading folds, closed unless the warband is homebrew, so fans' factions do not crowd the list. */
 	const factionGroups = $derived(
 		(Object.keys(ORIGIN_LABEL) as Faction['origin'][])
 			.map((origin) => ({
@@ -493,10 +501,23 @@
 	{:else if step === 'faction'}
 		{#if system}
 			<section>
-				<p class="field-label">Pick a warband</p>
+				<p class="field-label text-[0.8125rem]">Pick a warband</p>
 				{#each factionGroups as group (group.origin)}
-					{#if group.origin !== 'official'}<p class="field-label mt-6">{ORIGIN_LABEL[group.origin]}</p>{/if}
-					<div class="space-y-2">
+					{#if group.origin === 'homebrew'}
+						<button
+							type="button"
+							class="mt-6 mb-2 block w-full text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16754A]"
+							aria-expanded={homebrewOpen}
+							aria-controls="factions-homebrew"
+							onclick={() => (homebrewOpen = !homebrewOpen)}
+						>
+							<span class="field-label text-[0.8125rem]"
+								>{ORIGIN_LABEL.homebrew} · {group.factions.length}{' '}<span aria-hidden="true">{homebrewOpen ? '▾' : '▸'}</span></span
+							>
+							<span class="block text-zinc-400">Made by fans. Questions about their rules go to their authors.</span>
+						</button>
+					{:else if group.origin !== 'official'}<p class="field-label mt-6 text-[0.8125rem]">{ORIGIN_LABEL[group.origin]}</p>{/if}
+					<div class="space-y-2" id="factions-{group.origin}" hidden={group.origin === 'homebrew' && !homebrewOpen}>
 						{#each group.factions as f (f.id)}
 							{@const open = openFaction === f.id}
 							{@const current = warband?.factionId === f.id}

@@ -175,7 +175,8 @@ export function toRoster(warband: Warband, faction: Faction, game: GameSystem): 
 		title: game.roster.title,
 		/* The faction's name stands in, as the file is named after it too. */
 		name: card.unnamed ? faction.name : card.name,
-		subtitle: card.subtitle,
+		/* The sheet has one line under the name, so the origin joins it. */
+		subtitle: card.originLabel ? `${card.subtitle} • ${card.originLabel}` : card.subtitle,
 		figures: [
 			...card.tables
 				.flat()

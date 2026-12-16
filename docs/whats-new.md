@@ -15,6 +15,9 @@ a cost, a rule, a new button. What is still to come is on the
   - Nachtwraiths: the Halberd is on the Wraith List, 34 silver.
   - Nachtwraiths: only the Wraith can take the Cursed Crossbow (was the Wraith Lord, the Executioner and the Wraith Champion too).
   - Nachtwraiths: Place of Gathering recruits a Grave Wretch (was a Shade). Reaper counts the Scythe only.
+- **Wyrdcry**
+  - The homebrew factions fold under their heading in Pick a warband, closed unless your warband is one of them.
+  - The warband card and the PDF roster name a homebrew faction as Homebrew.
 
 ## 9 Dec 2026
 

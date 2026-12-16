@@ -42,6 +42,7 @@
 			<div class="banderole-text">
 				<h2 class="name">{#if card.unnamed && edit}<a href={edit}>{card.name}</a>{:else}{card.name}{/if}</h2>
 				<p class="faction">{card.subtitle}</p>
+				{#if card.originLabel}<p class="faction origin">{card.originLabel}</p>{/if}
 			</div>
 		</div>
 	</div>
@@ -224,6 +225,10 @@
 		margin: calc(2 * var(--u)) 0 0;
 		font-size: calc(20 * var(--t));
 		line-height: 1.2;
+	}
+
+	.faction.origin {
+		margin-top: 0;
 	}
 
 	/* ── Parchment section ─────────────────────── */

@@ -33,6 +33,7 @@
 - [x] 📈 Black Death City's campaign: advancement rolls, the underdog's bonuses, holdings and the stronghold, Explore the City, curiosities and relics, income, leeching, retiring a fighter
 - [x] 📚 Necropolis Rulebook v0.9: the five Covenants and the Wretched Undead with their leaders, minions, armaments, elements, mana, spells and traits, and the Deployment Limit on the card
 - [x] ⚔️ Necropolis' battle: who is fielded within the Deployment Limit, the ten Victory Conditions with the Environments and the Dread Omens
+- [x] 🎨 Homebrew: a form to submit a warband, the homebrew heading folded, Homebrew on the warband card
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 

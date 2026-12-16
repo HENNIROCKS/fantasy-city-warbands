@@ -1,0 +1,67 @@
+name: Homebrew warband
+description: A fan-made warband you would like to build in the app, or an update to one already in it.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Made by fans: questions about a homebrew warband's rules go to its author, not to the app.
+
+        Each warband is transcribed by hand, one after another, so it may take a while. One issue per warband: an update to it goes in as a comment on that issue. A warband is taken out again if its author asks.
+
+  - type: dropdown
+    id: game
+    attributes:
+      label: Which game?
+      options:
+        - Black Death City
+        - Necropolis
+        - Wyrdcry
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Name of the warband
+    validations:
+      required: true
+
+  - type: input
+    id: document
+    attributes:
+      label: Link to its rules
+      description: A document or PDF anyone with the link can read.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: As the document names it, so an update can be told apart.
+      placeholder: "0.1"
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name the app shows under the warband.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Permission
+      options:
+        - label: I wrote this warband, or its author agrees to it being in the app.
+          required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Rules the warband adds beyond fighters and wargear, or which games it has been tried in.

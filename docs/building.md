@@ -13,8 +13,11 @@ rulebook, or the PDF of a homebrew faction. Under Pick a game, each game’s til
 
 **Playtest and Homebrew.** Below the official factions come those the author
 is still testing, under **Playtest**, then those written by fans, under
-**Homebrew**. Agree with your group before you bring one. A playtest faction
-may change from one update of the app to the next.
+**Homebrew**, folded until you open it. Agree with your group before you bring
+one. A playtest faction may change from one update of the app to the next. A homebrew faction is made
+by a fan: questions about its rules go to its author, not to the app. Wrote one
+yourself?
+[Submit it](https://github.com/HENNIROCKS/fantasy-city-warbands/issues/new?template=homebrew.yml).
 
 **A button is greyed out.** Tapping it would take the warband too far – over
 its budget, past a fighter's limit, beyond what a fighter may carry. The button

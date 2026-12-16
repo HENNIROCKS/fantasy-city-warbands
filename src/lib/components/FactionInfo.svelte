@@ -62,6 +62,6 @@
 		{ORIGIN_LABEL[faction.origin]} · by {faction.author}{#if faction.source}{' '}·
 			<a class="underline" href={faction.source.url} target="_blank" rel="noopener"
 				>{faction.source.name}{#if faction.version}{' '}({faction.origin === 'playtest' ? '' : 'v'}{faction.version}){/if}{' '}<span aria-hidden="true">↗</span></a
-			>{/if}
+			>{/if}{#if faction.origin === 'homebrew'}. Questions about its rules go to its author.{/if}
 	</p>
 </div>
