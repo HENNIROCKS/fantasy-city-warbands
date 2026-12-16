@@ -1,6 +1,6 @@
 /**
  * A campaign's holdings and stronghold in the aftermath, as Black Death City
- * has them (Playtest v1.20, pp. 165–171, 179–180): who takes which holding
+ * has them (Playtest v1.21, pp. 166–172, 180–181): who takes which holding
  * after the battle, the stronghold's level and upgrade, the income of the
  * stronghold and each holding with the treasure claimed, what is ransacked or
  * turns into another holding, and the downtime's leeching and what the

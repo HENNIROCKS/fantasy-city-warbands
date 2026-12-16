@@ -1,6 +1,6 @@
 /**
- * Black Death City's advancement, step 3 of the aftermath (Playtest v1.20,
- * p. 174): each rank a fighter reaches beyond the one it was recruited at
+ * Black Death City's advancement, step 3 of the aftermath (Playtest v1.21,
+ * p. 175): each rank a fighter reaches beyond the one it was recruited at
  * brings an advancement roll, spent on the back of its card. The d6 is tapped
  * first, then only what it gives can be picked: Initiative or Willpower, Move,
  * Life, Blade or Bow, or – Fated – a skill, a signature spell or any of those.
@@ -53,7 +53,7 @@ const ROLL: NonNullable<LevelOffer['roll']> = {
 const TARGETS = ['blade', 'bow'];
 const BEST = 2;
 
-/** Who never earns experience, so never gains a level: Beasts (p. 174), and any fighter with Hollow Existence (pp. 118, 159). */
+/** Who never earns experience, so never gains a level: Beasts (p. 175), and any fighter with Hollow Existence (pp. 119, 160). */
 export const NEVER_EARN = { keywords: ['beast'], rules: ['hollow-existence'] };
 
 interface Deps {

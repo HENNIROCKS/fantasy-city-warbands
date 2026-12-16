@@ -1,6 +1,6 @@
 /**
  * Black Death City, from the ruleset under `src/lib/rules/black-death-city/`,
- * transcribed from the Black Death City Playtest v1.20. Every folder under
+ * transcribed from the Black Death City Playtest v1.21. Every folder under
  * `factions/` is one faction.
  */
 
@@ -22,7 +22,7 @@ export const game: GameSystem = {
 	id: 'black-death-city',
 	name: 'Black Death City',
 	logo: 'logo-bdc.svg',
-	edition: 'Playtest v1.20',
+	edition: 'Playtest v1.21',
 	author: 'Sam Pearson',
 	site: 'https://www.blackdeathcity.com/',
 	currency: 'silver',
@@ -73,10 +73,10 @@ export const game: GameSystem = {
 	],
 	costLabel: 'Silver',
 	/* Wargear sold from the stash brings half its cost, rounded up, as the
-	   sentence and the box beneath have it (p. 180). A relic sells for its
+	   sentence and the box beneath have it (p. 181). A relic sells for its
 	   price; a curiosity's is rolled at the table. */
 	salePrice: (cost) => Math.ceil(cost / 2),
-	/* Fighters leave the roster in the downtime as "Retire Fighters" (p. 179). */
+	/* Fighters leave the roster in the downtime as "Retire Fighters" (p. 180). */
 	dismissLabel: 'Retire',
 	/* Damage carries the critical damage behind a slash, as Wyrdcry's does: `1/d6`. */
 	weaponStats: [
@@ -89,13 +89,13 @@ export const game: GameSystem = {
 	carry,
 	weaponAdjustments: adjust,
 	/* Experience, Black Rot and the warband rating. The campaign chapter
-	   (pp. 161–194) is built as the aftermath: injuries, experience and ranks,
+	   (pp. 162–195) is built as the aftermath: injuries, experience and ranks,
 	   exploring the city, holdings and income, and its downtime. */
 	campaign: {
 		warband: [],
 		fighter: [
 			{ key: 'experience', label: 'Experience' },
-			/* Beasts, Demons and the Undead are immune to it (p. 172). */
+			/* Beasts, Demons and the Undead are immune to it (p. 173). */
 			{ key: BLACK_ROT, label: 'Black Rot', excluded: ['beast', 'demon', 'undead'] }
 		],
 		start: (fighter, faction) => starts.get(`${faction.id}/${fighter.id}`) ?? null,
@@ -106,15 +106,15 @@ export const game: GameSystem = {
 		waiting: false,
 		marks: [],
 		/* With 1 point of life left a fighter is bloodied: it makes a move or an
-		   action in its activation, not both (p. 11). */
+		   action in its activation, not both (p. 12). */
 		wounded: { label: 'Bloodied', at: (life) => life - 1 },
-		/* Before the battle each caster prepares a spell from each lore it knows (p. 34). */
+		/* Before the battle each caster prepares a spell from each lore it knows (p. 35). */
 		rolls: 'Prepared spells',
 		/* At the end of each round, 5 or more fighters bloodied or taken down make
-		   the warband take a Flee test: on a 1 it flees and the battle ends (p. 18). */
+		   the warband take a Flee test: on a 1 it flees and the battle ends (p. 19). */
 		flee: { label: 'Flee test', breaks: (down) => down >= 5, roll: 'roll a dice', goOn: '2+', end: '1' }
 	},
-	/* Steps 2 to 4 of the aftermath sequence: injuries, experience, then the search party's exploration (pp. 172–178). */
+	/* Steps 2 to 4 of the aftermath sequence: injuries, experience, then the search party's exploration (pp. 173–179). */
 	aftermath: {
 		experience: {
 			counter: 'experience',
@@ -134,20 +134,20 @@ export const game: GameSystem = {
 		},
 		modifiers: [],
 		marked: null,
-		/* Beasts never earn experience (p. 174), nor any fighter with Hollow Existence (pp. 118, 159). */
+		/* Beasts never earn experience (p. 175), nor any fighter with Hollow Existence (pp. 119, 160). */
 		excluded: NEVER_EARN.keywords,
 		excludedBy: NEVER_EARN.rules,
 		gainLevels: (fighter) => fighter,
 		explore: blackDeathCityExplore(exploreRules)
 	},
 	injuries,
-	/* Holdings and the stronghold: steps 1, 5 and 6 of the aftermath (pp. 165–171, 179–180). */
+	/* Holdings and the stronghold: steps 1, 5 and 6 of the aftermath (pp. 166–172, 180–181). */
 	holdings: {
 		label: 'Holdings',
 		max: holdingData.max,
 		dice: 'D66',
 		table: holdingData.holdings.map((h) => ({ ...h, rules: h.rules ?? [] })) as Holding[],
-		/* A ransacked holding becomes a Ruined Hovel; each treasure claimed brings d3x5 (p. 180). */
+		/* A ransacked holding becomes a Ruined Hovel; each treasure claimed brings d3x5 (p. 181). */
 		ruined: 'ruined-hovel',
 		treasure: { label: 'Treasure claimed', roll: 'd3x5 each' },
 		stronghold: (warband, faction, battles = warband.history?.length ?? 0) => {
@@ -167,9 +167,9 @@ export const game: GameSystem = {
 			note: 'Use a Jar of Canal Leeches on a fighter and roll a dice: on a 4+, it loses a level of Black Rot. Each fighter can be leeched once.'
 		}
 	},
-	/* An advancement roll for each rank gained, spent on the back of the card (p. 174). */
+	/* An advancement roll for each rank gained, spent on the back of the card (p. 175). */
 	advancement: blackDeathCityAdvancement({ stats: () => game.stats, skills: (faction) => skillTables.get(faction.id) ?? [] }),
-	/* Death of a Leader: a Champion assumes command until a new Leader is recruited (p. 173). */
+	/* Death of a Leader: a Champion assumes command until a new Leader is recruited (p. 174). */
 	succession: {
 		keyword: 'champion',
 		none: 'No leader and no Champion to assume command: recruit a Leader or a Champion before any other fighter.',
@@ -179,9 +179,9 @@ export const game: GameSystem = {
 		rule: { name: 'The Burden of Command', text: 'This fighter earns d6 bonus experience in step 3 of the aftermath sequence.' }
 	},
 	/* The warband with the lesser rating is the underdog, a roll-off settling
-	   equal ratings; the rounds and the scenarios ask for it (pp. 17–18). In a
+	   equal ratings; the rounds and the scenarios ask for it (pp. 18–19). In a
 	   campaign, every 100 behind rolls once on the Underdog Bonus table, 5
-	   times at most (p. 164). */
+	   times at most (p. 165). */
 	underdog: {
 		gap: 1,
 		bonusGap: 100,
@@ -193,7 +193,7 @@ export const game: GameSystem = {
 		ties: true,
 		text: 'The warband with the lesser rating. It has priority when the priority roll is a tie, makes its flee test first when both warbands must, and resolves its rules before the battle first. Some scenarios name it as well.'
 	},
-	/* Every battle is fought to one of seven scenarios, each with its own twists (pp. 35–50). */
+	/* Every battle is fought to one of the scenarios, each with its own twists (pp. 36–55). */
 	scenarios: { roll: scenarios.roll, list: scenarios.scenarios as Scenario[], reinforcements: scenarios.reinforcements, reserve: scenarios.reserve }
 };
 
@@ -277,7 +277,7 @@ interface RawChoice extends Omit<FighterChoice, 'source' | 'prompt' | 'options'>
 	lore?: string;
 }
 
-/** A skill table (p. 57 and each faction's skills page): who may pick from it, as printed, and its skills. */
+/** A skill table (p. 58 and each faction's skills page): who may pick from it, as printed, and its skills. */
 interface RawSkillTable extends SkillTable {
 	who: string;
 }
@@ -319,8 +319,8 @@ function traitRule(id: string): Rule[] {
 }
 
 /*
- * What a fighter may carry, from the rulebook's Carrying Limit (p. 13), its
- * Held Items box (p. 15) and the Two-handed trait: two melee weapons, one
+ * What a fighter may carry, from the rulebook's Carrying Limit (p. 14), its
+ * Held Items box (p. 16) and the Two-handed trait: two melee weapons, one
  * ranged, one set of armour, two items. A Held Item takes a melee slot instead
  * of an item slot. One two-handed weapon at most, melee or ranged. A Held Item
  * goes with no two-handed weapon but a Polearm, which then gains Unwieldy, as
@@ -388,7 +388,7 @@ function refuse(held: RawWargear[], w: RawWargear): { message: string; short: st
 	return null;
 }
 
-/* Unwieldy as the Polearm trait gives it (p. 30); it changes a roll, not a column. */
+/* Unwieldy as the Polearm trait gives it (p. 29); it changes a roll, not a column. */
 const POLEARM_UNWIELDY: WeaponAdjustment = {
 	stat: 'attacks',
 	amount: 0,
@@ -450,7 +450,7 @@ function startOf(text: string, where: string): StartRoll | null {
 }
 
 /**
- * The warband rating (p. 56): what every fighter on the roster cost with its
+ * The warband rating (p. 57): what every fighter on the roster cost with its
  * wargear, and their experience. The stash and the silver left do not count.
  */
 function rating(warband: Warband): number {
@@ -508,7 +508,7 @@ function build(
 	skillTables.set(meta.id, [...tables.values()]);
 	for (const t of skills) for (const s of t.skills) if (s.blackRot) blackRotCaps.set(s.id, s.blackRot.max);
 	const lore = new Map(lores.map((l) => [l.id, l]));
-	/* Skills fall under No Duplicates (p. 57); signature spells do not. An id
+	/* Skills fall under No Duplicates (p. 58); signature spells do not. An id
 	   the faction's tables or lores do not hold is a slip in the data, and so
 	   is an option two of a fighter's choices offer, since its picks are one list. */
 	const choicesOf = (f: RawFighter): FighterChoice[] => {
@@ -535,7 +535,7 @@ function build(
 		if (lost.length) throw new Error(`${where}: given ${lost.join(', ')} is not among its options`);
 		return choices;
 	};
-	/* Before each battle a caster prepares a random spell from each lore it knows (p. 34). */
+	/* Before each battle a caster prepares a random spell from each lore it knows (p. 35). */
 	const preparesOf = (f: RawFighter): BattleRoll[] =>
 		(f.prepares ?? []).map((id) => {
 			const known = lore.get(id) ?? fail(`Black Death City ${meta.id}/${f.id}: no spell lore ${id} to prepare from`);

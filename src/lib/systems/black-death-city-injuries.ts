@@ -1,6 +1,6 @@
 /**
- * Black Death City's injuries, step 2 of the aftermath (Playtest v1.20,
- * pp. 172–173): a fighter taken out of action rolls a D66 on the Injury
+ * Black Death City's injuries, step 2 of the aftermath (Playtest v1.21,
+ * pp. 173–174): a fighter taken out of action rolls a D66 on the Injury
  * Table, a Beast, Skeleton, Thrall, Wraith or Demon a D6 on its own table
  * instead – the first of them its keywords name, so a Rotling, Beast and
  * Demon, rolls as a Beast. An [Injury] is kept, temporary or permanent as
@@ -157,7 +157,7 @@ function table(_instance: FighterInstance, fighter: Fighter): InjuryTable {
 }
 
 export const injuries: Injuries = {
-	/* Black Rot spares Beasts, Demons and the Undead and kills at its fourth level (p. 172); a skill that stops the levels holds them at its most and never kills. */
+	/* Black Rot spares Beasts, Demons and the Undead and kills at its fourth level (p. 173); a skill that stops the levels holds them at its most and never kills. */
 	counter: (instance, fighter, key, total) => {
 		if (key !== BLACK_ROT) return { counts: true, dies: false };
 		const cap = capOf(instance);

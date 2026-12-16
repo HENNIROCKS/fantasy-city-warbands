@@ -27,20 +27,20 @@ The data is kept in the shape of the Warband Deck's hand-kept ruleset and follow
 
 ## Black Death City
 
-Transcribed from the Playtest v1.20, where the Fighters List, the scrolls, the Armoury lists and the tables do not always agree.
+Transcribed from the Playtest v1.21, where the Fighters List, the scrolls, the Armoury lists and the tables do not always agree.
 
 - [ ] Wargear is named as the Armoury list names it: Lantern/Torch (item page: Torchlight/Lantern)
 - [ ] Rotling: its Demonic Rot Strike has Rend –, as its scroll prints it, where the Cloister's melee table prints -1
-- [ ] Rotling: as a Beast and a Demon, it rolls on the Beast Injury Table, as the Playtest v1.03 named it, where v1.20 names both tables (p. 173)
-- [ ] Relics: named and numbered as their entries print them – 21–22 Ring of Roses, which the Relics table leaves out, and 46 Iron Ward, which it calls Talisman of Protection (pp. 187–189)
-- [ ] Relics count in the warband rating at their price, as step seven says (p. 180), where the Relics page says they do not (p. 187)
-- [ ] Noble's Rapier: a found one is a relic of 40 silver and sells for 40, as its relic entry prints it, where the Noble's own Rapier carries no price (pp. 65, 191)
-- [ ] Barrow Lord and Barrow Champion: as Skeletons, they roll on the Skeleton, Thrall & Wraith Injury Table, as printed, though they earn experience as no Thrall does (p. 173)
-- [ ] The Find: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Attacker's arrive then and the Defender's start in the 3rd round; which warband is the Attacker is decided by a roll-off the app does not take (p. 45)
-- [ ] Burn the Witch: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Disruptor's arrive then and the Ritualist's start in the 3rd round; which warband is the Disruptor the underdog picks, and the app does not ask (p. 51)
-- [ ] Rumours of Relics: the app asks for the flee test also while the warband claims a vault, where it need not take one; the player answers 2+ (p. 53)
-- [ ] Vessel of Black Rot: a fighter with 3 levels of Black Rot that rolls Black Rot or Chronic Black Rot again counts it as a Full Recovery, since it cannot gain any more levels (p. 134)
-- [ ] Nachtwraiths: Ivory Memento Mori as spelled elsewhere in the book, where Disenchantment Hall prints Momento (p. 146)
+- [ ] Rotling: as a Beast and a Demon, it rolls on the Beast Injury Table, as the Playtest v1.03 named it, where v1.21 names both tables (p. 174)
+- [ ] Relics: named and numbered as their entries print them – 21–22 Ring of Roses, which the Relics table leaves out, and 46 Iron Ward, which it calls Talisman of Protection (pp. 188–190)
+- [ ] Relics count in the warband rating at their price, as step seven says (p. 181), where the Relics page says they do not (p. 188)
+- [ ] Noble's Rapier: a found one is a relic of 40 silver and sells for 40, as its relic entry prints it, where the Noble's own Rapier carries no price (pp. 66, 192)
+- [ ] Barrow Lord and Barrow Champion: as Skeletons, they roll on the Skeleton, Thrall & Wraith Injury Table, as printed, though they earn experience as no Thrall does (p. 174)
+- [ ] The Find: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Attacker's arrive then and the Defender's start in the 3rd round; which warband is the Attacker is decided by a roll-off the app does not take (p. 46)
+- [ ] Burn the Witch: Battle → Reinforcements opens from the 2nd round for both warbands, where only the Disruptor's arrive then and the Ritualist's start in the 3rd round; which warband is the Disruptor the underdog picks, and the app does not ask (p. 52)
+- [ ] Rumours of Relics: the app asks for the flee test also while the warband claims a vault, where it need not take one; the player answers 2+ (p. 54)
+- [ ] Vessel of Black Rot: a fighter with 3 levels of Black Rot that rolls Black Rot or Chronic Black Rot again counts it as a Full Recovery, since it cannot gain any more levels (p. 135)
+- [ ] Nachtwraiths: Ivory Memento Mori as spelled elsewhere in the book, where Disenchantment Hall prints Momento (p. 147)
 
 ### Open upstream
 
