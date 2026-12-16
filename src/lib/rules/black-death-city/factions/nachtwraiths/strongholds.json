@@ -1,8 +1,8 @@
 {
 	"strongholds": [
 		{ "id": "old-village-hall", "name": "Old Village Hall", "rules": [
-			{ "name": "Place of Gathering", "text": "In step 6 of the aftermath sequence, roll 2 dice. If either result is a 6 you can recruit a Shade to your warband for 0 silver. If both results are a 6, you can recruit a Wraith to your warband for 0 silver." },
-			{ "name": "Horde of Wraiths", "text": "When determining if your warband must makes a flee test, you can ignore up to 3 Grave-wretches that are bloodied or taken down." }
+			{ "name": "Place of Gathering", "text": "In step 6 of the aftermath sequence, roll 2 dice. If either result is a 6 you can recruit a Grave Wretch to your warband for 0 silver. If both results are a 6, you can recruit a Wraith to your warband for 0 silver." },
+			{ "name": "Horde of Wraiths", "text": "When determining if your warband must make a flee test, you can ignore up to 3 Grave Wretches that are bloodied or taken down." }
 		] },
 		{ "id": "astronomers-tower", "name": "Astronomer's Tower", "rules": [
 			{ "name": "Scry the Firmament", "text": "At the start of each battle, roll 4 dice. If you roll a **double**, a **triple**, a **pair of doubles** or a **quadruple**, resolve the following special rule:\n\n- **[Double] Clear Moon:** You can ignore the first miscast by a friendly *Wizard* this battle.\n- **[Triple] Veiled Moon:** In step 3 of the aftermath sequence, each friendly *Wizard* earns 10 bonus experience for each spell they critically cast this battle.\n- **[Pair of Doubles] Blood Moon:** Increase the Willpower value of each friendly *Wizard* by 1 for the rest of the campaign.\n- **[Quadruple] Lunar Eclipse:** Each friendly *Wizard* immediately learns a new signature spell." }

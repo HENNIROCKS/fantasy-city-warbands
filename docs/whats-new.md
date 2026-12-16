@@ -4,6 +4,18 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 16 Dec 2026
+
+- **Black Death City**
+  - The app follows the Playtest v1.21 (was v1.20).
+  - Rumours of Relics: the twist First to Arrive adds 1 to the underdog's run rolls in the first round (was setting up within 12" of the entry point).
+  - No Quarter: the twists The Forsaken Quarter, Turf War and The Critical Quarter count victory marks (was domination marks).
+  - Nachtwraiths: Banshee Witch Blade 4+ (was 3+).
+  - Nachtwraiths: the Banshee Witch and the Banshee Matriarch are Banshees, so Wailing Lamentations counts them too.
+  - Nachtwraiths: the Halberd is on the Wraith List, 34 silver.
+  - Nachtwraiths: only the Wraith can take the Cursed Crossbow (was the Wraith Lord, the Executioner and the Wraith Champion too).
+  - Nachtwraiths: Place of Gathering recruits a Grave Wretch (was a Shade). Reaper counts the Scythe only.
+
 ## 9 Dec 2026
 
 - **Black Death City**

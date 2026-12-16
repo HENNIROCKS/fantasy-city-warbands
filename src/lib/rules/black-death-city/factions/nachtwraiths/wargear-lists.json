@@ -1,5 +1,6 @@
 {
-	"wraith": ["axe", "club-mace-hammer", "dagger", "flail", "great-club", "heavy-axe", "heavy-flail", "scythe", "spear", "sword", "zweihander", "cursed-crossbow", "spectral-banner"],
+	"wraith": ["axe", "club-mace-hammer", "dagger", "flail", "great-club", "halberd", "heavy-axe", "heavy-flail", "scythe", "spear", "sword", "zweihander", "spectral-banner"],
+	"wraith-ranged": ["cursed-crossbow"],
 	"champion": ["cursed-candelabra", "dark-hourglass", "ensorcelled-bell", "grimoire", "twilight-lantern", "warding-wisps", "mortuary-candle"],
 	"practitioner": ["arcane-staff", "ensorcelled-weapon"],
 	"wretch": ["axe", "club-mace-hammer", "sword", "dagger", "flail", "cursed-candelabra"],

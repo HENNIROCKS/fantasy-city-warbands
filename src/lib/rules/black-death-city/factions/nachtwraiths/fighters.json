@@ -55,7 +55,7 @@
 		"cost": 185,
 		"starting_experience": "60+d6",
 		"limit": { "min": 0, "max": null },
-		"keywords": ["leader", "wraith", "undead", "wizard", "fly"],
+		"keywords": ["leader", "wraith", "banshee", "undead", "wizard", "fly"],
 		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 5, "life": 6 },
 		"abilities": ["master-of-pale-magic", "ethereal", "banshee-scream"],
 		"prepares": ["pale-moon"],
@@ -89,8 +89,8 @@
 		"cost": 135,
 		"starting_experience": "40+d6",
 		"limit": { "min": 0, "max": 1 },
-		"keywords": ["champion", "wraith", "undead", "wizard", "fly"],
-		"profile": { "move": 5, "blade": 3, "bow": 6, "armour": 5, "initiative": 3, "willpower": 4, "life": 5 },
+		"keywords": ["champion", "wraith", "banshee", "undead", "wizard", "fly"],
+		"profile": { "move": 5, "blade": 4, "bow": 6, "armour": 5, "initiative": 3, "willpower": 4, "life": 5 },
 		"abilities": ["pale-magic", "ethereal", "banshee-scream"],
 		"prepares": ["pale-moon"],
 		"wargear_lists": ["champion", "practitioner"],
@@ -125,7 +125,7 @@
 		"keywords": ["henchman", "wraith", "undead", "fly"],
 		"profile": { "move": 5, "blade": 4, "bow": 4, "armour": 5, "initiative": 3, "willpower": 3, "life": 4 },
 		"abilities": ["ethereal"],
-		"wargear_lists": ["wraith"],
+		"wargear_lists": ["wraith", "wraith-ranged"],
 		"gear": []
 	},
 	{
