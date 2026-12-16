@@ -106,7 +106,7 @@ export const game: GameSystem = {
 		waiting: false,
 		marks: [],
 		/* With 1 point of life left a fighter is bloodied: it makes a move or an
-		   action in its activation, not both (p. 12). */
+		   action in its activation, not both (p. 13). */
 		wounded: { label: 'Bloodied', at: (life) => life - 1 },
 		/* Before the battle each caster prepares a spell from each lore it knows (p. 35). */
 		rolls: 'Prepared spells',
@@ -147,7 +147,7 @@ export const game: GameSystem = {
 		max: holdingData.max,
 		dice: 'D66',
 		table: holdingData.holdings.map((h) => ({ ...h, rules: h.rules ?? [] })) as Holding[],
-		/* A ransacked holding becomes a Ruined Hovel; each treasure claimed brings d3x5 (p. 181). */
+		/* A ransacked holding becomes a Ruined Hovel; each treasure claimed brings d3x5 (p. 180). */
 		ruined: 'ruined-hovel',
 		treasure: { label: 'Treasure claimed', roll: 'd3x5 each' },
 		stronghold: (warband, faction, battles = warband.history?.length ?? 0) => {
