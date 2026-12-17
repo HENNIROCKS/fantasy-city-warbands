@@ -134,8 +134,9 @@ export const game: GameSystem = {
 		income
 	},
 	advancement,
-	/* Death of a leader (Campaign Book, p. 8): a HERO takes the LEADER keyword. */
-	succession: { keyword: 'hero', none: 'No HERO is left. The Campaign Book has the warband disbanded and a new one started.' },
+	/* Death of a leader (Campaign Book, p. 8): a HERO takes the LEADER keyword –
+	   but not a BESTIAL one, such as the Norse Wanderers' Wulfen. */
+	succession: { keyword: 'hero', except: ['bestial'], none: 'No HERO is left to take the lead. The Campaign Book has the warband disbanded and a new one started.' },
 	/* The rarity roll (Campaign Book, p. 27): a HERO on a 6+, +1 for each HERO
 	   more helping, a d3 of a single-use piece. */
 	rarity: { keyword: 'hero', target: 6, helper: 1, singleUse: 3 },
@@ -752,6 +753,7 @@ const carrying = new Map<string, { raw: RawFighter; equipment: Allowance[] }>();
 /** Why a fighter takes nothing at all, whatever it is, or undefined where it takes some. */
 function takesNothing(raw: RawFighter): string | undefined {
 	if (raw.keywords.includes('beast')) return 'A BEAST fights with what is on its profile and cannot be given equipment';
+	if (raw.keywords.includes('bestial')) return 'A BESTIAL fighter uses its natural weapons and cannot be given equipment';
 	if (raw.keywords.includes('thrall')) return 'A THRALL cannot be equipped with any weapons, armour or equipment';
 	if (raw.abilities.includes('ascended')) return 'An Ascended fighter refuses to be equipped with any weapons, armour or equipment';
 	return undefined;

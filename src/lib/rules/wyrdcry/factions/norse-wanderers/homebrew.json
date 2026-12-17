@@ -1,0 +1,57 @@
+{
+  "keywords": [
+    { "id": "wulfen", "name": "WULFEN", "type": "race", "rules": [] },
+    { "id": "wolf", "name": "WOLF", "type": "race", "rules": [] },
+    { "id": "norse-wanderer", "name": "NORSE WANDERER", "type": "faction", "rules": [] },
+    { "id": "bestial", "name": "BESTIAL", "type": "trait", "rules": [] }
+  ],
+  "racial-limits": [
+    {
+      "id": "wulfen",
+      "name": "Wulfen",
+      "profile": {
+        "move": 10,
+        "fight": 7,
+        "shoot": 4,
+        "health": 30,
+        "bravery": 2
+      }
+    }
+  ],
+  "weapon-rules": [],
+  "weapons": [
+    {
+      "id": "mighty-bite",
+      "name": "Mighty Bite",
+      "type": "melee",
+      "range": { "min": 0, "max": 1 },
+      "attacks": 3,
+      "hit": 2,
+      "crit": 4,
+      "rules": ["pierce-1"],
+      "cost": 0
+    },
+    {
+      "id": "thrown-axes",
+      "name": "Thrown Axes",
+      "type": "ranged",
+      "range": { "min": 0, "max": 6 },
+      "attacks": 2,
+      "hit": 2,
+      "crit": 4,
+      "rules": ["pierce-1"],
+      "cost": 10
+    },
+    {
+      "id": "javelin",
+      "name": "Javelin",
+      "type": "ranged",
+      "range": { "min": 3, "max": 12 },
+      "attacks": 2,
+      "hit": 3,
+      "crit": 5,
+      "rules": ["pierce-2", "one-use"],
+      "cost": 20
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "wanderers",
+    "name": "Wanderers",
+    "phase": "aftermath",
+    "text": "After making an exploration roll in the aftermath sequence, a `NORSE WANDERER` warband may re-roll any dice results. You must keep the new result, even if it is worse. You can re-roll any dice result, except results of 1.",
+    "pick": null,
+    "options": [],
+    "effect": null
+  },
+  {
+    "id": "bestial",
+    "name": "Bestial",
+    "only": "bestial",
+    "phase": "battle",
+    "text": "A `BESTIAL` fighter is part person, part beast. They have the following penalties from this keyword:\n\n- Cannot pick up or carry tokens\n- Cannot be given equipment, but uses natural weapons\n- Cannot be the leader of the warband",
+    "pick": null,
+    "options": [],
+    "effect": null
+  }
+]

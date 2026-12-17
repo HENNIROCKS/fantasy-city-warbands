@@ -33,7 +33,9 @@ export function keywordsOf(instance: FighterInstance, fighter: Fighter, game: Ga
 export function canLead(instance: FighterInstance, faction: Faction, game: GameSystem): boolean {
 	const fighter = faction.fighters.find((f) => f.id === instance.fighterId);
 	if (!game.succession || !fighter || instance.away === 'dead') return false;
-	return keywordsOf(instance, fighter, game).includes(game.succession.keyword);
+	const { keyword, except = [] } = game.succession;
+	const held = keywordsOf(instance, fighter, game);
+	return held.includes(keyword) && !except.some((k) => held.includes(k));
 }
 
 /**

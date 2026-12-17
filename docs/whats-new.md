@@ -4,6 +4,11 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 17 Dec 2026
+
+- **Wyrdcry**
+  - New homebrew warband: the Norse Wanderers by Liver, with the Wulfen, the Wolf, Thrown Axes and the Javelin.
+
 ## 16 Dec 2026
 
 - **Black Death City**

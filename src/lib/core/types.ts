@@ -207,6 +207,8 @@ export interface GameSystem {
 	 */
 	succession?: {
 		keyword: string;
+		/** Keywords that keep a fighter from leading, whatever else it carries. */
+		except?: string[];
 		none: string;
 		/** What taking the lead means, for the aftermath's page; without it, that only the keyword passes on. */
 		note?: string;

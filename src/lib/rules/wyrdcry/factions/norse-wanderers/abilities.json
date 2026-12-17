@@ -1,0 +1,32 @@
+[
+  {
+    "id": "mountain-of-muscle",
+    "name": "Mountain of Muscle",
+    "type": "reaction",
+    "text": "A fighter can use this reaction after they are targeted by an attack action but before the hit rolls are made. Count up to two critical hits from that attack action as hits instead."
+  },
+  {
+    "id": "mighty-charge",
+    "name": "Mighty Charge",
+    "type": "double",
+    "text": "A fighter can only use this ability if there is an enemy fighter within 6\" of it. This fighter makes a free Move action, and must end that move action within 1\" of that enemy fighter. Then, allocate (X/2) damage points to that enemy fighter."
+  },
+  {
+    "id": "fearless",
+    "name": "Fearless",
+    "type": "trait",
+    "text": "This fighter automatically passes any Panic tests it is required to take."
+  },
+  {
+    "id": "berserk-charge",
+    "name": "Berserk Charge",
+    "type": "triple",
+    "text": "This fighter makes a free move action that must end closer to the nearest visible enemy fighter, and may then make a free melee attack action."
+  },
+  {
+    "id": "mighty-howl",
+    "name": "Mighty Howl",
+    "type": "double",
+    "text": "Select each enemy fighter within 6\" of this fighter. Until the end of the battle round, those fighters cannot make reactions."
+  }
+]

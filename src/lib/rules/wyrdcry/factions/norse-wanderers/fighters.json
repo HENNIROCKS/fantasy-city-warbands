@@ -1,0 +1,116 @@
+[
+  {
+    "id": "jarl",
+    "name": "Jarl",
+    "cost": 120,
+    "limit": { "min": 1, "max": 1 },
+    "description": "The Jarl of a Norse warband is the most battle hardened veteran of his group and often a lesser clan chieftain of his tribe.",
+    "profile": {
+      "move": 5,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 14,
+      "bravery": 3
+    },
+    "keywords": ["human", "norse-wanderer", "hero", "leader"],
+    "abilities": ["mountain-of-muscle", "mighty-charge"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "berserker",
+    "name": "Berserker",
+    "cost": 105,
+    "limit": { "min": 0, "max": 3 },
+    "description": "Berserkers charge into battle without any regard for their own safety and are really quite demented.",
+    "profile": {
+      "move": 5,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 12,
+      "bravery": 3
+    },
+    "keywords": ["human", "norse-wanderer", "hero"],
+    "abilities": ["fearless", "berserk-charge"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "wulfen",
+    "name": "Wulfen",
+    "cost": 160,
+    "limit": { "min": 0, "max": 1 },
+    "description": "When there is a full moon, the Wulfen turn into blood hungry beasts, part man, and part wolf.",
+    "profile": {
+      "move": 6,
+      "fight": 5,
+      "shoot": 3,
+      "defense": 3,
+      "health": 18,
+      "bravery": 3
+    },
+    "keywords": ["wulfen", "norse-wanderer", "hero", "bestial"],
+    "abilities": ["fearless", "berserk-charge", "mighty-howl"],
+    "gear": ["weapon:mighty-bite"],
+    "choose": null
+  },
+  {
+    "id": "marauder",
+    "name": "Marauder",
+    "cost": 70,
+    "limit": { "min": 0, "max": null },
+    "description": "Marauders have experienced bloodshed and have been trained to fight since they were children.",
+    "profile": {
+      "move": 5,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["human", "norse-wanderer", "henchman"],
+    "abilities": [],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "hunter",
+    "name": "Hunter",
+    "cost": 70,
+    "limit": { "min": 0, "max": 5 },
+    "description": "Hunters are expertly skilled in stalking the wild game of the Umbra.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 4,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["human", "norse-wanderer", "henchman"],
+    "abilities": [],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "wolf",
+    "name": "Wolf",
+    "cost": 115,
+    "limit": { "min": 0, "max": 3 },
+    "description": "The harsh lands of Norsca are inhabited by a great many ferocious beasts.",
+    "profile": {
+      "move": 8,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 12,
+      "bravery": 5
+    },
+    "keywords": ["wolf", "norse-wanderer", "terrifying", "beast"],
+    "abilities": ["mighty-howl"],
+    "gear": ["weapon:mighty-bite"],
+    "choose": null
+  }
+]
