@@ -1,0 +1,21 @@
+[
+  {
+    "id": "packs-strength",
+    "name": "Pack's Strength",
+    "phase": "battle",
+    "text": "[Trait] All `MOULDER` fighters have this trait. When this fighter makes an attack action, if the target is flanked, this fighter's weapons gain the Piercing 1 weapon rule. This stacks with existing Piercing values, up to Piercing 3.",
+    "pick": null,
+    "options": [],
+    "effect": null
+  },
+  {
+    "id": "flesh-moulding",
+    "name": "Flesh-Moulding",
+    "only": "beast",
+    "phase": "aftermath",
+    "text": "During the Manage Warband step of the aftermath sequence, you may attempt to perform Flesh-Moulding on this fighter, once per aftermath. An attempt costs 10gc for a Giant Rat, 30gc for a Wolf Rat and 50gc for a Rat Ogre. Make a Break Test: roll a dice and add 1 for each upgrade the fighter has; 2 copies of the same upgrade count as 1. A roll of 1 is always treated as a 1.\n\n- 1-2, Resistance: Nothing happens.\n- 3-8, Grafted Upgrade: Select an upgrade from the fighter's table in the warband's PDF and apply it to this fighter.\n- 9+, Disfigured for the Cause: Remove the fighter from your roster and gain 1 point of Favour.",
+    "pick": null,
+    "options": [],
+    "effect": null
+  }
+]

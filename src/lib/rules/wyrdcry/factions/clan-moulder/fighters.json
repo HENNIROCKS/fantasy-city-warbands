@@ -1,0 +1,116 @@
+[
+  {
+    "id": "packmaster",
+    "name": "Packmaster",
+    "cost": 120,
+    "limit": { "min": 1, "max": 1 },
+    "description": "Packmasters are experts at goading their charges - ferocious, half-mad creatures who can turn and attack with no warning.",
+    "profile": {
+      "move": 6,
+      "fight": 4,
+      "shoot": 4,
+      "defense": 0,
+      "health": 12,
+      "bravery": 5
+    },
+    "keywords": ["skaven", "moulder", "hero", "leader"],
+    "abilities": ["negative-reinforcement", "goading", "skittering-hordes"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "pack-apprentice",
+    "name": "Pack Apprentice",
+    "cost": 70,
+    "limit": { "min": 0, "max": 4 },
+    "description": "Many Pack Apprentices of Clan Moulder aspire to join the ranks of the Packmasters.",
+    "profile": {
+      "move": 6,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["skaven", "moulder", "hero"],
+    "abilities": ["negative-reinforcement", "goading"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "moulder-initiate",
+    "name": "Moulder Initiate",
+    "cost": 55,
+    "limit": { "min": 0, "max": 5 },
+    "description": "Often, slaves fall back to Clan Moulder in order to regain glory they never had.",
+    "profile": {
+      "move": 6,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 8,
+      "bravery": 6
+    },
+    "keywords": ["skaven", "moulder", "henchman"],
+    "abilities": ["goading"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "moulder-rat-ogre",
+    "name": "Moulder Rat Ogre",
+    "cost": 110,
+    "limit": { "min": 0, "max": 2 },
+    "description": "Rat Ogres are perhaps Clan Moulder's most infamous creation.",
+    "profile": {
+      "move": 6,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 20,
+      "bravery": 5
+    },
+    "keywords": ["skaven", "moulder", "terrifying", "beast"],
+    "abilities": ["stupidity", "bounding-leaps", "savage-mauling"],
+    "gear": ["weapon:sheer-brutality"],
+    "choose": null
+  },
+  {
+    "id": "moulder-giant-rat",
+    "name": "Moulder Giant Rat",
+    "cost": 50,
+    "limit": { "min": 0, "max": null },
+    "description": "Giant Rats are creations of the twisted genius of the Skaven. They are mutated monstrosities the size of dogs.",
+    "profile": {
+      "move": 8,
+      "fight": 2,
+      "shoot": 2,
+      "defense": 0,
+      "health": 6,
+      "bravery": 6
+    },
+    "keywords": ["skaven", "moulder", "beast"],
+    "abilities": [],
+    "gear": ["weapon:vicious-teeth"],
+    "choose": null
+  },
+  {
+    "id": "moulder-wolf-rat",
+    "name": "Moulder Wolf Rat",
+    "cost": 80,
+    "limit": { "min": 0, "max": 4 },
+    "description": "An aberrant and savage amalgamation of wolf and rat, the exact origin of the Skaven's Wolf Rat packs is unknown.",
+    "profile": {
+      "move": 8,
+      "fight": 3,
+      "shoot": 2,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["skaven", "moulder", "terrifying", "beast"],
+    "abilities": [],
+    "gear": ["weapon:warhound-savage-bite"],
+    "choose": null
+  }
+]

@@ -7,6 +7,7 @@ a cost, a rule, a new button. What is still to come is on the
 ## 17 Dec 2026
 
 - **Wyrdcry**
+  - New homebrew warband: Clan Moulder by Liver, with Rat Ogres, Wolf Rats and Giant Rats, the Beast Whip and the Thingcatcher. The cards of its beasts say how Flesh-Moulding works; write the upgrades into the notes. The app does not take the gold for an attempt off your warband.
   - New homebrew warband: the Dwarf Treasure Hunters by Liver, with Dwarven Pistols and Handguns that reach further while an Engineer is in the warband, Gromril Armour and 20 gc more with every income.
   - New homebrew warband: the Imperial Ogres by Liver. An Ogre counts as two to four fighters for the warband's size and for morale, the cards show the damage of Big Weapons, and the income follows their own table.
   - New homebrew warband: the Norse Wanderers by Liver, with the Wulfen, the Wolf, Thrown Axes and the Javelin.

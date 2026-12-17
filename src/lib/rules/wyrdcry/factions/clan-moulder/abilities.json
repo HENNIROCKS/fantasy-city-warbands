@@ -1,0 +1,38 @@
+[
+  {
+    "id": "negative-reinforcement",
+    "name": "Negative Reinforcement",
+    "type": "reaction",
+    "text": "A fighter can make this reaction when a visible friendly `BEAST` fighter within 6\" fails a Bravery Test. The fighter takes 1 damage and succeeds on the triggering Bravery Test, as well as all Bravery Tests until the end of the round."
+  },
+  {
+    "id": "goading",
+    "name": "Goading",
+    "type": "double",
+    "text": "Select a friendly `BEAST` fighter within (X)\" of this fighter and roll a die. On a 2+, it makes a free move action that must end closer to the nearest visible enemy fighter, and may then make a free melee attack action. Otherwise the goad turns: that fighter makes a free melee attack action targeting this fighter."
+  },
+  {
+    "id": "skittering-hordes",
+    "name": "Skittering Hordes",
+    "type": "triple",
+    "text": "Until the end of the battle round, add (X/2) to the Move characteristic of friendly fighters while they make a move action that starts within 6\" of this fighter."
+  },
+  {
+    "id": "stupidity",
+    "name": "Stupidity",
+    "type": "injury",
+    "text": "Unless activated within 3\" of a visible friendly `HERO` or enemy fighter, roll a die. On a 1-4, this fighter makes a Wait action. On a 5+, this fighter may activate as normal."
+  },
+  {
+    "id": "bounding-leaps",
+    "name": "Bounding Leaps",
+    "type": "double",
+    "text": "A fighter can only use this ability if there is a visible enemy fighter within 6\" of them. This fighter makes a free move action and must finish closer to the closest visible enemy fighter than they were at the start of that move action."
+  },
+  {
+    "id": "savage-mauling",
+    "name": "Savage Mauling",
+    "type": "triple",
+    "text": "This fighter makes a free melee attack action. Then, you may remove the target of that attack action from the battlefield, and place it back anywhere within 1\" of this fighter."
+  }
+]

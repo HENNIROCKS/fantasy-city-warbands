@@ -1,0 +1,37 @@
+{
+  "keywords": [{ "id": "moulder", "name": "MOULDER", "type": "faction", "rules": [] }],
+  "racial-limits": [],
+  "weapon-rules": [
+    {
+      "id": "grappling-2",
+      "name": "GRAPPLING 2",
+      "text": "When making an attack action with this weapon, unless used as an off-hand weapon, subtract 2 from the target's Fight characteristic (to a minimum of 1).",
+      "effect": null
+    }
+  ],
+  "weapons": [
+    {
+      "id": "beast-whip",
+      "name": "Beast Whip",
+      "type": "melee",
+      "range": { "min": 0, "max": 3 },
+      "attacks": 3,
+      "hit": 1,
+      "crit": 3,
+      "rules": ["brutal", "whipcrack"],
+      "cost": 20
+    },
+    {
+      "id": "thingcatcher",
+      "name": "Thingcatcher",
+      "type": "melee",
+      "range": { "min": 0, "max": 2 },
+      "attacks": 3,
+      "hit": 2,
+      "crit": 3,
+      "rules": ["grappling-2", "unwieldy"],
+      "cost": 20
+    }
+  ],
+  "items": []
+}

@@ -26,6 +26,7 @@ The data is kept in the shape of the Warband Deck's hand-kept ruleset and follow
 - [ ] Playtest factions and racial limits: no characteristic of a BEASTMAN, ELF or WAR HOUND in a playtest faction can be raised with renown, as the Campaign Book 1.0 prints none for them (p. 11); the Shadow Warriors' homebrew limits for the ELF are not used
 - [ ] Dwarf Treasure Hunters: Gunsmith counts while the Engineer is alive on the roster, also when sitting a battle out, where their PDF says "while this fighter is in the warband"
 - [ ] Imperial Ogres: Big Weapons adds to the damage of an unarmed Ogre too, where their PDF says "their weapons"
+- [x] Clan Moulder: Flesh-Moulding once per fighter in an aftermath, where their PDF does not say how often
 
 ## Black Death City
 

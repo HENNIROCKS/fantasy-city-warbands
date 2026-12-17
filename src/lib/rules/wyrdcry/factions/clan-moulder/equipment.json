@@ -1,0 +1,15 @@
+[
+  { "id": "weapon:dagger", "allow": "all" },
+  { "id": "weapon:club", "allow": "all" },
+  { "id": "weapon:spear", "allow": "all" },
+  { "id": "weapon:sword", "allow": "all" },
+  { "id": "weapon:halberd", "allow": "all" },
+  { "id": "weapon:beast-whip", "allow": "all" },
+  { "id": "weapon:thingcatcher", "allow": "all" },
+  { "id": "weapon:flail", "allow": "all" },
+  { "id": "weapon:sling", "allow": "all" },
+  { "id": "weapon:warplock-pistol", "allow": "hero" },
+  { "id": "item:light-armour", "allow": "all" },
+  { "id": "item:heavy-armour", "allow": "hero" },
+  { "id": "item:shield", "allow": "all" }
+]

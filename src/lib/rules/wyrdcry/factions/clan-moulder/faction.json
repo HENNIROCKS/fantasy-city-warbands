@@ -1,0 +1,11 @@
+{
+  "id": "clan-moulder",
+  "name": "Clan Moulder",
+  "keyword": "MOULDER",
+  "warband_size": { "min": 3, "max": 20 },
+  "origin": "homebrew",
+  "version": "1.2",
+  "may_hire": ["arch-warlock", "beastman-warrior", "master-moulder", "thief", "warlock"],
+  "author": "Liver",
+  "source": { "name": "Clan Moulder", "url": "https://drive.google.com/file/d/1nOoFUuLpvCLE0OAU4TfeqQANWtkP3mwx/view" }
+}
