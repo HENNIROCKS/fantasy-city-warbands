@@ -7,6 +7,7 @@ a cost, a rule, a new button. What is still to come is on the
 ## 17 Dec 2026
 
 - **Wyrdcry**
+  - New homebrew warband: the Dwarf Treasure Hunters by Liver, with Dwarven Pistols and Handguns that reach further while an Engineer is in the warband, Gromril Armour and 20 gc more with every income.
   - New homebrew warband: the Norse Wanderers by Liver, with the Wulfen, the Wolf, Thrown Axes and the Javelin.
 
 ## 16 Dec 2026

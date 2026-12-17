@@ -27,7 +27,7 @@
 	import { bonusBlocked, freeHireOpen, setOpponent, setTieWon, toggleBonus, underdogOf, underdogSide, type UnderdogState } from '$lib/core/underdog';
 	import { battleMarks, byRoll, ranged, scenarioOf, scoreOf, setScenario, setTwist, setupValues, takesFleeTest, twistsOf } from '$lib/core/scenario';
 	import { applyGroups, arrive, groupRule, groupSide, groupsFor, inReserve, moveFighter, reinforcementTable, resetGroups, swapFighters, toggleStart } from '$lib/core/groups';
-	import { fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
+	import { companyOf, fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
 	import { gainsCounter } from '$lib/core/earns';
 	import { toFragment } from '$lib/core/link';
 	import { recordBattle, startBattleEnd, today, type BattleEnd } from '$lib/core/history';
@@ -207,7 +207,7 @@
 			{ ...own, roster, reminders, setup: setupValues(system.game, w, faction, battle) },
 			...w.fighters.map((f) => {
 				const state = stateOf(battle, f.instanceId);
-				return fighterCard(f, faction, system.game, w.picks, state.used, w.next, state.rolled);
+				return fighterCard(f, faction, system.game, w.picks, state.used, w.next, state.rolled, companyOf(w));
 			}),
 			...hired
 		];

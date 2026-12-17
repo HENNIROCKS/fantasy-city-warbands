@@ -7,7 +7,7 @@
  * a card already shows, so the two cannot come apart.
  */
 
-import { fighterCard, warbandCard, type CardEntry, type FighterCardData, type WarbandCardData } from './card';
+import { companyOf, fighterCard, warbandCard, type CardEntry, type FighterCardData, type WarbandCardData } from './card';
 import type { Faction, GameSystem, Warband } from './types';
 
 export interface RosterFighter {
@@ -167,7 +167,7 @@ function collectRules(cards: FighterCardData[]): RosterRule[] {
 
 export function toRoster(warband: Warband, faction: Faction, game: GameSystem): Roster {
 	const card: WarbandCardData = warbandCard(warband, faction, game);
-	const fighters = warband.fighters.map((f) => fighterCard(f, faction, game, warband.picks));
+	const fighters = warband.fighters.map((f) => fighterCard(f, faction, game, warband.picks, [], [], {}, companyOf(warband)));
 	const split = game.roster.split ? game.weaponStats.findIndex((s) => s.key === game.roster.split) : -1;
 	const counters = game.campaign?.fighter.filter((c) => c.key !== game.roster.marks?.key).map((c) => c.key) ?? [];
 

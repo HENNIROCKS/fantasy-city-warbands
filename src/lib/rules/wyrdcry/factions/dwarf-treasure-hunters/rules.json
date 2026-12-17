@@ -1,0 +1,20 @@
+[
+  {
+    "id": "grudge",
+    "name": "Grudge",
+    "phase": "battle",
+    "text": "Whenever an enemy fighter takes a friendly `TREASURE HUNTER` out of action, they are assigned a grudge token. Grudge tokens are never removed, and may stack on the same fighter over the course of the battle.\n\nWhenever a `TREASURE HUNTER` is activated, they may do one of the following against a visible enemy fighter with one or more grudge tokens:\n\n- Make a free Move action, which must end closer to that enemy fighter\n- Add 1 to their Fight characteristic for each grudge token on that fighter, when making Melee Attack actions against them\n- Add 1 to their Shoot characteristic for each grudge token on that fighter, when making Ranged Attack actions against them",
+    "pick": null,
+    "options": [],
+    "effect": null
+  },
+  {
+    "id": "stern-negotiators",
+    "name": "Stern Negotiators",
+    "phase": "aftermath",
+    "text": "`TREASURE HUNTER` warbands earn an additional 20 gold coins whenever they collect income in the aftermath sequence.",
+    "pick": null,
+    "options": [],
+    "effect": { "kind": "income", "bonus": 20 }
+  }
+]

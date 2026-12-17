@@ -263,10 +263,13 @@ export function heldUses(used: UsedPiece[], carried: string[], faction: Faction)
 	});
 }
 
+/** Who is in the warband, by fighter id, the dead left out: what one of them does may reach the others' cards. */
+export const companyOf = (warband: Warband): string[] => warband.fighters.filter((f) => f.away !== 'dead').map((f) => f.fighterId);
+
 /**
  * `used` are the single-use pieces the fighter used in the battle running and
  * `rolled` what it rolled before it, `next` what the warband's last exploring
- * left for its next battle.
+ * left for its next battle; `company` is who is in the warband with it.
  */
 export function fighterCard(
 	instance: FighterInstance,
@@ -275,7 +278,8 @@ export function fighterCard(
 	picks: Record<string, string[]> = {},
 	used: UsedPiece[] = [],
 	next: NextBattle[] = [],
-	rolled: Record<string, number> = {}
+	rolled: Record<string, number> = {},
+	company: string[] = []
 ): FighterCardData {
 	const fighter = faction.fighters.find((f) => f.id === instance.fighterId);
 	const type = fighter?.name ?? instance.fighterId;
@@ -301,7 +305,7 @@ export function fighterCard(
 		.map(({ wargear, count }): CardWeapon => {
 			/* What the game's rules change for what else the fighter carries, such as
 			   Dual Wielding's extra attack, belongs to the weapon in hand, so it is the row's own number. */
-			const adjusted = game.weaponAdjustments?.(wargear, count, carried.map((c) => c.wargear), faction) ?? [];
+			const adjusted = game.weaponAdjustments?.(wargear, count, carried.map((c) => c.wargear), faction, company) ?? [];
 			/* A level spent on this weapon, such as a heroic talent's point of critical damage, or an injury's cut to its reach. */
 			const raised = changed.filter((w) => w.wargear === wargear.id);
 			const figures = game.weaponStats.map((s): { value: string; explanation?: CardExplanation } => {
@@ -310,9 +314,11 @@ export function fighterCard(
 				const value = level?.value ?? base;
 				const changes = adjusted.filter((a) => a.stat === s.key && a.amount);
 				const amount = changes.reduce((sum, a) => sum + a.amount, 0);
-				const shown = amount && /^\d+$/.test(value) ? String(Number(value) + amount) : value;
+				/* A plain number, or a range in inches, `6"`. */
+				const [, number, inches] = value.match(/^(\d+)("?)$/) ?? [];
+				const shown = amount && number ? `${Number(number) + amount}${inches}` : value;
 				if (shown === base) return { value: shown };
-				/* A figure that is a sum says what it adds up from; one a level sets, such as `2/4`, says what it moved by. */
+				/* A figure that is a sum says what it adds up from; a range in inches and one a level sets, such as `2/4`, say what moved them. */
 				if (/^\d+$/.test(base) && /^\d+$/.test(value)) {
 					const layers: StatLayer[] = [
 						{ kind: 'base', source: 'Profile', amount: Number(base) },
@@ -321,7 +327,11 @@ export function fighterCard(
 					];
 					return { value: shown, explanation: { title: s.label, result: shown, layers } };
 				}
-				const facts = [{ label: 'Profile', value: base }, ...(level ? [{ label: level.source, value: moved(base, value) ?? value }] : [])];
+				const facts = [
+					{ label: 'Profile', value: base },
+					...(level ? [{ label: level.source, value: moved(base, value) ?? value }] : []),
+					...(number ? changes.map((a) => ({ label: a.rule.name, value: `${a.amount > 0 ? '+' : ''}${a.amount}${inches}` })) : [])
+				];
 				return { value: shown, explanation: { title: s.label, result: shown, facts } };
 			});
 			const values = figures.map((f) => f.value);

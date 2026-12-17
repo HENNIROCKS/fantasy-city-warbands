@@ -1,0 +1,33 @@
+[
+  {
+    "id": "over-my-dead-body",
+    "name": "Over My Dead Body",
+    "type": "reaction",
+    "text": "A fighter can use this reaction after they are targeted by an attack action but before the hit rolls are made. Count up to two critical hits from that attack action as hits instead."
+  },
+  {
+    "id": "mine-by-right",
+    "name": "Mine by Right",
+    "type": "double",
+    "text": "Select an objective marker or treasure token on the battlefield. Until the end of the battle round, the first enemy fighter that ends a move within 1\" of that objective marker or picks up the token is assigned a grudge token."
+  },
+  {
+    "id": "settle-grudge",
+    "name": "Settle Grudge",
+    "type": "double",
+    "text": "During this fighter's next attack action, for each grudge token on the target fighter, you may add 1 to the damage points allocated by each hit and critical hit."
+  },
+  {
+    "id": "gunsmith",
+    "name": "Gunsmith",
+    "type": "trait",
+    "text": "While this fighter is in the warband, you may increase the range of all Dwarven Pistols by 3\" and all Dwarven Handguns by 6\".",
+    "effect": { "kind": "range", "weapons": { "dwarven-pistol": 3, "dwarven-handgun": 6 } }
+  },
+  {
+    "id": "me-own-design",
+    "name": "Me Own Design",
+    "type": "triple",
+    "text": "This fighter may immediately reload one of their equipped weapons with the reload special rule."
+  }
+]

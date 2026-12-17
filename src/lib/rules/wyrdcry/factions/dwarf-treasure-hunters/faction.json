@@ -1,0 +1,12 @@
+{
+  "id": "dwarf-treasure-hunters",
+  "name": "Dwarf Treasure Hunters",
+  "keyword": "TREASURE HUNTERS",
+  "warband_size": { "min": 3, "max": 12 },
+  "origin": "homebrew",
+  "version": "1.1",
+  "may_hire": ["freelance-knight", "ogre-bodyguard", "thief", "troll-slayer", "warrior-priest"],
+  "never_hire": ["warlock"],
+  "author": "Liver",
+  "source": { "name": "Dwarf Treasure Hunters", "url": "https://drive.google.com/file/d/1BeYIwfjcDL_dqwWlBmlFmmmLXxjd6D1T/view" }
+}

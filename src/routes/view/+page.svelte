@@ -3,7 +3,7 @@
 	import { APP_TITLE } from '$lib/app';
 	import Deck from '$lib/components/Deck.svelte';
 	import PageHeader from '$lib/components/PageHeader.svelte';
-	import { fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
+	import { companyOf, fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
 	import { fromFragment } from '$lib/core/link';
 	import type { Known } from '$lib/core/transfer';
 	import type { Warband } from '$lib/core/types';
@@ -46,7 +46,7 @@
 	const cards = $derived.by<DeckCard[]>(() => {
 		const w = warband;
 		if (!w || !system || !faction) return [];
-		return [warbandCard(w, faction, system.game), ...w.fighters.map((f) => fighterCard(f, faction, system.game, w.picks))];
+		return [warbandCard(w, faction, system.game), ...w.fighters.map((f) => fighterCard(f, faction, system.game, w.picks, [], [], {}, companyOf(w)))];
 	});
 </script>
 

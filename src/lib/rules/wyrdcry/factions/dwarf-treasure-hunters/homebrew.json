@@ -1,0 +1,64 @@
+{
+  "keywords": [{ "id": "treasure-hunters", "name": "TREASURE HUNTERS", "type": "faction", "rules": [] }],
+  "racial-limits": [
+    {
+      "id": "dwarf",
+      "name": "Dwarf",
+      "profile": {
+        "move": 5,
+        "fight": 6,
+        "shoot": 6,
+        "health": 30,
+        "bravery": 2
+      }
+    }
+  ],
+  "weapon-rules": [],
+  "weapons": [
+    {
+      "id": "dwarven-axe",
+      "name": "Dwarven Axe",
+      "type": "melee",
+      "range": { "min": 0, "max": 1 },
+      "attacks": 3,
+      "hit": 2,
+      "crit": 4,
+      "rules": ["parry"],
+      "cost": 20
+    },
+    {
+      "id": "dwarven-handgun",
+      "name": "Dwarven Handgun",
+      "type": "ranged",
+      "range": { "min": 0, "max": 18 },
+      "attacks": 2,
+      "hit": 4,
+      "crit": 6,
+      "rules": ["reload", "pierce-2"],
+      "cost": 55
+    },
+    {
+      "id": "dwarven-pistol",
+      "name": "Dwarven Pistol",
+      "type": "ranged",
+      "range": { "min": 0, "max": 6 },
+      "attacks": 2,
+      "hit": 4,
+      "crit": 6,
+      "rules": ["reload", "brace", "pierce-2", "point-blank"],
+      "cost": 35
+    }
+  ],
+  "items": [
+    {
+      "id": "gromril-armour",
+      "slot": "body",
+      "name": "Gromril Armour",
+      "type": "armour",
+      "text": "Increase this fighter's Armour characteristic by 3.",
+      "effects": [{ "characteristic": "defense", "bonus": 3 }],
+      "cost": 100,
+      "rarity": "common"
+    }
+  ]
+}

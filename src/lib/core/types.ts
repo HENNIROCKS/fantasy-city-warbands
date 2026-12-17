@@ -142,9 +142,11 @@ export interface GameSystem {
 	 * carries: Wyrdcry's Dual Wielding adds an attack to two of the same melee
 	 * weapon, Black Death City's Held Items take one off a two-handed melee
 	 * weapon. `count` is how many of the weapon it carries, `carried` every
-	 * piece it carries, the weapon included, once each.
+	 * piece it carries, the weapon included, once each. `company` are the fighter
+	 * ids of the warband's living, for what one of them does to the weapons of
+	 * all, such as the Dwarfs' Gunsmith.
 	 */
-	weaponAdjustments?: (weapon: Wargear, count: number, carried: Wargear[], faction: Faction) => WeaponAdjustment[];
+	weaponAdjustments?: (weapon: Wargear, count: number, carried: Wargear[], faction: Faction, company: string[]) => WeaponAdjustment[];
 	/**
 	 * The profile a fighter fights with that carries no weapon in hand, as
 	 * Wyrdcry's Unarmed, and the keywords of fighters that never do – a BEAST

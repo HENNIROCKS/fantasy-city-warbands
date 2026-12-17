@@ -8,9 +8,8 @@ import type { ChoiceEffect, Faction, FactionCounter, Fighter, FighterChoice, Gam
 import { advancement } from './wyrdcry-renown';
 import { explore } from './wyrdcry-explore';
 import { shardRolls, wyrdcryInjuries } from './wyrdcry-injuries';
-import { weaponRules, weapons } from './wyrdcry-homebrew';
+import { items, weaponRules, weapons } from './wyrdcry-homebrew';
 
-import items from '$lib/rules/wyrdcry/items.json';
 import universal from '$lib/rules/wyrdcry/universal-abilities.json';
 import campaign from '$lib/rules/wyrdcry/campaign.json';
 import curatedConditions from '$lib/rules/wyrdcry/conditions.json';
@@ -71,7 +70,10 @@ export const game: GameSystem = {
 		{ key: 'damage', label: 'Damage' }
 	],
 	universal: universal.map((u) => ({ name: u.name, text: u.text, type: u.type, keyword: u.keyword })),
-	weaponAdjustments: (weapon, count) => (count > 1 && weapon.kind === 'melee' ? [DUAL_WIELDING] : []),
+	weaponAdjustments: (weapon, count, _carried, faction, company) => [
+		...(count > 1 && weapon.kind === 'melee' ? [DUAL_WIELDING] : []),
+		...company.flatMap((id) => reaches.get(`${faction.id}/${id}`)?.filter((r) => r.weapon === weapon.id).map((r) => r.adjustment) ?? [])
+	],
 	carry,
 	/* "A fighter that isn't equipped with any melee weapon is considered to be
 	   unarmed, and uses the Unarmed weapon profile." BEAST and THRALL are out
@@ -261,7 +263,8 @@ function holdersOf(warband: Warband, talent: string, among: string[]): string[] 
  * Step 4 of the aftermath: a favour for each shard, one more for a win and one
  * for each Bootlicker that came through (p. 15), then the income of the standing
  * the warband now holds, so a rise counts at once – `raised` standings higher
- * for the underdog's Bounty, the highest at most. The gold goes into the purse,
+ * for the underdog's Bounty, the highest at most – and what a rule of the
+ * faction's adds, such as the Dwarfs' Stern Negotiators. The gold goes into the purse,
  * which counts the warband's value in.
  */
 function income(warband: Warband, _game: GameSystem, result: 'win' | 'draw' | 'loss' | null, shards: number, survivors: string[], raised: number) {
@@ -271,7 +274,8 @@ function income(warband: Warband, _game: GameSystem, result: 'win' | 'draw' | 'l
 	const held = tierFor(before + favour);
 	const tiers = campaign.favour_tiers;
 	const tier = tiers[Math.min(tiers.indexOf(held) + raised, tiers.length - 1)];
-	const gold = tier.income + tier.per_shard * shards;
+	const extra = extraIncome.get(warband.factionId);
+	const gold = tier.income + tier.per_shard * shards + (extra?.bonus ?? 0);
 	const rises = held.label !== tierFor(before).label;
 	const licked = bootlickers.length ? ` – ${bootlickers.length} for Bootlicker (${bootlickers.join(', ')})` : '';
 	const bounty = tier !== held ? ` as ${tier.label} (Bounty)` : '';
@@ -280,7 +284,7 @@ function income(warband: Warband, _game: GameSystem, result: 'win' | 'draw' | 'l
 		gold,
 		lines: [
 			{ gain: `+${favour} favour`, why: `→ ${before + favour}, ${held.label}${rises ? ' (a rise in standing)' : ''}${licked}` },
-			{ gain: `+${gold} gc`, why: `– ${tier.income} gc${shards ? ` and ${shards} × ${tier.per_shard} gc` : ''}${bounty}` }
+			{ gain: `+${gold} gc`, why: `– ${tier.income} gc${shards ? ` and ${shards} × ${tier.per_shard} gc` : ''}${bounty}${extra ? `, ${extra.bonus} gc for ${extra.name}` : ''}` }
 		]
 	};
 }
@@ -366,6 +370,8 @@ interface RawFaction {
 	source?: Source;
 	/** Hired swords a homebrew faction adds itself to, beside those whose own file names it. */
 	may_hire?: string[];
+	/** Hired swords it may not hire though their own file opens them to every faction, such as the Warlock. */
+	never_hire?: string[];
 }
 
 /**
@@ -449,8 +455,9 @@ interface RawRule {
 
 /**
  * What a rule does that the app counts, as the Warband Deck's ruleset writes
- * it: a stage of Zeal (`except` a keyword id), a weight in the morale, or how
- * many fighters with one keyword the warband may have for each with another.
+ * it: a stage of Zeal (`except` a keyword id), a weight in the morale, how
+ * many fighters with one keyword the warband may have for each with another, or
+ * gold added to every income.
  */
 interface RawEffect {
 	kind: string;
@@ -467,6 +474,8 @@ interface RawEffect {
 	keyword?: string;
 	per?: string;
 	max?: number;
+	/** With `kind: 'income'`: the gold it adds. */
+	bonus?: number;
 }
 
 /**
@@ -505,6 +514,8 @@ interface RawAbility {
 	/** What using it costs: `double`, `triple`, `reaction`; `trait` for one that is always on. */
 	type: string;
 	text: string;
+	/** What it adds to the range of weapons, by id, while its fighter is in the warband. */
+	effect?: { kind: 'range'; weapons: Record<string, number> };
 }
 
 /**
@@ -750,6 +761,12 @@ const itemOf = new Map(items.map((i) => [`item:${i.id}`, i]));
 /** What the shared form leaves out and the carrying rules read, by faction and fighter id. */
 const carrying = new Map<string, { raw: RawFighter; equipment: Allowance[] }>();
 
+/** What a fighter in the warband adds to the range of its weapons, whoever carries them, by faction and fighter id. */
+const reaches = new Map<string, { weapon: string; adjustment: WeaponAdjustment }[]>();
+
+/** The gold a faction's rule adds to every income, by faction id. */
+const extraIncome = new Map<string, { name: string; bonus: number }>();
+
 /** Why a fighter takes nothing at all, whatever it is, or undefined where it takes some. */
 function takesNothing(raw: RawFighter): string | undefined {
 	if (raw.keywords.includes('beast')) return 'A BEAST fights with what is on its profile and cannot be given equipment';
@@ -917,7 +934,19 @@ function build(
 	abilities: RawAbility[]
 ): Faction {
 	const ability = new Map(abilities.map((a) => [a.id, a]));
-	for (const raw of fighters) carrying.set(`${meta.id}/${raw.id}`, { raw, equipment });
+	for (const raw of fighters) {
+		carrying.set(`${meta.id}/${raw.id}`, { raw, equipment });
+		const reach = raw.abilities.flatMap((id) => {
+			const a = ability.get(id);
+			const longer = Object.entries(a?.effect?.weapons ?? {});
+			/* Worded for the weapon, whoever carries it: the ability's own text speaks of its fighter. */
+			const each = longer.map(([weapon, amount]) => `${weaponOf.get(`weapon:${weapon}`)?.name ?? weapon} +${amount}"`).join(', ');
+			const text = `While ${article(raw.name)} ${raw.name} is in the warband, these weapons reach further: ${each}.`;
+			return longer.map(([weapon, amount]) => ({ weapon: `weapon:${weapon}`, adjustment: { stat: 'range', amount, rule: { name: a!.name, text } } }));
+		});
+		if (reach.length) reaches.set(`${meta.id}/${raw.id}`, reach);
+	}
+	for (const r of rules) if (r.effect?.kind === 'income' && r.effect.bonus) extraIncome.set(meta.id, { name: r.name, bonus: r.effect.bonus });
 
 	return {
 		id: meta.id,
@@ -1048,7 +1077,8 @@ export const factions: Faction[] = folders.map((folder) =>
 );
 
 /* A homebrew faction may add itself to a hired sword, which keeps what its own source prints. */
-const addedHires = folders.map((folder) => file<RawFaction>(folder, 'faction')).filter((f) => f.may_hire?.length);
+const metas = folders.map((folder) => file<RawFaction>(folder, 'faction'));
+const addedHires = metas.filter((f) => f.may_hire?.length);
 
 /* A hired sword arrives with what it carries and takes nothing more. */
 const hirelings: Hireling[] = hiredSwords
@@ -1072,7 +1102,7 @@ const hirelings: Hireling[] = hiredSwords
 				...(choice ? { choices: [choice] } : {})
 			},
 			wargear: [...new Set([...h.gear, ...(choice?.options ?? []).flatMap((o) => o.gear ?? [])])].flatMap((id) => catalogue.get(id) ?? []),
-			factions: h.may_hire.length ? [...h.may_hire, ...addedHires.filter((f) => f.may_hire?.includes(h.id)).map((f) => f.id)] : factions.map((f) => f.id),
+			factions: h.may_hire.length ? [...h.may_hire, ...addedHires.filter((f) => f.may_hire?.includes(h.id)).map((f) => f.id)] : metas.filter((f) => !f.never_hire?.includes(h.id)).map((f) => f.id),
 			origin: h.origin,
 			...(h.source ? { source: h.source } : {}),
 			...(h.not_with ? { notWith: h.not_with } : {})

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "thane",
+    "name": "Thane",
+    "cost": 135,
+    "limit": { "min": 1, "max": 1 },
+    "description": "Not first in line to a throne, and unlikely ever to be, these temporarily embarrassed lordlings are certain that one good haul of treasure is all that stands between them and a hold of their own.",
+    "profile": {
+      "move": 4,
+      "fight": 4,
+      "shoot": 4,
+      "defense": 0,
+      "health": 16,
+      "bravery": 3
+    },
+    "keywords": ["dwarf", "treasure-hunters", "hero", "leader"],
+    "abilities": ["over-my-dead-body", "mine-by-right"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "kinsman",
+    "name": "Kinsman",
+    "cost": 120,
+    "limit": { "min": 0, "max": 3 },
+    "description": "Bound by blood, a kinsman has followed their thane through more scrapes than they can to count. Hardened by countless expeditions, they stand ready whenever the call comes, axes at the ready.",
+    "profile": {
+      "move": 4,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 16,
+      "bravery": 3
+    },
+    "keywords": ["dwarf", "treasure-hunters", "hero"],
+    "abilities": ["settle-grudge"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "engineer",
+    "name": "Engineer",
+    "cost": 100,
+    "limit": { "min": 0, "max": 1 },
+    "description": "Dwarven Engineers are masters of blackpowder weapons and often accompany surface expeditions to try out their inventions in a hostile environment.",
+    "profile": {
+      "move": 4,
+      "fight": 3,
+      "shoot": 4,
+      "defense": 0,
+      "health": 14,
+      "bravery": 4
+    },
+    "keywords": ["dwarf", "treasure-hunters", "hero"],
+    "abilities": ["gunsmith", "me-own-design"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "clansman",
+    "name": "Clansman",
+    "cost": 80,
+    "limit": { "min": 0, "max": null },
+    "description": "Not blood kin, but clan all the same. These dwarven warriors fight for the thrill of the open road and the promise of a good haul.",
+    "profile": {
+      "move": 4,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 0,
+      "health": 12,
+      "bravery": 4
+    },
+    "keywords": ["dwarf", "treasure-hunters", "henchman"],
+    "abilities": [],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "ranger",
+    "name": "Ranger",
+    "cost": 80,
+    "limit": { "min": 0, "max": 4 },
+    "description": "Dwarf Rangers are scouts and wilderness warriors who serve as the eyes and ears of most Dwarf settlements.",
+    "profile": {
+      "move": 4,
+      "fight": 3,
+      "shoot": 4,
+      "defense": 0,
+      "health": 12,
+      "bravery": 4
+    },
+    "keywords": ["dwarf", "treasure-hunters", "henchman"],
+    "abilities": [],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "beardling",
+    "name": "Beardling",
+    "cost": 55,
+    "limit": { "min": 0, "max": null },
+    "description": "These are young Dwarfs who have joined the retinue of an experienced Dwarf treasure hunter hoping to make their fortune.",
+    "profile": {
+      "move": 4,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["dwarf", "treasure-hunters", "henchman"],
+    "abilities": [],
+    "gear": [],
+    "choose": null
+  }
+]

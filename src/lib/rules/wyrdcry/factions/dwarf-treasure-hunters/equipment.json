@@ -1,0 +1,17 @@
+[
+  { "id": "weapon:dagger", "allow": "all" },
+  { "id": "weapon:club", "allow": "all" },
+  { "id": "weapon:axe", "allow": "all" },
+  { "id": "weapon:dwarven-axe", "allow": "hero" },
+  { "id": "weapon:sword", "allow": "all" },
+  { "id": "weapon:warhammer", "allow": "all" },
+  { "id": "weapon:great-weapon", "allow": "all" },
+  { "id": "weapon:spear", "allow": "all" },
+  { "id": "weapon:crossbow", "allow": "all" },
+  { "id": "weapon:dwarven-handgun", "allow": "hero" },
+  { "id": "weapon:dwarven-pistol", "allow": "hero" },
+  { "id": "item:shield", "allow": "all" },
+  { "id": "item:light-armour", "allow": "all" },
+  { "id": "item:heavy-armour", "allow": "all" },
+  { "id": "item:gromril-armour", "allow": "hero" }
+]
