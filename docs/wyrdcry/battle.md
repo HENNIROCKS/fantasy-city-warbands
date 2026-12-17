@@ -36,7 +36,8 @@ Round 5 is the last: after it, only **End battle** is left.
 **Morale.** The app tells you when your warband wavers. In the next
 round each card asks for its Bravery test, and a failed test is marked
 *Panicked*. A Plague Novice, or a Goblin among the Greenskin Marauders, counts
-as half a fighter out of action, as their faction rules say.
+as half a fighter out of action, as their faction rules say. An Imperial Ogre
+counts as many fighters as its *Size*.
 
 **Channel Magic.** A wizard's card has it under **Universal Actions**, with
 the Magical Calamity table to roll on. Damage the table deals goes on with

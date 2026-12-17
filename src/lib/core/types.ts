@@ -40,8 +40,9 @@ export interface GroupLimit {
 
 /**
  * A change one of the game's rules makes to a weapon's column, and the rule,
- * shown with the weapon. With `amount: 0` it adds only the rule, which the card
- * then does not mark as included.
+ * shown with the weapon. The amount goes onto both figures of a pair such as
+ * `2/4`. With `amount: 0` it adds only the rule, which the card then does not
+ * mark as included.
  */
 export interface WeaponAdjustment {
 	stat: string;
@@ -144,9 +145,10 @@ export interface GameSystem {
 	 * weapon. `count` is how many of the weapon it carries, `carried` every
 	 * piece it carries, the weapon included, once each. `company` are the fighter
 	 * ids of the warband's living, for what one of them does to the weapons of
-	 * all, such as the Dwarfs' Gunsmith.
+	 * all, such as the Dwarfs' Gunsmith; `fighter` is its bearer, for what it does
+	 * to its own weapons, such as the Imperial Ogres' Big Weapons.
 	 */
-	weaponAdjustments?: (weapon: Wargear, count: number, carried: Wargear[], faction: Faction, company: string[]) => WeaponAdjustment[];
+	weaponAdjustments?: (weapon: Wargear, count: number, carried: Wargear[], faction: Faction, company: string[], fighter?: Fighter) => WeaponAdjustment[];
 	/**
 	 * The profile a fighter fights with that carries no weapon in hand, as
 	 * Wyrdcry's Unarmed, and the keywords of fighters that never do – a BEAST
@@ -1230,6 +1232,8 @@ export interface Fighter {
 	cost: number;
 	/** `min: 1` is a fighter the warband must have, not one it may have. */
 	limit: Span;
+	/** As how many fighters it counts for the warband's size and its morale, where its rules say so: 4 for a SIZE 4. Without it, one. */
+	counts?: number;
 	keywords: string[];
 	/**
 	 * Keyed by the game's `StatDef.key`. Null where the profile prints a dash,

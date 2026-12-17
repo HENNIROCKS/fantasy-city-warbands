@@ -1,0 +1,11 @@
+{
+  "id": "imperial-ogres",
+  "name": "Imperial Ogres",
+  "keyword": "IMPERIAL OGRES",
+  "warband_size": { "min": 3, "max": 20 },
+  "origin": "homebrew",
+  "version": "1.2",
+  "may_hire": ["elf-ranger", "freelance-knight", "necromancer", "thief", "troll-slayer", "warrior-priest"],
+  "author": "Liver",
+  "source": { "name": "Imperial Ogres", "url": "https://drive.google.com/file/d/1YvNdpS4VcrW9fpcHChzyab0-lXj954ZA/view" }
+}

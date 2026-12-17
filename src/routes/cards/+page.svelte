@@ -222,7 +222,7 @@
 	function wavers(): boolean {
 		const morale = system?.game.battle?.wavering;
 		if (!morale) return false;
-		const roster = cards.flatMap((c) => (c.kind === 'fighter' && !c.hired ? [{ instanceId: c.instanceId, weight: c.weight }] : []));
+		const roster = cards.flatMap((c) => (c.kind === 'fighter' && !c.hired ? [{ instanceId: c.instanceId, size: c.size, weight: c.weight }] : []));
 		return isWavering(battle, roster, morale.wavers);
 	}
 

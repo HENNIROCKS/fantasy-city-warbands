@@ -1,0 +1,28 @@
+[
+  {
+    "id": "battlefield-rations",
+    "name": "Battlefield Rations",
+    "phase": "aftermath",
+    "text": "Part of an Imperial Ogre's salary includes Battlefield Rations - a nicely phrased term for the corpses of the fallen! Hence, the appropriate cost is deducted from their income. `IMPERIAL OGRES` receive income as follows:\n\n- Disposable: 80gc + 5gc/shard\n- Recognized: 100gc + 10gc/shard\n- Valued: 120gc + 15gc/shard\n- Favoured: 140gc + 20gc/shard",
+    "pick": null,
+    "options": [],
+    "effect": {
+      "kind": "income",
+      "tiers": [
+        { "income": 80, "per_shard": 5 },
+        { "income": 100, "per_shard": 10 },
+        { "income": 120, "per_shard": 15 },
+        { "income": 140, "per_shard": 20 }
+      ]
+    }
+  },
+  {
+    "id": "size",
+    "name": "Size",
+    "phase": "battle",
+    "text": "The `SIZE X` keyword denominates models with extreme sizes. It grants the following modifiers:\n\n- A `SIZE X` model counts as X models for your warband's size, including for morale and Wavering.\n- A `SIZE X` model counts as X models when controlling objectives. If the model is a `HERO`, `SIZE X` takes priority over the `HERO` rule.",
+    "pick": null,
+    "options": [],
+    "effect": null
+  }
+]

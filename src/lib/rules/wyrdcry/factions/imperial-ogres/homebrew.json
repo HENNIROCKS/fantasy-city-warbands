@@ -1,0 +1,36 @@
+{
+  "keywords": [
+    { "id": "imperial-ogres", "name": "IMPERIAL OGRES", "type": "faction", "rules": [] },
+    { "id": "size-2", "name": "SIZE 2", "type": "trait", "rules": [] },
+    { "id": "size-3", "name": "SIZE 3", "type": "trait", "rules": [] },
+    { "id": "size-4", "name": "SIZE 4", "type": "trait", "rules": [] }
+  ],
+  "racial-limits": [
+    {
+      "id": "ogre",
+      "name": "Ogre",
+      "profile": {
+        "move": 6,
+        "fight": 7,
+        "shoot": 7,
+        "health": 30,
+        "bravery": 3
+      }
+    }
+  ],
+  "weapon-rules": [],
+  "weapons": [
+    {
+      "id": "ironfist",
+      "name": "Ironfist",
+      "type": "melee",
+      "range": { "min": 0, "max": 1 },
+      "attacks": 3,
+      "hit": 2,
+      "crit": 4,
+      "rules": ["parry", "pierce-1", "brutal"],
+      "cost": 30
+    }
+  ],
+  "items": []
+}

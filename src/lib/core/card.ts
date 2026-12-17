@@ -12,7 +12,7 @@ import { gainsCounter, ruleIdsOf } from './earns';
 import { keywordsOf } from './leader';
 import { RESULT_LABELS, displayDate, newestFirst, opponent, results, tally } from './history';
 import { warbandCost } from './validate';
-import { chosenOptions, fighterCost, fighterSections, fighterType, formatStat, profileOf, purse } from './warband';
+import { chosenOptions, fighterCost, fighterSections, fighterType, formatStat, profileOf, purse, warbandSize } from './warband';
 
 /** Why a fighter sits out, as its card's band and the back of its card say it. */
 export const AWAY_LABELS: Record<AwayReason, string> = {
@@ -204,7 +204,9 @@ export interface FighterCardData {
 	unknown: boolean;
 	/** Hired for the battle running, not on the roster: it counts toward no morale and has no back to write on. */
 	hired?: true;
-	/** What it counts for when the warband's morale is judged: 1, or less where a faction rule says so. */
+	/** As how many fighters of the warband's it counts: 1, or more where its rules say so. */
+	size: number;
+	/** What it counts for out of action when the warband's morale is judged: its size, or less where a faction rule says so. */
 	weight: number;
 }
 
@@ -298,74 +300,84 @@ export function fighterCard(
 	const stripped = uses.flatMap(({ piece }) => (piece.used?.strips ? [{ rule: piece.used.strips, source: piece.name }] : []));
 	const nameOf = (id: string) => faction.wargear.find((w) => w.id === id)?.name ?? id;
 
+	/* What the game's rules change for what else the fighter carries, such as
+	   Dual Wielding's extra attack, belongs to the weapon in hand, so it is the row's own number. */
+	const adjustments = (wargear: Wargear, count: number) =>
+		game.weaponAdjustments?.(wargear, count, carried.map((c) => c.wargear), faction, company, fighter) ?? [];
+	const weaponRow = ({ wargear, count }: { wargear: Wargear; count: number }): CardWeapon => {
+		const adjusted = adjustments(wargear, count);
+		/* A level spent on this weapon, such as a heroic talent's point of critical damage, or an injury's cut to its reach. */
+		const raised = changed.filter((w) => w.wargear === wargear.id);
+		const figures = game.weaponStats.map((s): { value: string; explanation?: CardExplanation } => {
+			const level = raised.find((w) => w.stat === s.key);
+			const base = wargear.profile?.[s.key] ?? '–';
+			const value = level?.value ?? base;
+			const changes = adjusted.filter((a) => a.stat === s.key && a.amount);
+			const amount = changes.reduce((sum, a) => sum + a.amount, 0);
+			/* A plain number, or a range in inches, `6"`. */
+			const [, number, inches] = value.match(/^(\d+)("?)$/) ?? [];
+			/* A hit and its critical, `2/4`, both moved by the amount. */
+			const [, hit, crit] = value.match(/^(\d+)\/(\d+)$/) ?? [];
+			const shown = amount && number ? `${Number(number) + amount}${inches}` : amount && hit ? `${Number(hit) + amount}/${Number(crit) + amount}` : value;
+			if (shown === base) return { value: shown };
+			/* A figure that is a sum says what it adds up from; a range in inches and one a level sets, such as `2/4`, say what moved them. */
+			if (/^\d+$/.test(base) && /^\d+$/.test(value)) {
+				const layers: StatLayer[] = [
+					{ kind: 'base', source: 'Profile', amount: Number(base) },
+					...(level ? [{ kind: 'permanent' as const, source: level.source, amount: Number(value) - Number(base) }] : []),
+					...changes.map((a) => ({ kind: 'equipment' as const, source: a.rule.name, amount: a.amount }))
+				];
+				return { value: shown, explanation: { title: s.label, result: shown, layers } };
+			}
+			const facts = [
+				{ label: 'Profile', value: base },
+				...(level ? [{ label: level.source, value: moved(base, value) ?? value }] : []),
+				...(number || hit
+					? changes.map((a) => {
+							const by = `${a.amount > 0 ? '+' : ''}${a.amount}`;
+							return { label: a.rule.name, value: hit ? `${by}/${by}` : `${by}${inches}` };
+						})
+					: [])
+			];
+			return { value: shown, explanation: { title: s.label, result: shown, facts } };
+		});
+		const values = figures.map((f) => f.value);
+		/* A rule a single-use piece gave the weapon, and one a piece took off it for the battle, which keeps its line and says so. */
+		const own = [...(wargear.rules ?? []), ...adjusted.map((a) => a.rule)];
+		const gained = uses
+			.flatMap(({ piece, on }) => {
+				const rule = on === wargear.id ? piece.used?.weapon?.rule : undefined;
+				return rule ? [{ rule, source: piece.name }] : [];
+			})
+			.filter(({ rule }, i, all) => !own.some((r) => r.name === rule.name) && all.findIndex((g) => g.rule.name === rule.name) === i)
+			.map(({ rule, source }) => ({ name: rule.name, text: `${rule.text} From ${source}, until the battle ends.` }));
+		const rules = [
+			...own,
+			...gained,
+			...raised.map((w) => ({ name: w.source, text: `Counted into the ${game.weaponStats.find((s) => s.key === w.stat)?.label ?? w.stat} above.` }))
+		]
+			/* A rule of the game's that changes the row says it is in the row already. */
+			.map((r): CardEntry => {
+				const off = stripped.find((s) => s.rule === r.name);
+				if (off) return { label: r.name, text: `Not in this battle: ${off.source}.` };
+				return { label: r.name, text: r.text, ...(adjusted.some((a) => a.rule.name === r.name && a.amount) ? { note: 'Already included.' } : {}) };
+			})
+			.sort((a, b) => a.label.localeCompare(b.label));
+		const name = times(wargear.name, count);
+		return {
+			name,
+			values,
+			explained: figures.map((f) => f.explanation),
+			explanation: rules.length
+				? { title: name, facts: game.weaponStats.map((s, i) => ({ label: s.label, value: values[i] })), rules }
+				: undefined
+		};
+	};
 	/* Ranged ahead of melee, otherwise in the order they are carried. */
 	const weapons = carried
 		.filter(({ wargear }) => wargear.kind === 'melee' || wargear.kind === 'ranged')
 		.sort((a, b) => Number(a.wargear.kind === 'melee') - Number(b.wargear.kind === 'melee'))
-		.map(({ wargear, count }): CardWeapon => {
-			/* What the game's rules change for what else the fighter carries, such as
-			   Dual Wielding's extra attack, belongs to the weapon in hand, so it is the row's own number. */
-			const adjusted = game.weaponAdjustments?.(wargear, count, carried.map((c) => c.wargear), faction, company) ?? [];
-			/* A level spent on this weapon, such as a heroic talent's point of critical damage, or an injury's cut to its reach. */
-			const raised = changed.filter((w) => w.wargear === wargear.id);
-			const figures = game.weaponStats.map((s): { value: string; explanation?: CardExplanation } => {
-				const level = raised.find((w) => w.stat === s.key);
-				const base = wargear.profile?.[s.key] ?? '–';
-				const value = level?.value ?? base;
-				const changes = adjusted.filter((a) => a.stat === s.key && a.amount);
-				const amount = changes.reduce((sum, a) => sum + a.amount, 0);
-				/* A plain number, or a range in inches, `6"`. */
-				const [, number, inches] = value.match(/^(\d+)("?)$/) ?? [];
-				const shown = amount && number ? `${Number(number) + amount}${inches}` : value;
-				if (shown === base) return { value: shown };
-				/* A figure that is a sum says what it adds up from; a range in inches and one a level sets, such as `2/4`, say what moved them. */
-				if (/^\d+$/.test(base) && /^\d+$/.test(value)) {
-					const layers: StatLayer[] = [
-						{ kind: 'base', source: 'Profile', amount: Number(base) },
-						...(level ? [{ kind: 'permanent' as const, source: level.source, amount: Number(value) - Number(base) }] : []),
-						...changes.map((a) => ({ kind: 'equipment' as const, source: a.rule.name, amount: a.amount }))
-					];
-					return { value: shown, explanation: { title: s.label, result: shown, layers } };
-				}
-				const facts = [
-					{ label: 'Profile', value: base },
-					...(level ? [{ label: level.source, value: moved(base, value) ?? value }] : []),
-					...(number ? changes.map((a) => ({ label: a.rule.name, value: `${a.amount > 0 ? '+' : ''}${a.amount}${inches}` })) : [])
-				];
-				return { value: shown, explanation: { title: s.label, result: shown, facts } };
-			});
-			const values = figures.map((f) => f.value);
-			/* A rule a single-use piece gave the weapon, and one a piece took off it for the battle, which keeps its line and says so. */
-			const own = [...(wargear.rules ?? []), ...adjusted.map((a) => a.rule)];
-			const gained = uses
-				.flatMap(({ piece, on }) => {
-					const rule = on === wargear.id ? piece.used?.weapon?.rule : undefined;
-					return rule ? [{ rule, source: piece.name }] : [];
-				})
-				.filter(({ rule }, i, all) => !own.some((r) => r.name === rule.name) && all.findIndex((g) => g.rule.name === rule.name) === i)
-				.map(({ rule, source }) => ({ name: rule.name, text: `${rule.text} From ${source}, until the battle ends.` }));
-			const rules = [
-				...own,
-				...gained,
-				...raised.map((w) => ({ name: w.source, text: `Counted into the ${game.weaponStats.find((s) => s.key === w.stat)?.label ?? w.stat} above.` }))
-			]
-				/* A rule of the game's that changes the row says it is in the row already. */
-				.map((r): CardEntry => {
-					const off = stripped.find((s) => s.rule === r.name);
-					if (off) return { label: r.name, text: `Not in this battle: ${off.source}.` };
-					return { label: r.name, text: r.text, ...(adjusted.some((a) => a.rule.name === r.name && a.amount) ? { note: 'Already included.' } : {}) };
-				})
-				.sort((a, b) => a.label.localeCompare(b.label));
-			const name = times(wargear.name, count);
-			return {
-				name,
-				values,
-				explained: figures.map((f) => f.explanation),
-				explanation: rules.length
-					? { title: name, facts: game.weaponStats.map((s, i) => ({ label: s.label, value: values[i] })), rules }
-					: undefined
-			};
-		});
+		.map(weaponRow);
 
 	/* Whether a weapon has a rule, its own or one a single-use piece gave it for the battle. */
 	const holds = (weapon: Wargear, name: string) =>
@@ -460,7 +472,12 @@ export function fighterCard(
 	const inHand = unarmed?.armed ?? ((w: Wargear) => w.kind === 'melee');
 	if (unarmed && fighter && !carried.some(({ wargear }) => inHand(wargear)) && !keywords.some((k) => unarmed.except.includes(k))) {
 		const weapon = unarmed.instead?.find((i) => keywords.includes(i.keyword))?.weapon ?? unarmed.weapon;
-		weapons.push({ name: weapon.name, values: game.weaponStats.map((s) => weapon.profile?.[s.key] ?? '–') });
+		/* Its figures are explained only where a rule moves them. */
+		weapons.push(
+			adjustments(weapon, 1).length
+				? weaponRow({ wargear: weapon, count: 1 })
+				: { name: weapon.name, values: game.weaponStats.map((s) => weapon.profile?.[s.key] ?? '–') }
+		);
 	}
 
 	/* A pick that only raises a characteristic or gives a keyword is in the
@@ -518,7 +535,12 @@ export function fighterCard(
 		...[...advanced.stats, ...injured.stats, ...shown].map((c) => c.source),
 		...options.filter((o) => o.bonus && !raises(o)).map((o) => o.name)
 	]);
-	const included = ownRules.filter((r) => changing.has(r.name) || [...changing].some((s) => r.name.startsWith(`${s} (`)));
+	/* A rule of its own that moves the figures of a weapon it fights with, as Big Weapons. */
+	const moving = [...carried.map((c) => c.wargear), ...(unarmed ? [unarmed.weapon] : [])]
+		.flatMap((w) => adjustments(w, 1))
+		.filter((a) => a.amount)
+		.map((a) => a.rule);
+	const included = ownRules.filter((r) => moving.some((m) => m.name === r.name && m.text === r.text) || changing.has(r.name) || [...changing].some((s) => r.name.startsWith(`${s} (`)));
 	const fighterRules = ruleEntries(
 		ownRules,
 		new Map([
@@ -549,7 +571,8 @@ export function fighterCard(
 	return {
 		kind: 'fighter',
 		instanceId: instance.instanceId,
-		weight: faction.weights?.[instance.fighterId] ?? 1,
+		size: fighter?.counts ?? 1,
+		weight: (fighter?.counts ?? 1) * (faction.weights?.[instance.fighterId] ?? 1),
 		name: instance.name.trim() || 'Unnamed fighter',
 		unnamed: !instance.name.trim(),
 		/* Named after its role where it picked one: River Troll. */
@@ -814,8 +837,8 @@ export function warbandCard(warband: Warband, faction: Faction, game: GameSystem
 					label: 'Fighters',
 					value:
 						faction.size.max === null
-							? String(warband.fighters.length)
-							: `${warband.fighters.length} / ${faction.size.max}`
+							? String(warbandSize(warband, faction))
+							: `${warbandSize(warband, faction)} / ${faction.size.max}`
 				},
 				...(game.deployment ? [{ key: 'deployment', label: 'Deployment', value: String(game.deployment) }] : []),
 				...values

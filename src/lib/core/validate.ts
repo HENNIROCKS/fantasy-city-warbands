@@ -13,7 +13,7 @@
 import { LEADER, activeEffects, isGrouped, limitOf } from './effects';
 import { canLead, keywordsOf, lostLeader, recruitedLeader } from './leader';
 import { findIssues } from './finds';
-import { chosenOptions, fighterCost, fighterName, offeredOptions, pickOf, purse } from './warband';
+import { chosenOptions, fighterCost, fighterName, offeredOptions, pickOf, purse, warbandSize } from './warband';
 import type { Faction, Fighter, FighterChoice, GameSystem, Issue, Span, Warband } from './types';
 
 function describe(span: Span): string {
@@ -79,12 +79,13 @@ export function validate(warband: Warband, game: GameSystem, faction: Faction): 
 		});
 	}
 
-	const size = compare(warband.fighters.length, faction.size);
+	const count = warbandSize(warband, faction);
+	const size = compare(count, faction.size);
 	if (size) {
 		issues.push({
 			code: 'size',
 			kind: size,
-			message: `A warband has ${describe(faction.size)} fighters, this one has ${warband.fighters.length}.`,
+			message: `A warband has ${describe(faction.size)} fighters, this one ${count === warband.fighters.length ? 'has' : 'counts as'} ${count}.`,
 			short: size === 'excess' ? 'Warband full' : 'Too few fighters'
 		});
 	}

@@ -89,6 +89,12 @@ export function purse(warband: Warband, game: GameSystem, faction: Faction): num
 	return (warband.gold ?? game.budget) + pickedPurse(warband, faction);
 }
 
+/** How many fighters the warband counts as, for its faction's size: one each, or what the fighter's `counts` says. */
+export function warbandSize(warband: Warband, faction: Faction): number {
+	const counts = new Map(faction.fighters.map((f) => [f.id, f.counts ?? 1]));
+	return warband.fighters.reduce((sum, f) => sum + (counts.get(f.fighterId) ?? 1), 0);
+}
+
 /** The warband with its whole purse at `total`, its `gold` written without what its picks add while they count. */
 export function withPurse(warband: Warband, faction: Faction, total: number): Warband {
 	return { ...warband, gold: total - pickedPurse(warband, faction) };

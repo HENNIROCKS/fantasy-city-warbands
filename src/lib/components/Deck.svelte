@@ -210,7 +210,7 @@
 	const toAct = $derived(remaining(battle, fighterIds, offMarks));
 	/* A hired fighter acts with the rest but leaves the warband's morale and its flee test alone. */
 	const roster = $derived(
-		cards.flatMap((c) => (c.kind === 'fighter' && !c.hired ? [{ instanceId: c.instanceId, weight: c.weight, health: c.health.value }] : []))
+		cards.flatMap((c) => (c.kind === 'fighter' && !c.hired ? [{ instanceId: c.instanceId, size: c.size, weight: c.weight, health: c.health.value }] : []))
 	);
 	const wavering = $derived(rules?.wavering ? isWavering(battle, roster, rules.wavering.wavers) : false);
 	/* Whether the end of this round asks the warband's flee test. */

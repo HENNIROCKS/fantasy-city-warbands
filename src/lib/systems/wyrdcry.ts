@@ -70,9 +70,10 @@ export const game: GameSystem = {
 		{ key: 'damage', label: 'Damage' }
 	],
 	universal: universal.map((u) => ({ name: u.name, text: u.text, type: u.type, keyword: u.keyword })),
-	weaponAdjustments: (weapon, count, _carried, faction, company) => [
+	weaponAdjustments: (weapon, count, _carried, faction, company, fighter) => [
 		...(count > 1 && weapon.kind === 'melee' ? [DUAL_WIELDING] : []),
-		...company.flatMap((id) => reaches.get(`${faction.id}/${id}`)?.filter((r) => r.weapon === weapon.id).map((r) => r.adjustment) ?? [])
+		...company.flatMap((id) => reaches.get(`${faction.id}/${id}`)?.filter((r) => r.weapon === weapon.id).map((r) => r.adjustment) ?? []),
+		...((fighter && heavier.get(`${faction.id}/${fighter.id}`)) ?? [])
 	],
 	carry,
 	/* "A fighter that isn't equipped with any melee weapon is considered to be
@@ -264,8 +265,9 @@ function holdersOf(warband: Warband, talent: string, among: string[]): string[] 
  * for each Bootlicker that came through (p. 15), then the income of the standing
  * the warband now holds, so a rise counts at once – `raised` standings higher
  * for the underdog's Bounty, the highest at most – and what a rule of the
- * faction's adds, such as the Dwarfs' Stern Negotiators. The gold goes into the purse,
- * which counts the warband's value in.
+ * faction's adds, such as the Dwarfs' Stern Negotiators. A faction may have a
+ * table of its own, as the Imperial Ogres' Battlefield Rations. The gold goes
+ * into the purse, which counts the warband's value in.
  */
 function income(warband: Warband, _game: GameSystem, result: 'win' | 'draw' | 'loss' | null, shards: number, survivors: string[], raised: number) {
 	const before = warband.tally?.favour ?? 0;
@@ -275,7 +277,9 @@ function income(warband: Warband, _game: GameSystem, result: 'win' | 'draw' | 'l
 	const tiers = campaign.favour_tiers;
 	const tier = tiers[Math.min(tiers.indexOf(held) + raised, tiers.length - 1)];
 	const extra = extraIncome.get(warband.factionId);
-	const gold = tier.income + tier.per_shard * shards + (extra?.bonus ?? 0);
+	const table = ownIncome.get(warband.factionId);
+	const paid = table?.tiers[tiers.indexOf(tier)] ?? tier;
+	const gold = paid.income + paid.per_shard * shards + (extra?.bonus ?? 0);
 	const rises = held.label !== tierFor(before).label;
 	const licked = bootlickers.length ? ` – ${bootlickers.length} for Bootlicker (${bootlickers.join(', ')})` : '';
 	const bounty = tier !== held ? ` as ${tier.label} (Bounty)` : '';
@@ -284,7 +288,7 @@ function income(warband: Warband, _game: GameSystem, result: 'win' | 'draw' | 'l
 		gold,
 		lines: [
 			{ gain: `+${favour} favour`, why: `→ ${before + favour}, ${held.label}${rises ? ' (a rise in standing)' : ''}${licked}` },
-			{ gain: `+${gold} gc`, why: `– ${tier.income} gc${shards ? ` and ${shards} × ${tier.per_shard} gc` : ''}${bounty}${extra ? `, ${extra.bonus} gc for ${extra.name}` : ''}` }
+			{ gain: `+${gold} gc`, why: `– ${paid.income} gc${shards ? ` and ${shards} × ${paid.per_shard} gc` : ''}${bounty}${table ? `, by ${table.name}` : ''}${extra ? `, ${extra.bonus} gc for ${extra.name}` : ''}` }
 		]
 	};
 }
@@ -456,8 +460,8 @@ interface RawRule {
 /**
  * What a rule does that the app counts, as the Warband Deck's ruleset writes
  * it: a stage of Zeal (`except` a keyword id), a weight in the morale, how
- * many fighters with one keyword the warband may have for each with another, or
- * gold added to every income.
+ * many fighters with one keyword the warband may have for each with another,
+ * gold added to every income, or an income table of the faction's own.
  */
 interface RawEffect {
 	kind: string;
@@ -476,6 +480,8 @@ interface RawEffect {
 	max?: number;
 	/** With `kind: 'income'`: the gold it adds. */
 	bonus?: number;
+	/** With `kind: 'income'`: what each standing earns in place of the game's, in the order of its standings. */
+	tiers?: { income: number; per_shard: number }[];
 }
 
 /**
@@ -514,8 +520,15 @@ interface RawAbility {
 	/** What using it costs: `double`, `triple`, `reaction`; `trait` for one that is always on. */
 	type: string;
 	text: string;
-	/** What it adds to the range of weapons, by id, while its fighter is in the warband. */
-	effect?: { kind: 'range'; weapons: Record<string, number> };
+	/**
+	 * What it does that the app counts: add to the range of weapons, by id, while
+	 * its fighter is in the warband; add to the hit and critical damage of its
+	 * fighter's weapons; or let its fighter take equipment, by prefixed id, that is sold to others only.
+	 */
+	effect?:
+		| { kind: 'range'; weapons: Record<string, number> }
+		| { kind: 'damage'; bonus: number }
+		| { kind: 'allow'; equipment: string[] };
 }
 
 /**
@@ -764,8 +777,20 @@ const carrying = new Map<string, { raw: RawFighter; equipment: Allowance[] }>();
 /** What a fighter in the warband adds to the range of its weapons, whoever carries them, by faction and fighter id. */
 const reaches = new Map<string, { weapon: string; adjustment: WeaponAdjustment }[]>();
 
+/** What a fighter adds to the damage of its own weapons, by faction and fighter id. */
+const heavier = new Map<string, WeaponAdjustment[]>();
+
 /** The gold a faction's rule adds to every income, by faction id. */
 const extraIncome = new Map<string, { name: string; bonus: number }>();
+
+/** The income table a faction has of its own, by faction id. */
+const ownIncome = new Map<string, { name: string; tiers: { income: number; per_shard: number }[] }>();
+
+/** As how many fighters one with these keywords counts: X for a SIZE X. */
+function countsOf(keywords: string[]): { counts?: number } {
+	const size = keywords.flatMap((k) => k.match(/^size-(\d+)$/)?.[1] ?? [])[0];
+	return size ? { counts: Number(size) } : {};
+}
 
 /** Why a fighter takes nothing at all, whatever it is, or undefined where it takes some. */
 function takesNothing(raw: RawFighter): string | undefined {
@@ -935,18 +960,24 @@ function build(
 ): Faction {
 	const ability = new Map(abilities.map((a) => [a.id, a]));
 	for (const raw of fighters) {
-		carrying.set(`${meta.id}/${raw.id}`, { raw, equipment });
-		const reach = raw.abilities.flatMap((id) => {
-			const a = ability.get(id);
-			const longer = Object.entries(a?.effect?.weapons ?? {});
+		const own = raw.abilities.flatMap((id) => ability.get(id) ?? []);
+		const allowed = own.flatMap((a) => (a.effect?.kind === 'allow' ? a.effect.equipment : []));
+		carrying.set(`${meta.id}/${raw.id}`, { raw, equipment: equipment.map((e) => (allowed.includes(e.id) ? { ...e, allow: 'all' } : e)) });
+		const damage = own.flatMap((a) =>
+			a.effect?.kind === 'damage' ? [{ stat: 'damage', amount: a.effect.bonus, rule: { name: a.name, text: a.text, type: a.type } }] : []
+		);
+		if (damage.length) heavier.set(`${meta.id}/${raw.id}`, damage);
+		const reach = own.flatMap((a) => {
+			const longer = Object.entries(a.effect?.kind === 'range' ? a.effect.weapons : {});
 			/* Worded for the weapon, whoever carries it: the ability's own text speaks of its fighter. */
 			const each = longer.map(([weapon, amount]) => `${weaponOf.get(`weapon:${weapon}`)?.name ?? weapon} +${amount}"`).join(', ');
 			const text = `While ${article(raw.name)} ${raw.name} is in the warband, these weapons reach further: ${each}.`;
-			return longer.map(([weapon, amount]) => ({ weapon: `weapon:${weapon}`, adjustment: { stat: 'range', amount, rule: { name: a!.name, text } } }));
+			return longer.map(([weapon, amount]) => ({ weapon: `weapon:${weapon}`, adjustment: { stat: 'range', amount, rule: { name: a.name, text } } }));
 		});
 		if (reach.length) reaches.set(`${meta.id}/${raw.id}`, reach);
 	}
 	for (const r of rules) if (r.effect?.kind === 'income' && r.effect.bonus) extraIncome.set(meta.id, { name: r.name, bonus: r.effect.bonus });
+	for (const r of rules) if (r.effect?.kind === 'income' && r.effect.tiers) ownIncome.set(meta.id, { name: r.name, tiers: r.effect.tiers });
 
 	return {
 		id: meta.id,
@@ -981,6 +1012,7 @@ function build(
 				name: f.name,
 				cost: f.cost,
 				limit: f.limit,
+				...countsOf(f.keywords),
 				keywords: f.keywords,
 				profile: f.profile,
 				rules: f.abilities.flatMap((id) => {

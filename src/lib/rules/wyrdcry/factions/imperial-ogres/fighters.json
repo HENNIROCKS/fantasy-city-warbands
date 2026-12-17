@@ -1,0 +1,78 @@
+[
+  {
+    "id": "crusher",
+    "name": "Imperial Ogre Crusher",
+    "cost": 190,
+    "limit": { "min": 1, "max": 1 },
+    "description": "The Crusher of an Imperial Ogre Warband is a fierce fighter that can easily beat the warband's foes to a pulp.",
+    "profile": {
+      "move": 5,
+      "fight": 5,
+      "shoot": 4,
+      "defense": 1,
+      "health": 20,
+      "bravery": 4
+    },
+    "keywords": ["ogre", "imperial-ogres", "hero", "leader", "size-4"],
+    "abilities": ["big-weapons", "musclebound-brute", "maneater", "bull-charge"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "bull",
+    "name": "Imperial Ogre Bull",
+    "cost": 175,
+    "limit": { "min": 0, "max": 2 },
+    "description": "Ogre Bulls are large, brutal, and extremely violent - much larger than a human and with an immense body mass.",
+    "profile": {
+      "move": 5,
+      "fight": 5,
+      "shoot": 4,
+      "defense": 1,
+      "health": 18,
+      "bravery": 4
+    },
+    "keywords": ["ogre", "imperial-ogres", "hero", "size-3"],
+    "abilities": ["big-weapons", "maneater", "bull-charge"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "warrior",
+    "name": "Imperial Ogre Warrior",
+    "cost": 130,
+    "limit": { "min": 0, "max": null },
+    "description": "Ogres are immensely strong and resilient, with ravenous appetites. This makes them excellent warriors.",
+    "profile": {
+      "move": 5,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 1,
+      "health": 16,
+      "bravery": 5
+    },
+    "keywords": ["ogre", "imperial-ogres", "henchman", "size-2"],
+    "abilities": ["big-weapons", "maneater"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "gunner",
+    "name": "Imperial Ogre Gunner",
+    "cost": 130,
+    "limit": { "min": 0, "max": 2 },
+    "description": "Ogres are immensely strong and resilient, which allows them to lift all sorts of heavy guns.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 4,
+      "defense": 1,
+      "health": 16,
+      "bravery": 5
+    },
+    "keywords": ["ogre", "imperial-ogres", "henchman", "size-2"],
+    "abilities": ["big-weapons", "access-to-the-gunnery", "moar-gunpowder"],
+    "gear": [],
+    "choose": null
+  }
+]

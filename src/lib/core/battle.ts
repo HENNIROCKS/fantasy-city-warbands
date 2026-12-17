@@ -324,21 +324,22 @@ export function outOfAction(battle: BattleState | null, instanceIds: string[]): 
 	return instanceIds.filter((id) => stateOf(battle, id).out).length;
 }
 
-/** A fighter as the morale counts it: a faction rule can make one count for less than a whole fighter. */
+/** A fighter as the morale counts it: as `size` fighters of the warband's, and as `weight` once out of action, less where a faction rule says so. */
 export interface Counted {
 	instanceId: string;
+	size: number;
 	weight: number;
 }
 
 /**
  * Whether the game's `wavers` holds for the given fighters: those out of
  * action counted each at its weight – so the count may be a fraction – against
- * the number of fighters, which stays as it is.
+ * the size of them all.
  */
 export function isWavering(battle: BattleState | null, fighters: Counted[], wavers: (out: number, size: number) => boolean): boolean {
 	if (!battle || !fighters.length) return false;
 	const out = fighters.reduce((sum, f) => (stateOf(battle, f.instanceId).out ? sum + f.weight : sum), 0);
-	return wavers(out, fighters.length);
+	return wavers(out, fighters.reduce((sum, f) => sum + f.size, 0));
 }
 
 /**

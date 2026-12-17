@@ -1,0 +1,40 @@
+[
+  {
+    "id": "big-weapons",
+    "name": "Big Weapons",
+    "type": "trait",
+    "text": "When this fighter makes an attack action, add 1 to the Hit Damage and Critical Damage characteristic of their weapons.",
+    "effect": { "kind": "damage", "bonus": 1 }
+  },
+  {
+    "id": "musclebound-brute",
+    "name": "Musclebound Brute",
+    "type": "reaction",
+    "text": "A fighter can use this reaction after they are targeted by an attack action but before the hit rolls are made. Count up to two critical hits from that attack action as hits instead."
+  },
+  {
+    "id": "maneater",
+    "name": "Maneater",
+    "type": "double",
+    "text": "A fighter can use this ability after taking an enemy fighter out of action with a melee attack action. Remove (X) damage points from this fighter, and add a Wyrd Dice to your saved Wyrd Dice."
+  },
+  {
+    "id": "bull-charge",
+    "name": "Bull Charge",
+    "type": "double",
+    "text": "A fighter can only use this ability if there is an enemy fighter within 6\" of it. This fighter makes a free Move action, and must end that move action within 1\" of that enemy fighter. Then, allocate (X/2) damage points to that enemy fighter."
+  },
+  {
+    "id": "access-to-the-gunnery",
+    "name": "Access to the Gunnery",
+    "type": "trait",
+    "text": "This fighter may be equipped with Pistols and Handguns as if it was a `HERO`.",
+    "effect": { "kind": "allow", "equipment": ["weapon:pistol", "weapon:handgun"] }
+  },
+  {
+    "id": "moar-gunpowder",
+    "name": "Moar Gunpowder",
+    "type": "double",
+    "text": "For this fighter's next ranged attack action, add 1 to the damage points allocated to the target by each hit and critical hit."
+  }
+]

@@ -25,6 +25,7 @@ The data is kept in the shape of the Warband Deck's hand-kept ruleset and follow
 - [ ] Shadow Warriors and the Warlock: the Shadow Warriors may hire him like every faction, as the site's wiki lets any faction hire a hired sword that names none, where the Shadow Warriors' own PDF names five others
 - [ ] Playtest factions and racial limits: no characteristic of a BEASTMAN, ELF or WAR HOUND in a playtest faction can be raised with renown, as the Campaign Book 1.0 prints none for them (p. 11); the Shadow Warriors' homebrew limits for the ELF are not used
 - [ ] Dwarf Treasure Hunters: Gunsmith counts while the Engineer is alive on the roster, also when sitting a battle out, where their PDF says "while this fighter is in the warband"
+- [ ] Imperial Ogres: Big Weapons adds to the damage of an unarmed Ogre too, where their PDF says "their weapons"
 
 ## Black Death City
 
