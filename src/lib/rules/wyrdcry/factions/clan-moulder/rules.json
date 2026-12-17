@@ -13,9 +13,51 @@
     "name": "Flesh-Moulding",
     "only": "beast",
     "phase": "aftermath",
-    "text": "During the Manage Warband step of the aftermath sequence, you may attempt to perform Flesh-Moulding on this fighter, once per aftermath. An attempt costs 10gc for a Giant Rat, 30gc for a Wolf Rat and 50gc for a Rat Ogre. Make a Break Test: roll a dice and add 1 for each upgrade the fighter has; 2 copies of the same upgrade count as 1. A roll of 1 is always treated as a 1.\n\n- 1-2, Resistance: Nothing happens.\n- 3-8, Grafted Upgrade: Select an upgrade from the fighter's table in the warband's PDF and apply it to this fighter.\n- 9+, Disfigured for the Cause: Remove the fighter from your roster and gain 1 point of Favour.",
+    "text": "During the Manage Warband step of the aftermath sequence, you may attempt to perform Flesh-Moulding on this fighter, once per aftermath. An attempt costs 10gc for a Giant Rat, 30gc for a Wolf Rat and 50gc for a Rat Ogre. Make a Break Test: roll a dice and add 1 for each upgrade the fighter has; 2 copies of the same upgrade count as 1. A roll of 1 is always treated as a 1.\n\n- 1-2, Resistance: Nothing happens.\n- 3-8, Grafted Upgrade: Select an upgrade from the fighter's table, on the back of its card, and apply it to this fighter.\n- 9+, Disfigured for the Cause: Remove the fighter from your roster and gain 1 point of Favour.",
     "pick": null,
     "options": [],
-    "effect": null
+    "effect": {
+      "kind": "upgrade",
+      "roll": "Break Test",
+      "costs": { "moulder-giant-rat": 10, "moulder-wolf-rat": 30, "moulder-rat-ogre": 50 },
+      "results": [
+        { "from": 1, "name": "Resistance", "text": "Their will won't break. Nothing happens.", "outcome": "nothing" },
+        { "from": 3, "name": "Grafted Upgrade", "text": "Select an upgrade from the fighter's table and apply it.", "outcome": "upgrade" },
+        { "from": 9, "name": "Disfigured for the Cause", "text": "The upgrade was applied - but something went horribly wrong, and mistakes like this beast are often made in the name of science! Remove the fighter from your roster, rejoice, and gain 1 point of Favour.", "outcome": "lost" }
+      ],
+      "gain": { "key": "favour", "label": "Favour", "amount": 1 },
+      "tables": [
+        {
+          "fighters": ["moulder-giant-rat", "moulder-wolf-rat"],
+          "options": [
+            { "id": "sapience", "name": "Sapience", "text": "This fighter can pick up and carry tokens." },
+            { "id": "combat-boosters", "name": "Combat Boosters", "text": "Add 1 to this fighter's Fight characteristic.", "bonus": { "fight": 1 } },
+            { "id": "ratking", "name": "Ratking", "text": "Subtract 1 from the Fight and Shoot characteristics (to a minimum of 1) of all fighters within 2\" of this fighter." },
+            { "id": "lesser-regeneration", "name": "Lesser Regeneration", "text": "Each time this fighter is activated, you can remove D3 damage points allocated to them." },
+            { "id": "advanced-skittering", "name": "Advanced Skittering", "text": "This fighter can end Retreat actions within 1\" of enemy fighters." },
+            { "id": "latching-bite", "name": "Latching Bite", "text": "This fighter's weapons gain the Grappling 1 weapon rule.", "weapon_rule": "grappling-1" },
+            { "id": "stunning-headbutt", "name": "Stunning Headbutt", "text": "Whenever this fighter scores a critical hit with a melee attack action, the target cannot use reactions or abilities for the rest of the battle round." },
+            { "id": "shade-pelt", "name": "Shade Pelt", "text": "When this fighter is targeted by a ranged attack action, it is considered to be in cover if it is more than 6\" away from the attacking fighter." },
+            { "id": "enhanced-reflexes", "name": "Enhanced Reflexes", "text": "Once per battle round, when an enemy fighter makes the Retreat action, this fighter can make the 'Strike Them Down' reaction without having to forfeit an action to do so." },
+            { "id": "tough-hide", "name": "Tough Hide", "text": "Add 1 to this fighter's Armour characteristic.", "bonus": { "defense": 1 } }
+          ]
+        },
+        {
+          "fighters": ["moulder-rat-ogre"],
+          "options": [
+            { "id": "advanced-sapience", "name": "Advanced Sapience", "text": "This fighter loses the Stupidity injury, and cannot regain it.", "strips": "Stupidity", "again": { "text": "This fighter loses the Stupidity injury, and cannot regain it. It can pick up and carry tokens." } },
+            { "id": "adrenaline-boosters", "name": "Adrenaline Boosters", "text": "Add 1 to this fighter's Fight characteristic.", "bonus": { "fight": 1 } },
+            { "id": "protector-instinct", "name": "Protector Instinct", "text": "The fighter gains the Protect the Master reaction.", "ability": "protect-the-master" },
+            { "id": "greater-regeneration", "name": "Greater Regeneration", "text": "Each time this fighter is activated, you can remove D3 damage points allocated to them.", "again": { "text": "Each time this fighter is activated, you can remove D3+2 damage points allocated to them." } },
+            { "id": "evolved", "name": "Evolved", "text": "Increase this fighter's Health characteristic by 4.", "bonus": { "health": 4 } },
+            { "id": "bear-hug", "name": "Bear Hug", "text": "This fighter's weapons gain the Grappling 1 weapon rule.", "weapon_rule": "grappling-1", "again": { "text": "This fighter's weapons gain the Grappling 3 weapon rule.", "weapon_rule": "grappling-3" } },
+            { "id": "stunning-upper", "name": "Stunning Upper", "text": "Whenever this fighter scores a critical hit with a melee attack action, the target cannot use reactions or abilities for the rest of the battle round." },
+            { "id": "massiveness-enhancer", "name": "Massiveness Enhancer", "text": "Friendly fighters within 1\" of this fighter are considered to be in cover." },
+            { "id": "quickness-modifier", "name": "Quickness Modifier", "text": "Once per battle round, when an enemy fighter makes the Retreat action, this fighter can make the 'Strike Them Down' reaction without having to forfeit an action to do so." },
+            { "id": "grafted-pelt", "name": "Grafted Pelt", "text": "Add 1 to this fighter's Armour characteristic.", "bonus": { "defense": 1 } }
+          ]
+        }
+      ]
+    }
   }
 ]

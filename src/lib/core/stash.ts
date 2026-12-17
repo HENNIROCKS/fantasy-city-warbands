@@ -72,6 +72,8 @@ export interface WarbandBackDraft {
 	pending: PendingBattle;
 	/** Whether the searches since the battle are cleared: every searcher free again, what was found and not bought gone. */
 	clearSearches: boolean;
+	/** Whether the attempts at an upgrade since the battle are cleared: every fighter free for another. What they cost and brought stays. */
+	clearAttempts: boolean;
 	/** Whether a warband marked disbanded is taken back to building. */
 	undisband: boolean;
 }
@@ -144,7 +146,13 @@ export function applyBack(warband: Warband, game: GameSystem, faction: Faction, 
 	const picked = pickedPurse({ ...warband, history }, faction);
 	const changed = draft.goldAdded.length > 0 || gone.size > 0 || draft.stashIn.length > 0 || picked !== pickedPurse(warband, faction);
 	const { fluff: _fluff, notes: _notes, disbanded, ...rest } = warband;
-	const finds = draft.clearSearches ? findsOf(warband) : null;
+	const since = draft.clearSearches || draft.clearAttempts ? findsOf(warband) : null;
+	const { upgraded, ...searches } = since ?? { after: '', searched: [], found: [] };
+	const finds = since && {
+		...searches,
+		...(draft.clearSearches ? { searched: [], found: searches.found.filter((f) => f.bought).map((f) => ({ ...f, copies: f.bought! })) } : {}),
+		...(upgraded && !draft.clearAttempts ? { upgraded } : {})
+	};
 	const fluff = draft.fluff.trim();
 	const notes = draft.notes.trim();
 	const counted = Object.fromEntries(Object.entries(draft.tally).filter(([key, value]) => value !== 0 || warband.tally?.[key] !== undefined));
@@ -158,7 +166,7 @@ export function applyBack(warband: Warband, game: GameSystem, faction: Faction, 
 		...(changed ? { gold: purse(warband, game, faction) + goldIn(stash, draft, faction, game) - removed + taken - picked } : {}),
 		...(gone.size || draft.stashIn.length ? { stash: [...stash.filter((_, i) => !gone.has(i)), ...draft.stashIn] } : {}),
 		...(history.length || warband.history ? { history } : {}),
-		...(finds ? { finds: { after: finds.after, searched: [], found: finds.found.filter((f) => f.bought).map((f) => ({ ...f, copies: f.bought! })) } } : {}),
+		...(finds ? { finds } : {}),
 		...(disbanded && !draft.undisband ? { disbanded } : {})
 	};
 }

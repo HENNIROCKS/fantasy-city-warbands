@@ -34,5 +34,11 @@
     "name": "Savage Mauling",
     "type": "triple",
     "text": "This fighter makes a free melee attack action. Then, you may remove the target of that attack action from the battlefield, and place it back anywhere within 1\" of this fighter."
+  },
+  {
+    "id": "protect-the-master",
+    "name": "Protect the Master",
+    "type": "reaction",
+    "text": "A fighter can make this reaction when a `HERO` within 3\" of them is targeted by an attack action, after the damage is totalled but before it is allocated, if it is enough for that `HERO` to be taken out of action. Allocate those damage points, one at a time, to this fighter instead. If this fighter is taken out of action, allocate any remaining damage points to that friendly `HERO`."
   }
 ]

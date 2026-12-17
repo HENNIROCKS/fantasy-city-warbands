@@ -118,6 +118,12 @@
 		})
 	);
 
+	/* On whom an upgrade was attempted since the battle, to free again likewise; one lost to it has nothing to free. */
+	const attempted = $derived(
+		warband.fighters.filter((f) => findsOf(warband)?.upgraded?.includes(f.instanceId)).map((f) => fighterName(f, faction))
+	);
+	const attemptLabel = $derived(faction.fighters.find((f) => f.upgrading)?.upgrading?.label);
+
 	const custom = $derived(draft.colour !== null && !PALETTE.some((entry) => entry.value === draft.colour));
 </script>
 
@@ -164,7 +170,7 @@
 					<p class="line">{worked.map((v) => `${v.label} ${v.value}`).join(' · ')}</p>
 				{/if}
 				<!-- A tap made by mistake, taken back with Done, as a piece leaves the stash. -->
-				{#if searched.length || warband.disbanded}
+				{#if searched.length || attempted.length || warband.disbanded}
 					<ul class="list">
 						{#if searched.length}
 							<li class:gone={draft.clearSearches}>
@@ -173,6 +179,15 @@
 									{#if draft.clearSearches}<span class="why">Free again with Done, what was not bought lost</span>{/if}
 								</span>
 								<button class="remove" onclick={() => (draft.clearSearches = !draft.clearSearches)}>{draft.clearSearches ? 'Undo' : 'Clear'}</button>
+							</li>
+						{/if}
+						{#if attempted.length}
+							<li class:gone={draft.clearAttempts}>
+								<span class="line">
+									<span class="piece">{attemptLabel} since the last battle: {attempted.join(', ')}</span>
+									{#if draft.clearAttempts}<span class="why">Free again with Done – the gold and the upgrades stay as they are</span>{/if}
+								</span>
+								<button class="remove" onclick={() => (draft.clearAttempts = !draft.clearAttempts)}>{draft.clearAttempts ? 'Undo' : 'Clear'}</button>
 							</li>
 						{/if}
 						{#if warband.disbanded}

@@ -11,6 +11,7 @@ import { LEADER, activeEffects, pickedStats, reaches, type ActiveEffect } from '
 import { gainsCounter, ruleIdsOf } from './earns';
 import { keywordsOf } from './leader';
 import { RESULT_LABELS, displayDate, newestFirst, opponent, results, tally } from './history';
+import { upgradeEffects } from './upgrades';
 import { warbandCost } from './validate';
 import { chosenOptions, fighterCost, fighterSections, fighterType, formatStat, profileOf, purse, warbandSize } from './warband';
 
@@ -291,6 +292,8 @@ export function fighterCard(
 	const advanced = fighter && game.advancement ? game.advancement.effects(instance, fighter, faction) : { rules: [], keywords: [], weapons: [], stats: [] };
 	/* What the injuries it keeps do to it. */
 	const injured = fighter && game.injuries ? game.injuries.effects(instance, fighter, faction) : { rules: [], keywords: [], weapons: [], stats: [], forbid: [] };
+	/* What was grafted onto it between battles. */
+	const upgraded = fighter ? upgradeEffects(instance, fighter) : { rules: [], stats: [], weaponRules: [], strips: [] };
 	const ruleIds = fighter ? ruleIdsOf(instance, fighter, faction, game) : [];
 	const changed = [...advanced.weapons, ...injured.weapons];
 	const ids = carriedIds(instance, faction);
@@ -343,7 +346,7 @@ export function fighterCard(
 		});
 		const values = figures.map((f) => f.value);
 		/* A rule a single-use piece gave the weapon, and one a piece took off it for the battle, which keeps its line and says so. */
-		const own = [...(wargear.rules ?? []), ...adjusted.map((a) => a.rule)];
+		const own = [...(wargear.rules ?? []), ...upgraded.weaponRules, ...adjusted.map((a) => a.rule)];
 		const gained = uses
 			.flatMap(({ piece, on }) => {
 				const rule = on === wargear.id ? piece.used?.weapon?.rule : undefined;
@@ -385,7 +388,7 @@ export function fighterCard(
 
 	const profile = fighter ? profileOf(instance, fighter, effects) : undefined;
 	const statLayers = fighter
-		? layersOf(instance, fighter, faction, effects, [...advanced.stats, ...injured.stats], game.advancement?.label ?? 'Renown')
+		? layersOf(instance, fighter, faction, effects, [...advanced.stats, ...injured.stats, ...upgraded.stats], game.advancement?.label ?? 'Renown')
 		: new Map<string, StatLayer[]>();
 	/* What the last exploring left for this battle, such as the Mad Prophet's Bravery, on every fighter. */
 	for (const n of next) if (n.stat && n.stat.bonus) statLayers.get(n.stat.key)?.push({ kind: 'battle', source: n.source, amount: n.stat.bonus });
@@ -501,11 +504,12 @@ export function fighterCard(
 		return text.length ? [{ name: noun[0].toUpperCase() + noun.slice(1), text: text.join(', '), type: undefined }] : [];
 	});
 	const standing = [
-		...(fighter?.rules ?? []),
+		...(fighter?.rules ?? []).filter((r) => !upgraded.strips.includes(r.name)),
 		...tallies,
 		...options.filter((o) => !raises(o) && !repeated.some((c) => c.options.includes(o))).map((o) => ({ name: o.name, text: o.text, type: o.type })),
 		...advanced.rules,
 		...injured.rules,
+		...upgraded.rules,
 		...(instance.leader && game.succession?.rule ? [game.succession.rule] : [])
 	];
 	/* A rule a single-use piece gives for the battle, as Mad Cap Mushrooms' Stupidity, unless the fighter has it already. */
@@ -527,12 +531,12 @@ export function fighterCard(
 			const by = injured.forbid.find((f) => f.type === r.type?.toLowerCase());
 			return by ? [[r.name, `Cannot be used: ${by.source}.`] as const] : [];
 		});
-	/* A talent, an injury or a pick of its own that changes a figure, or a
+	/* A talent, an injury, an upgrade or a pick of its own that changes a figure, or a
 	   weapon the fighter carries, is in the tables above. A talent taken for a
 	   weapon is named after it: Weapon Master (Sword). */
 	const shown = [...advanced.weapons, ...injured.weapons].filter((w) => carried.some((c) => c.wargear.id === w.wargear));
 	const changing = new Set([
-		...[...advanced.stats, ...injured.stats, ...shown].map((c) => c.source),
+		...[...advanced.stats, ...injured.stats, ...upgraded.stats, ...shown].map((c) => c.source),
 		...options.filter((o) => o.bonus && !raises(o)).map((o) => o.name)
 	]);
 	/* A rule of its own that moves the figures of a weapon it fights with, as Big Weapons. */

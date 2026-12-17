@@ -4,7 +4,7 @@
  * file. Every folder under `factions/` is one faction.
  */
 
-import type { ChoiceEffect, Faction, FactionCounter, Fighter, FighterChoice, GameSystem, Hire, Hireling, Source, StatCondition, UnderdogBonus, Wargear, WargearUse, Warband, WeaponAdjustment } from '$lib/core/types';
+import type { ChoiceEffect, Faction, FactionCounter, Fighter, FighterChoice, GameSystem, Hire, Hireling, Source, StatCondition, UnderdogBonus, UpgradeOption, Upgrading, Wargear, WargearUse, Warband, WeaponAdjustment } from '$lib/core/types';
 import { advancement } from './wyrdcry-renown';
 import { explore } from './wyrdcry-explore';
 import { shardRolls, wyrdcryInjuries } from './wyrdcry-injuries';
@@ -478,10 +478,28 @@ interface RawEffect {
 	keyword?: string;
 	per?: string;
 	max?: number;
+	/** With `kind: 'upgrade'`: what the roll is called, an attempt's price by fighter id, its results, what a lost fighter brings, and each table with the fighters it is for. */
+	roll?: string;
+	costs?: Record<string, number>;
+	results?: Upgrading['results'];
+	gain?: Upgrading['gain'];
+	tables?: { fighters: string[]; options: RawUpgrade[] }[];
 	/** With `kind: 'income'`: the gold it adds. */
 	bonus?: number;
 	/** With `kind: 'income'`: what each standing earns in place of the game's, in the order of its standings. */
 	tiers?: { income: number; per_shard: number }[];
+}
+
+/** An upgrade as a faction's table writes it: a weapon rule and an ability by id. */
+interface RawUpgrade {
+	id: string;
+	name: string;
+	text: string;
+	bonus?: Record<string, number>;
+	weapon_rule?: string;
+	ability?: string;
+	strips?: string;
+	again?: { text: string; weapon_rule?: string };
 }
 
 /**
@@ -945,6 +963,31 @@ function choiceOf(raw: RawChoice | null, rules: RawRule[], ability: Map<string, 
 	return undefined;
 }
 
+/** What an attempt may graft onto the fighter, where a rule of its faction has a table for it. */
+function upgradingOf(id: string, rules: RawRule[], ability: Map<string, RawAbility>): { upgrading?: Upgrading } {
+	const rule = rules.find((r) => r.effect?.kind === 'upgrade' && r.effect.tables?.some((t) => t.fighters.includes(id)));
+	const { roll, costs, results, gain, tables } = rule?.effect ?? {};
+	if (!rule || !roll || !results || !gain) return {};
+	const weapon = (ruleId: string | undefined) => {
+		const found = ruleId ? weaponRule.get(ruleId) : undefined;
+		return found ? { weapon: found } : {};
+	};
+	const options = tables!.find((t) => t.fighters.includes(id))!.options.map((o): UpgradeOption => {
+		const gives = o.ability ? ability.get(o.ability) : undefined;
+		return {
+			id: o.id,
+			name: o.name,
+			text: o.text,
+			...(o.bonus ? { bonus: o.bonus } : {}),
+			...weapon(o.weapon_rule),
+			...(gives ? { gives: { name: gives.name, text: gives.text, type: gives.type } } : {}),
+			...(o.strips ? { strips: o.strips } : {}),
+			...(o.again ? { again: { text: o.again.text, ...weapon(o.again.weapon_rule) } } : {})
+		};
+	});
+	return { upgrading: { label: rule.name, roll, cost: costs?.[id] ?? 0, results, gain, options } };
+}
+
 /* A fighter's background from its file, where its source prints one. */
 function fluffOf(description: string | undefined): { fluff?: string } {
 	const text = description?.trim();
@@ -1027,7 +1070,8 @@ function build(
 					: [...new Set([...equipment.map((e) => e.id), ...tradingPost, ...magicFor(f.keywords), ...lootFor(equipment.map((e) => e.id))])],
 				unequipped: takesNothing(f),
 				gear: f.gear,
-				...(choice ? { choices: [choice] } : {})
+				...(choice ? { choices: [choice] } : {}),
+				...upgradingOf(f.id, rules, ability)
 			};
 		}),
 		/* What a fighter carries from the start, gets from a table row or finds

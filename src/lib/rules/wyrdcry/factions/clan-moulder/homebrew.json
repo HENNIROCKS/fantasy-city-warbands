@@ -3,9 +3,21 @@
   "racial-limits": [],
   "weapon-rules": [
     {
+      "id": "grappling-1",
+      "name": "GRAPPLING 1",
+      "text": "When making an attack action with this weapon, unless used as an off-hand weapon, subtract 1 from the target's Fight characteristic (to a minimum of 1).",
+      "effect": null
+    },
+    {
       "id": "grappling-2",
       "name": "GRAPPLING 2",
       "text": "When making an attack action with this weapon, unless used as an off-hand weapon, subtract 2 from the target's Fight characteristic (to a minimum of 1).",
+      "effect": null
+    },
+    {
+      "id": "grappling-3",
+      "name": "GRAPPLING 3",
+      "text": "When making an attack action with this weapon, unless used as an off-hand weapon, subtract 3 from the target's Fight characteristic (to a minimum of 1).",
       "effect": null
     }
   ],

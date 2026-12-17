@@ -1264,6 +1264,41 @@ export interface Fighter {
 	choices?: FighterChoice[];
 	/** The tables it rolls on before each battle, such as the spell lores a Black Death City caster prepares from. */
 	beforeBattle?: BattleRoll[];
+	/** What an attempt after a battle may graft onto it, such as Clan Moulder's Flesh-Moulding; tapped in on the back of its card. */
+	upgrading?: Upgrading;
+}
+
+/**
+ * An attempt to upgrade a fighter, once after each battle: paid for, then
+ * rolled on a d6 with 1 more for each different upgrade it has – a 1 stays a 1.
+ */
+export interface Upgrading {
+	/** `Flesh-Moulding`. */
+	label: string;
+	/** What the roll is called: `Break Test`. */
+	roll: string;
+	cost: number;
+	/** Lowest first; each holds up to the next one's `from`. */
+	results: { from: number; name: string; text: string; outcome: 'nothing' | 'upgrade' | 'lost' }[];
+	/** What the warband gains where the fighter is lost. */
+	gain: { key: string; label: string; amount: number };
+	options: UpgradeOption[];
+}
+
+export interface UpgradeOption {
+	id: string;
+	name: string;
+	text: string;
+	/** Added to the profile. */
+	bonus?: Record<string, number>;
+	/** The rule every weapon of the fighter's gains. */
+	weapon?: Rule;
+	/** A rule of its own it gives, such as Protect the Master. */
+	gives?: Rule;
+	/** The name of a rule the fighter loses: `Stupidity`. */
+	strips?: string;
+	/** What a second copy does, where it may be taken twice; its `weapon` takes the place of the first one's. */
+	again?: { text: string; weapon?: Rule };
 }
 
 /**
@@ -1343,6 +1378,8 @@ export interface FighterInstance {
 	temporary?: string[];
 	/** The rank the fighter was recruited at, where ranks follow a counter such as Black Death City's experience; set by the first aftermath that counts it. */
 	fromRank?: number;
+	/** The ids of the upgrades it has, such as Flesh-Moulding's, one taken twice standing twice. */
+	upgrades?: string[];
 	/** Why the fighter sits out; missing where it does not. */
 	away?: AwayReason;
 	/** Whether it leads the warband in place of the leader it was recruited with, carrying the LEADER keyword. */
@@ -1383,8 +1420,9 @@ export interface BattleRecord {
 }
 
 /**
- * The searches since a battle: who searched or helped, and what was found.
- * Ended by the next battle – its aftermath, or a battle written down by hand.
+ * The searches since a battle: who searched or helped, and what was found,
+ * and on whom an upgrade was attempted. Ended by the next battle – its
+ * aftermath, or a battle written down by hand.
  */
 export interface Finds {
 	/** The id of the battle the searches followed. */
@@ -1393,6 +1431,8 @@ export interface Finds {
 	searched: string[];
 	/** Each piece found: how many copies came in, and how many of them were bought – missing reads as none. */
 	found: { id: string; copies: number; bought?: number }[];
+	/** The instance ids of the fighters an upgrade was attempted on since. */
+	upgraded?: string[];
 }
 
 /** A warband as stored. Everything else is looked up from its game and faction. */

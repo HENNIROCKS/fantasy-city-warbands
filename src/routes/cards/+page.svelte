@@ -14,7 +14,8 @@
 		type BackEquipment,
 		type BackLead,
 		type BackPhoto,
-		type BackRenown
+		type BackRenown,
+		type BackUpgrading
 	} from '$lib/components/CardBack.svelte';
 	import RenownSheet, { type LevelPick } from '$lib/components/RenownSheet.svelte';
 	import WarbandBack from '$lib/components/WarbandBack.svelte';
@@ -36,6 +37,7 @@
 	import { applyBack, emptyPending, openSales, type WarbandBackDraft } from '$lib/core/stash';
 	import { loadBattle, loadPhotos, loadSound, loadTuckBox, loadWarband, savePhoto, saveBattle, saveWarband } from '$lib/core/storage.svelte';
 	import type { Advancement, Counter, Faction, Fighter, FighterInstance, Warband } from '$lib/core/types';
+	import { applyAttempt, attemptBlocked } from '$lib/core/upgrades';
 	import { newExcess, validate, warbandCost } from '$lib/core/validate';
 	import { newId, purse } from '$lib/core/warband';
 	import { photoLayout, type PhotoView, type StoredPhoto } from '$lib/photo';
@@ -58,7 +60,7 @@
 	/* The fighter whose card is turned over, and what its back holds until Done.
 	   The draft outlasts the edit by half a turn, while the back is still in view. */
 	let editingId = $state<string | null>(null);
-	let draft = $state<BackDraft>({ name: '', fluff: '', notes: '', tally: {}, wargear: [], stash: [], advances: [], injuries: [], away: null, lead: false, recovered: false });
+	let draft = $state<BackDraft>({ name: '', fluff: '', notes: '', tally: {}, wargear: [], stash: [], advances: [], upgrades: [], attempt: null, injuries: [], away: null, lead: false, recovered: false });
 	let backCampaign = $state<BackCampaign | null>(null);
 	/* What the back of the warband card holds until Done, while `editingId` is the warband's id. */
 	let warbandDraft = $state<WarbandBackDraft>({
@@ -74,6 +76,7 @@
 		removed: [],
 		pending: emptyPending(today()),
 		clearSearches: false,
+		clearAttempts: false,
 		undisband: false
 	});
 	/* The photo apart from the draft: the warband is written as a whole and has
@@ -260,6 +263,7 @@
 				removed: [],
 				pending: emptyPending(today()),
 				clearSearches: false,
+				clearAttempts: false,
 				undisband: false
 			};
 			editingId = instanceId;
@@ -275,6 +279,8 @@
 			wargear: [...fighter.wargear],
 			stash: [...(warband?.stash ?? [])],
 			advances: [...(fighter.advances ?? [])],
+			upgrades: [...(fighter.upgrades ?? [])],
+			attempt: null,
 			injuries: [...(fighter.injuries ?? [])],
 			away: fighter.away ?? null,
 			lead: false,
@@ -411,6 +417,18 @@
 		};
 	});
 
+	/* What may be grafted onto the fighter on the back, and why not now. */
+	const backUpgrading = $derived.by((): BackUpgrading | null => {
+		const instance = warband?.fighters.find((f) => f.instanceId === editingId);
+		const rules = instance && faction?.fighters.find((f) => f.id === instance.fighterId)?.upgrading;
+		if (!warband || !system || !faction || !instance || !rules) return null;
+		return {
+			rules,
+			currency: system.game.currency,
+			blocked: battle ? IN_BATTLE : warband.disbanded ? DISBANDED : attemptBlocked(warband, instance, rules, faction, system.game)
+		};
+	});
+
 	/* The names of the injuries the fighter on the back keeps, as the draft leaves them. */
 	const backInjuries = $derived.by(() => {
 		const injuries = system?.game.injuries;
@@ -424,8 +442,8 @@
 	 * where the fighter had none. Fluff as its rules give it is left out as
 	 * well, so the card goes on reading the rules' own.
 	 */
-	function written(fighter: FighterInstance, { name, fluff, notes, tally, wargear, advances, injuries, away }: BackDraft): FighterInstance {
-		const { fluff: _fluff, notes: _notes, tally: _tally, advances: _advances, injuries: _injuries, away: _away, ...rest } = fighter;
+	function written(fighter: FighterInstance, { name, fluff, notes, tally, wargear, advances, upgrades, injuries, away }: BackDraft): FighterInstance {
+		const { fluff: _fluff, notes: _notes, tally: _tally, advances: _advances, upgrades: _upgrades, injuries: _injuries, away: _away, ...rest } = fighter;
 		const counted = Object.fromEntries(Object.entries(tally).filter(([key, value]) => value !== 0 || fighter.tally?.[key] !== undefined));
 		const own = fluff.trim() === givenFluff(fighter) ? '' : fluff.trim();
 		return {
@@ -435,6 +453,7 @@
 			...(notes.trim() ? { notes: notes.trim() } : {}),
 			...(Object.keys(counted).length || fighter.tally ? { tally: counted } : {}),
 			...(advances.length || fighter.advances ? { advances } : {}),
+			...(upgrades.length ? { upgrades } : {}),
 			...(injuries.length || fighter.injuries ? { injuries } : {}),
 			...(away ? { away } : {}),
 			wargear
@@ -565,16 +584,23 @@
 		const before = warband.fighters.find((f) => f.instanceId === targetId)?.wargear ?? [];
 		if (values.wargear.join() !== before.join()) updated.stash = values.stash;
 		const led = values.lead && backLead && system && faction ? takeLead(updated, faction, system.game, targetId, values.recovered) : updated;
+		const after = values.attempt && system && faction ? applyAttempt(led, targetId, values.attempt, faction, system.game) : led;
 		editingId = null;
-		warband = led;
-		saveWarband(led);
-		if (photoDraft.changed) {
+		warband = after;
+		saveWarband(after);
+		/* A fighter lost to the attempt takes its photo with it. */
+		if (!after.fighters.some((f) => f.instanceId === targetId)) {
+			if (stored.has(targetId)) {
+				showPhoto(targetId, null);
+				savePhoto(after.id, targetId, null);
+			}
+		} else if (photoDraft.changed) {
 			/* IndexedDB trips over the reactivity proxy, so the photo goes in as a plain object. */
 			const photo = photoDraft.photo
 				? { ...photoDraft.photo, bytes: photoDraft.photo.bytes.slice(0), crop: { ...photoDraft.photo.crop } }
 				: null;
 			showPhoto(targetId, photo);
-			savePhoto(led.id, targetId, photo);
+			savePhoto(after.id, targetId, photo);
 		}
 	}
 
@@ -1133,7 +1159,7 @@
 					{#if card.kind === 'warband' && warband}
 						<WarbandBack name={card.name} {warband} {faction} game={system.game} blocked={battle ? IN_BATTLE : null} bind:draft={warbandDraft} />
 					{:else}
-						<CardBack name={card.name} placeholder={backPlaceholder} bind:draft bind:photo={photoDraft} campaign={backCampaign} renown={backRenown} injuries={backInjuries} lead={backLead}
+						<CardBack name={card.name} placeholder={backPlaceholder} bind:draft bind:photo={photoDraft} campaign={backCampaign} renown={backRenown} upgrading={backUpgrading} injuries={backInjuries} lead={backLead}
 							equipment={backEquipment}
 							dismissal={backDismissal}
 							ondismiss={askDismiss}

@@ -19,6 +19,14 @@ in the same visit.
   talent only
 - dismiss the fighter. Nothing is paid back.
 
+**Flesh-Moulding.** Clan Moulder may try it once on each beast after a battle.
+On the back of its card, tap **Attempt**, then the number you rolled. The app
+adds one for each different upgrade the fighter has. Pick the upgrade, if the
+roll brings one. With **Done** the gold is paid and the card counts the
+upgrade. On a 9 or more the fighter leaves the warband, and you gain 1 favour.
+Tapped in by mistake? Remove the upgrade on the same card, then add the gold and
+tap **Clear** on the back of the warband card.
+
 **A playtest faction.** Its rules do not yet say how far a characteristic may
 rise. Its fighters spend renown on heroic talents, and a characteristic says
 *Playtest, Undefined*. Where nothing is left to take, tap **Use up this level**.

@@ -94,7 +94,7 @@ export function search(warband: Warband, id: string, searched: string[], copies:
 				earlier ? { ...earlier, copies: earlier.copies + copies } : { id, copies }
 			]
 		: finds.found;
-	return { ...warband, finds: { after: finds.after, searched: [...finds.searched, ...searched], found } };
+	return { ...warband, finds: { ...finds, searched: [...finds.searched, ...searched], found } };
 }
 
 /** What the warband holds of pieces marked `found` beyond what it may: any before its first battle, more than was found since. */

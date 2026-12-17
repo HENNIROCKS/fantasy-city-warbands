@@ -118,15 +118,15 @@ function readRecord(raw: unknown): BattleRecord | null {
 /** Every entry read, or null where any one of them is not what it should be. */
 function readFinds(raw: unknown): Finds | null {
 	if (!isObject(raw)) return null;
-	const { after, searched, found } = raw;
-	if (typeof after !== 'string' || !isStrings(searched)) return null;
+	const { after, searched, found, upgraded } = raw;
+	if (typeof after !== 'string' || !isStrings(searched) || (upgraded !== undefined && !isStrings(upgraded))) return null;
 	const read = readAll(found, (entry) => {
 		if (!isObject(entry)) return null;
 		const { id, copies, bought } = entry;
 		if (typeof id !== 'string' || !isNumber(copies) || (bought !== undefined && !isNumber(bought))) return null;
 		return { id, copies, ...(bought !== undefined ? { bought } : {}) };
 	});
-	return read && { after, searched, found: read };
+	return read && { after, searched, found: read, ...(upgraded ? { upgraded } : {}) };
 }
 
 function readAll<T>(raw: unknown, read: (entry: unknown) => T | null): T[] | null {
@@ -137,10 +137,11 @@ function readAll<T>(raw: unknown, read: (entry: unknown) => T | null): T[] | nul
 
 function readFighter(raw: unknown): FighterInstance | null {
 	if (!isObject(raw)) return null;
-	const { instanceId, fighterId, name, wargear, picks, fluff, notes, xp, advances, injuries, away, leader, tally } = raw;
+	const { instanceId, fighterId, name, wargear, picks, fluff, notes, xp, advances, injuries, upgrades, away, leader, tally } = raw;
 	if (typeof instanceId !== 'string' || typeof fighterId !== 'string' || typeof name !== 'string' || !isStrings(wargear)) return null;
 	if (picks !== undefined && !isStrings(picks)) return null;
 	if (injuries !== undefined && !isStrings(injuries)) return null;
+	if (upgrades !== undefined && !isStrings(upgrades)) return null;
 	if (away !== undefined && !AWAY.includes(away as AwayReason)) return null;
 	if (leader !== undefined && leader !== true) return null;
 	for (const text of [fluff, notes]) if (text !== undefined && typeof text !== 'string') return null;
@@ -159,6 +160,7 @@ function readFighter(raw: unknown): FighterInstance | null {
 		...(xp !== undefined ? { xp } : {}),
 		...(spent !== undefined ? { advances: spent } : {}),
 		...(injuries !== undefined ? { injuries } : {}),
+		...(upgrades !== undefined ? { upgrades } : {}),
 		...(away !== undefined ? { away: away as AwayReason } : {}),
 		...(leader === true ? { leader: true as const } : {}),
 		...(tally !== undefined ? { tally } : {})

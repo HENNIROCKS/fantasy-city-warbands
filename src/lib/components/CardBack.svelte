@@ -1,6 +1,15 @@
 <script lang="ts" module>
-	import type { Advance, AwayReason, LevelOffer, OpenLevel } from '$lib/core/types';
+	import type { Advance, AwayReason, LevelOffer, OpenLevel, Upgrading } from '$lib/core/types';
+	import type { UpgradeAttempt } from '$lib/core/upgrades';
 	import type { StoredPhoto } from '$lib/photo';
+
+	/** What may be grafted onto the fighter, worked out by the page; null where nothing may. */
+	export interface BackUpgrading {
+		rules: Upgrading;
+		currency: string;
+		/** Why no attempt can be made now, or null where one can. */
+		blocked: string | null;
+	}
 
 	/** What the back of a fighter's card writes with Done. */
 	export interface BackDraft {
@@ -16,6 +25,10 @@
 		stash: string[];
 		/** What the fighter's levels were spent on, in order, those spent on this back included. */
 		advances: Advance[];
+		/** The ids of its upgrades, less those removed on this back. */
+		upgrades: string[];
+		/** The attempt at an upgrade made on this back; Done pays for it and writes what came of it. */
+		attempt: UpgradeAttempt | null;
 		/** The ids of the injury results the fighter keeps, in order, less those removed on this back. */
 		injuries: string[];
 		/** Why an injury keeps the fighter out, null where nothing does or it was cleared on this back. */
@@ -95,6 +108,7 @@
 	import LevelRoll from '$lib/components/LevelRoll.svelte';
 	import { rolledOffer } from '$lib/components/RenownSheet.svelte';
 	import { AWAY_LABELS } from '$lib/core/card';
+	import { upgradeRefused, upgradeResult } from '$lib/core/upgrades';
 	import { grow } from '$lib/grow';
 	import { imageFieldMask } from '$lib/image-field-mask';
 	import { CENTRE, MAX_ZOOM, PhotoError, panCrop, photoLayout, readPhoto, zoomCrop, type PhotoCrop } from '$lib/photo';
@@ -112,6 +126,7 @@
 		photo = $bindable(),
 		campaign,
 		renown,
+		upgrading,
 		injuries,
 		lead,
 		equipment,
@@ -125,6 +140,7 @@
 		photo: BackPhoto;
 		campaign: BackCampaign | null;
 		renown: BackRenown | null;
+		upgrading: BackUpgrading | null;
 		/** The names of `draft.injuries`, in its order; null where the game has no injuries. */
 		injuries: string[] | null;
 		lead: BackLead | null;
@@ -205,6 +221,44 @@
 	function undoLast() {
 		draft.advances = draft.advances.slice(0, -1);
 		rolled = null;
+	}
+
+	/* An attempt at an upgrade has the same second page: the dice tapped, then what it comes to. */
+	let moulding = $state(false);
+	let dice = $state<number | null>(null);
+	let upgradeSection: HTMLElement | undefined = $state();
+	const comes = $derived(upgrading && dice !== null ? upgradeResult(upgrading.rules, draft.upgrades, dice) : null);
+	const upgradeName = (id: string) => upgrading?.rules.options.find((o) => o.id === id)?.name ?? id;
+	const upgradeOffer = $derived<LevelOffer | null>(
+		upgrading && {
+			stats: [],
+			rulesLabel: upgrading.rules.label,
+			rulesNote: null,
+			rules: [
+				{
+					heading: 'Upgrades',
+					options: upgrading.rules.options.map((o) => {
+						const second = !!o.again && draft.upgrades.includes(o.id);
+						return { id: o.id, name: second ? `${o.name}, a second time` : o.name, text: second ? o.again!.text : o.text, blocked: upgradeRefused(o, draft.upgrades), weapons: null };
+					})
+				}
+			]
+		}
+	);
+	/* What the attempt on this back came to, for its line until Done. */
+	const made = $derived(upgrading && draft.attempt ? upgradeResult(upgrading.rules, draft.upgrades, draft.attempt.dice) : null);
+
+	async function showMoulding(on: boolean) {
+		moulding = on;
+		dice = null;
+		await tick();
+		(on ? article : upgradeSection)?.scrollIntoView({ block: 'start' });
+	}
+
+	function attempt(upgrade: string | null) {
+		if (dice === null) return;
+		draft.attempt = { dice, upgrade };
+		showMoulding(false);
 	}
 
 	let photoInput: HTMLInputElement | undefined = $state();
@@ -325,6 +379,30 @@
 				{/if}
 			</section>
 		</div>
+	{:else if moulding && upgrading && upgradeOffer}
+		{@const held = new Set(draft.upgrades).size}
+		<div class="parchment">
+			<section>
+				<button class="back-link" onclick={() => showMoulding(false)}>‹ Back</button>
+				<h3 class="heading"><span>{upgrading.rules.label}</span><span class="rule"></span></h3>
+				<p class="caption" id="back-dice">{upgrading.rules.roll}{held ? ` – +${held} for ${held === 1 ? 'its upgrade' : 'its upgrades'}` : ''}</p>
+				<div class="dice" role="group" aria-labelledby="back-dice">
+					{#each [1, 2, 3, 4, 5, 6] as n (n)}
+						<button class="segment" aria-pressed={dice === n} onclick={() => (dice = dice === n ? null : n)}>{n}</button>
+					{/each}
+				</div>
+				{#if comes}
+					<p class="note"><strong>{comes.total} – {comes.result.name}.</strong> {comes.result.text}</p>
+					{#if comes.result.outcome === 'upgrade'}
+						<LevelPicker offer={upgradeOffer} onpick={({ rule }) => attempt(rule)} />
+					{:else}
+						<button class={comes.result.outcome === 'lost' ? 'dismiss' : 'add'} onclick={() => attempt(null)}>
+							{comes.result.outcome === 'lost' ? `Remove ${name}` : 'Nothing happens'}
+						</button>
+					{/if}
+				{/if}
+			</section>
+		</div>
 	{:else}
 		<div class="parchment">
 			<section>
@@ -433,6 +511,41 @@
 					{/if}
 					{#if renown?.next}
 						<button class="add" onclick={() => showSpending(true)}>{renown.spend} ({renown.waiting})</button>
+					{/if}
+				</section>
+			{/if}
+
+			{#if upgrading}
+				{@const { rules, currency, blocked } = upgrading}
+				<!-- What was grafted onto it, to take back one tapped by mistake, and the attempt since the last battle. -->
+				<section bind:this={upgradeSection}>
+					<h3 class="heading"><span>{rules.label}</span><span class="rule"></span></h3>
+					{#if draft.upgrades.length}
+						<ul class="list">
+							{#each draft.upgrades as id, i (i)}
+								<li>
+									<span class="line">{upgradeName(id)}</span>
+									{#if !draft.attempt}
+										<button class="remove" onclick={() => (draft.upgrades = draft.upgrades.filter((_, j) => j !== i))}>Remove</button>
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if draft.attempt && made}
+						<ul class="list">
+							<li>
+								<span class="line">
+									{draft.attempt.upgrade ? upgradeName(draft.attempt.upgrade) : made.result.name}
+									<span class="why">{rules.cost} {currency} with Done{made.result.outcome === 'lost' ? `, ${name} leaves the roster, +${rules.gain.amount} ${rules.gain.label}` : ''}</span>
+								</span>
+								<button class="remove" onclick={() => (draft.attempt = null)}>Undo</button>
+							</li>
+						</ul>
+					{:else if blocked}
+						<p class="hint">{blocked}</p>
+					{:else}
+						<button class="add" onclick={() => showMoulding(true)}>Attempt ({rules.cost} {currency})</button>
 					{/if}
 				</section>
 			{/if}
@@ -646,6 +759,16 @@
 		color: var(--card-link);
 		font-family: 'Alegreya', serif;
 		font-size: calc(17 * var(--t));
+	}
+
+	/* The dice's six faces, sharing the width. */
+	.dice {
+		display: flex;
+	}
+
+	.dice .segment {
+		flex: 1;
+		min-height: 44px;
 	}
 
 	.buy {
