@@ -327,6 +327,23 @@ export function saveFavourite(id: string | null): Promise<boolean> {
 }
 
 /**
+ * The game the list of warbands is filtered to on this device, as its id;
+ * null shows every game.
+ */
+export async function loadListFilter(): Promise<string | null> {
+	return (await read<string | undefined>(META, (s) => s.get('list-filter'), undefined)) ?? null;
+}
+
+/** Null shows every game. */
+export function saveListFilter(game: string | null): Promise<boolean> {
+	return write([META], (tx) => {
+		const s = tx.objectStore(META);
+		if (game) s.put(game, 'list-filter');
+		else s.delete('list-filter');
+	});
+}
+
+/**
  * Asks the browser not to discard the data when storage runs low or the site
  * has gone unvisited. Safari essentially grants this to installed apps only.
  */

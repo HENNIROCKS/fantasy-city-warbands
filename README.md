@@ -66,6 +66,8 @@ are still to come.
   warband has fought, since its fighters are paid for
 - Star one warband to keep it at the top of the list, which otherwise runs A
   to Z; the star stays on the device and out of the export
+- Filter the list to one game, once there are warbands of more than one;
+  the choice stays on the device
 - See each warband's campaign figures in the list, such as Wyrdcry's favour
   with its standing and the reputation
 - Name the warband, pick the colour of its cards and write its fluff and notes,

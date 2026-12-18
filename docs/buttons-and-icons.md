@@ -5,7 +5,9 @@ What the small buttons do.
 ## On the start page
 
 Tap a warband to open its cards – or the builder, while it has no fighters
-yet. Beside each warband:
+yet. With warbands of more than one game, ![Filter](icons/filter.svg)
+**Filter** beside the heading shows one game only; tap the game's name beside
+it to see them all again. The app remembers the choice. Beside each warband:
 
 - ![Favourite](icons/star.svg) **Favourite** keeps it at the top of the list.
   One warband at a time.

@@ -4,6 +4,11 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 18 Dec 2026
+
+- **All games**
+  - The start page filters the list of warbands by game: tap the funnel beside Your warbands. It shows once you have warbands of more than one game.
+
 ## 17 Dec 2026
 
 - **Wyrdcry**
