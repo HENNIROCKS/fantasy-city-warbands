@@ -7,7 +7,7 @@ a cost, a rule, a new button. What is still to come is on the
 ## 18 Dec 2026
 
 - **All games**
-  - The start page filters the list of warbands by game: tap the funnel beside Your warbands. It shows once you have warbands of more than one game.
+  - The start page filters the list of warbands by game and faction: tap the funnel beside Your warbands. It shows once you have warbands of more than one game or faction.
 
 ## 17 Dec 2026
 

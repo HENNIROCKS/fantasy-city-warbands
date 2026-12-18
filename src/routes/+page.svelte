@@ -16,7 +16,8 @@
 		requestPersistence,
 		saveFavourite,
 		saveListFilter,
-		saveWarband
+		saveWarband,
+		type ListFilter
 	} from '$lib/core/storage.svelte';
 	import { fileName, judge, readWarbandFile, toFile, type Known, type Verdict } from '$lib/core/transfer';
 	import type { Figure, Warband } from '$lib/core/types';
@@ -34,46 +35,96 @@
 	/* The starred warband's id; null when none is, or the one starred is gone. */
 	let favourite = $state<string | null>(null);
 
-	/* The game the list is filtered to; null shows them all. */
-	let filter = $state<string | null>(null);
-	/* Whether the row of games under the heading is unfolded. */
+	/* What the list is narrowed to; null shows every warband. */
+	let filter = $state<ListFilter | null>(null);
+	/* Whether the rows of games and factions under the heading are unfolded. */
 	let filterOpen = $state(false);
 
-	/* The games the warbands here belong to, A to Z; the filter offers only these. */
-	const games = $derived(
-		[...new Set(warbands.map((w) => w.game))]
+	/* The known games these warbands belong to, A to Z; the filter offers only these. */
+	function gamesOf(list: Warband[]): string[] {
+		return [...new Set(list.map((w) => w.game))]
 			.filter((id) => systems[id])
-			.sort((a, b) => systems[a].game.name.localeCompare(systems[b].game.name, 'en'))
+			.sort((a, b) => systems[a].game.name.localeCompare(systems[b].game.name, 'en'));
+	}
+
+	/* The factions of one game that have a warband here, A to Z by name. */
+	function factionsOf(list: Warband[], game: string): { id: string; name: string }[] {
+		const ids = new Set(list.filter((w) => w.game === game).map((w) => w.factionId));
+		return (systems[game]?.factions ?? [])
+			.filter((f) => ids.has(f.id))
+			.map((f) => ({ id: f.id, name: f.name }))
+			.sort((a, b) => a.name.localeCompare(b.name, 'en'));
+	}
+
+	/* Worth a funnel once there are two games, or one game with two factions. */
+	function filterable(list: Warband[]): boolean {
+		const g = gamesOf(list);
+		return g.length > 1 || (g.length === 1 && factionsOf(list, g[0]).length > 1);
+	}
+
+	/*
+	 * The filter as these warbands can still carry it: a faction without a
+	 * warband falls back to its game, a game without one to every warband, and
+	 * a game alone where it is the only one filters nothing, so it is none.
+	 */
+	function normalised(f: ListFilter | null, list: Warband[]): ListFilter | null {
+		const g = gamesOf(list);
+		if (!f || !g.includes(f.game)) return null;
+		const factions = factionsOf(list, f.game);
+		const faction = f.faction && factions.length > 1 && factions.some((x) => x.id === f.faction) ? f.faction : null;
+		if (!faction && g.length < 2) return null;
+		return { game: f.game, faction };
+	}
+
+	const matches = (f: ListFilter, w: Warband) => w.game === f.game && (!f.faction || w.factionId === f.faction);
+
+	const games = $derived(gamesOf(warbands));
+	/* The game whose factions the rows offer: the one picked, or the only one. */
+	const factionGame = $derived(filter?.game ?? (games.length === 1 ? games[0] : null));
+	const factions = $derived(factionGame ? factionsOf(warbands, factionGame) : []);
+	const canFilter = $derived(filterable(warbands));
+	const shown = $derived(filter ? warbands.filter((w) => matches(filter!, w)) : warbands);
+	/* The chip names the deepest pick only: a faction tells its game. */
+	const picked = $derived(
+		filter ? (filter.faction ? factions.find((f) => f.id === filter!.faction)?.name : systems[filter.game]?.game.name) : null
 	);
-	const shown = $derived(filter ? warbands.filter((w) => w.game === filter) : warbands);
 
 	/* A to Z by the name the list shows, as the Warband Deck has it, the starred one first. */
 	async function refresh() {
-		const [stored, starred, picked] = await Promise.all([loadWarbands(), loadFavourite(), loadListFilter()]);
+		const [stored, starred, remembered] = await Promise.all([loadWarbands(), loadFavourite(), loadListFilter()]);
 		const all = stored.map(upgraded);
 		const title = (w: Warband) => w.name.trim() || systems[w.game]?.factions.find((f) => f.id === w.factionId)?.name || '';
 		const first = (w: Warband) => (w.id === starred ? 0 : 1);
 		warbands = all.sort((a, b) => first(a) - first(b) || title(a).localeCompare(title(b), 'en'));
 		favourite = all.some((w) => w.id === starred) ? starred : null;
-		/* A filter is only worth having between two games or more, and never
-		   to a game whose last warband has gone: that would leave the list empty. */
-		const present = new Set(all.map((w) => w.game).filter((id) => systems[id]));
-		const kept = picked && present.has(picked) && present.size > 1 ? picked : null;
-		if (picked && !kept) await saveListFilter(null);
+		/* Never to a game or faction whose last warband has gone: that would leave the list empty. */
+		const kept = normalised(remembered, all);
+		if (JSON.stringify(kept) !== JSON.stringify(remembered)) await saveListFilter(kept);
 		filter = kept;
-		if (present.size < 2) filterOpen = false;
+		if (!filterable(all)) filterOpen = false;
 		loaded = true;
 	}
 
-	/* Picking folds the row away again; the pick stays on this device. The
-	   button tapped goes with the row, so the focus is put on the funnel. */
-	async function pickFilter(game: string | null, refocus = true) {
-		filter = game;
-		filterOpen = false;
-		await saveListFilter(game);
-		if (!refocus) return;
+	/* The pick stays on this device. Folded away, the button tapped goes with
+	   the rows, so the focus is put on the funnel. */
+	async function setFilter(next: ListFilter | null, fold: boolean, refocus = true) {
+		filter = normalised(next, warbands);
+		if (fold) filterOpen = false;
+		await saveListFilter(filter);
+		if (!fold || !refocus) return;
 		await tick();
-		document.getElementById('game-filter-toggle')?.focus();
+		document.getElementById('list-filter-toggle')?.focus();
+	}
+
+	/* A game with factions to choose from keeps the rows open for them. */
+	function pickGame(game: string | null) {
+		setFilter(game ? { game, faction: null } : null, !game || factionsOf(warbands, game).length < 2);
+	}
+
+	/* The faction picked once more is let go, back to its game. */
+	function pickFaction(faction: string | null) {
+		if (!factionGame) return;
+		setFilter({ game: factionGame, faction: faction === filter?.faction ? null : faction }, true);
 	}
 	refresh();
 
@@ -261,7 +312,7 @@
 		const warband = $state.snapshot(candidate.warband) as Warband;
 		const saved = await saveWarband(warband, false);
 		/* A warband just imported is never hidden by the filter. */
-		if (saved && filter && filter !== warband.game) await pickFilter(null, false);
+		if (saved && filter && !matches(filter, warband)) await setFilter(null, true, false);
 		if (saved) {
 			await loadPhotos(warband.id, warband.fighters.map((f) => f.instanceId));
 			await requestPersistence();
@@ -336,16 +387,16 @@
 					Your warbands{#if loaded && warbands.length > 0}{' '}({filter ? `${shown.length} of ${warbands.length}` : warbands.length}){/if}
 				</p>
 				<!-- Pulled into the heading's height, so the list does not move down for it. -->
-				{#if games.length > 1}
+				{#if canFilter}
 					<div class="-my-2 flex items-center">
 						{#if filter}
 							<button
 								type="button"
 								class="field-label mb-0! flex h-8 items-center gap-1.5 px-1 text-zinc-200 transition hover:text-white focus-visible:text-white"
-								aria-label="Show all games"
-								onclick={() => pickFilter(null)}
+								aria-label="Show all warbands"
+								onclick={() => setFilter(null, true)}
 							>
-								{systems[filter].game.name}<span aria-hidden="true">×</span>
+								{picked}<span aria-hidden="true">×</span>
 							</button>
 						{/if}
 						<button
@@ -353,11 +404,11 @@
 							class="-mr-2 flex h-8 w-8 items-center justify-center transition hover:text-white focus-visible:text-white {filterOpen || filter
 								? 'text-zinc-200'
 								: 'text-zinc-400'}"
-							id="game-filter-toggle"
-							aria-label="Filter by game"
+							id="list-filter-toggle"
+							aria-label="Filter warbands"
 							aria-expanded={filterOpen}
-							aria-controls={filterOpen ? 'game-filter' : undefined}
-							title="Filter by game"
+							aria-controls={filterOpen ? 'list-filter' : undefined}
+							title="Filter warbands"
 							onclick={() => (filterOpen = !filterOpen)}
 						>
 							<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
@@ -367,20 +418,45 @@
 					</div>
 				{/if}
 			</div>
-			{#if filterOpen && games.length > 1}
-				<!-- In the heading's lettering, so it reads as part of it rather than a control of its own. -->
-				<div id="game-filter" class="field-label mb-2! flex flex-wrap items-center">
-					{#each [null, ...games] as id, i (id ?? 'all')}
-						{#if i}<span class="px-1.5" aria-hidden="true">·</span>{/if}
-						<button
-							type="button"
-							class="py-1.5 uppercase transition hover:text-white focus-visible:text-white {filter === id ? 'text-zinc-200 underline underline-offset-3' : ''}"
-							aria-pressed={filter === id}
-							onclick={() => pickFilter(id)}
-						>
-							{id ? systems[id].game.name : 'All'}
-						</button>
-					{/each}
+			{#if filterOpen && canFilter}
+				<!-- In the heading's lettering, so it reads as part of it rather than a control of its own.
+				     The games first where there are several, then the factions of the game picked;
+				     where the factions are the only row, All leads it. -->
+				<div id="list-filter" class="mb-2">
+					{#if games.length > 1}
+						<div class="field-label mb-0! flex flex-wrap items-center">
+							{#each [null, ...games] as id, i (id ?? 'all')}
+								{#if i}<span class="px-1.5" aria-hidden="true">·</span>{/if}
+								<button
+									type="button"
+									class="py-1.5 uppercase transition hover:text-white focus-visible:text-white {(filter?.game ?? null) === id
+										? 'text-zinc-200 underline underline-offset-3'
+										: ''}"
+									aria-pressed={(filter?.game ?? null) === id}
+									onclick={() => pickGame(id)}
+								>
+									{id ? systems[id].game.name : 'All'}
+								</button>
+							{/each}
+						</div>
+					{/if}
+					{#if factions.length > 1}
+						<div class="field-label mb-0! flex flex-wrap items-center {games.length > 1 ? 'mt-1' : ''}">
+							{#each games.length > 1 ? factions : [null, ...factions] as f, i (f?.id ?? 'all')}
+								{#if i}<span class="px-1.5" aria-hidden="true">·</span>{/if}
+								<button
+									type="button"
+									class="py-1.5 uppercase transition hover:text-white focus-visible:text-white {(filter?.faction ?? null) === (f?.id ?? null)
+										? 'text-zinc-200 underline underline-offset-3'
+										: ''}"
+									aria-pressed={(filter?.faction ?? null) === (f?.id ?? null)}
+									onclick={() => pickFaction(f?.id ?? null)}
+								>
+									{f ? f.name : 'All'}
+								</button>
+							{/each}
+						</div>
+					{/if}
 				</div>
 			{/if}
 			{#if !loaded}

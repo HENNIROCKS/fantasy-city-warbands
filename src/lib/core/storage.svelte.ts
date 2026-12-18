@@ -326,19 +326,29 @@ export function saveFavourite(id: string | null): Promise<boolean> {
 	});
 }
 
+/** What the list of warbands is narrowed to: a game, and within it a faction or all of them. */
+export type ListFilter = { game: string; faction: string | null };
+
 /**
- * The game the list of warbands is filtered to on this device, as its id;
- * null shows every game.
+ * The filter of the list on this device; null shows every warband. A bare
+ * game id, as the filter was stored while it knew games only, reads as that
+ * game with all its factions.
  */
-export async function loadListFilter(): Promise<string | null> {
-	return (await read<string | undefined>(META, (s) => s.get('list-filter'), undefined)) ?? null;
+export async function loadListFilter(): Promise<ListFilter | null> {
+	const stored = await read<unknown>(META, (s) => s.get('list-filter'), undefined);
+	if (typeof stored === 'string') return { game: stored, faction: null };
+	if (stored && typeof stored === 'object' && typeof (stored as ListFilter).game === 'string') {
+		const { game, faction } = stored as ListFilter;
+		return { game, faction: typeof faction === 'string' ? faction : null };
+	}
+	return null;
 }
 
-/** Null shows every game. */
-export function saveListFilter(game: string | null): Promise<boolean> {
+/** Null shows every warband. Copied field by field, so a Svelte proxy never reaches IndexedDB. */
+export function saveListFilter(filter: ListFilter | null): Promise<boolean> {
 	return write([META], (tx) => {
 		const s = tx.objectStore(META);
-		if (game) s.put(game, 'list-filter');
+		if (filter) s.put({ game: filter.game, faction: filter.faction }, 'list-filter');
 		else s.delete('list-filter');
 	});
 }

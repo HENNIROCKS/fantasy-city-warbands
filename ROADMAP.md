@@ -34,7 +34,7 @@
 - [x] 📚 Necropolis Rulebook v0.9: the five Covenants and the Wretched Undead with their leaders, minions, armaments, elements, mana, spells and traits, and the Deployment Limit on the card
 - [x] ⚔️ Necropolis' battle: who is fielded within the Deployment Limit, the ten Victory Conditions with the Environments and the Dread Omens
 - [x] 🎨 Homebrew: a form to submit a warband, the homebrew heading folded, Homebrew on the warband card
-- [x] 🎨 Filter the list of warbands by game
+- [x] 🎨 Filter the list of warbands by game and faction
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 
@@ -45,6 +45,7 @@ Nothing promised, nothing planned.
 - 📱 NFC tags under the model bases, so holding the phone to a model opens its card
 - 🃏 Faction rules on the warband card as well, not only on every fighter card
 - ⚙️ A desktop mode that really saves, over the File System Access API
+- 🎨 Filter the list by a group of its own, such as a campaign, rather than by the deck's colour
 - 🎨 Keep the screen awake, or make it easy to jump back to where you were – both just soften the screen going dark
 - 📄 Photos in the JSON export beside the warband, their crop kept, the file's version unchanged
 - 📦 Ready-to-go warbands for each game, to start playing at once and tweak later
