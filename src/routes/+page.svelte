@@ -57,18 +57,23 @@
 		favourite = all.some((w) => w.id === starred) ? starred : null;
 		/* A filter is only worth having between two games or more, and never
 		   to a game whose last warband has gone: that would leave the list empty. */
-		const kept = picked && systems[picked] && all.some((w) => w.game === picked) && new Set(all.map((w) => w.game)).size > 1 ? picked : null;
+		const present = new Set(all.map((w) => w.game).filter((id) => systems[id]));
+		const kept = picked && present.has(picked) && present.size > 1 ? picked : null;
 		if (picked && !kept) await saveListFilter(null);
 		filter = kept;
-		if (!kept && new Set(all.map((w) => w.game)).size < 2) filterOpen = false;
+		if (present.size < 2) filterOpen = false;
 		loaded = true;
 	}
 
-	/* Picking folds the row away again; the pick stays on this device. */
-	async function pickFilter(game: string | null) {
+	/* Picking folds the row away again; the pick stays on this device. The
+	   button tapped goes with the row, so the focus is put on the funnel. */
+	async function pickFilter(game: string | null, refocus = true) {
 		filter = game;
 		filterOpen = false;
 		await saveListFilter(game);
+		if (!refocus) return;
+		await tick();
+		document.getElementById('game-filter-toggle')?.focus();
 	}
 	refresh();
 
@@ -256,7 +261,7 @@
 		const warband = $state.snapshot(candidate.warband) as Warband;
 		const saved = await saveWarband(warband, false);
 		/* A warband just imported is never hidden by the filter. */
-		if (saved && filter && filter !== warband.game) await pickFilter(null);
+		if (saved && filter && filter !== warband.game) await pickFilter(null, false);
 		if (saved) {
 			await loadPhotos(warband.id, warband.fighters.map((f) => f.instanceId));
 			await requestPersistence();
@@ -348,9 +353,10 @@
 							class="-mr-2 flex h-8 w-8 items-center justify-center transition hover:text-white focus-visible:text-white {filterOpen || filter
 								? 'text-zinc-200'
 								: 'text-zinc-400'}"
+							id="game-filter-toggle"
 							aria-label="Filter by game"
 							aria-expanded={filterOpen}
-							aria-controls="game-filter"
+							aria-controls={filterOpen ? 'game-filter' : undefined}
 							title="Filter by game"
 							onclick={() => (filterOpen = !filterOpen)}
 						>
