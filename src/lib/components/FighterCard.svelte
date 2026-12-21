@@ -50,6 +50,30 @@
 	   fighter out, such as Captured. */
 	const band = $derived(state.out ? 'Out of Action' : state.waiting ? 'Waiting' : state.activated ? 'Activated' : (card.away ?? ''));
 
+	/* The enemies it took out, as tally marks scratched into the card: four
+	   upright, each a little off true, and the fifth across them, after a skull
+	   sketched in thinner lines – overshooting at the cheek and cracked at the
+	   brow, so it reads as drawn rather than as an icon. In the units of the
+	   SVG's viewBox, the skull left of 0; the card sizes the whole. */
+	const SKULL = 40;
+	const TALLY = { gap: 9, group: 14, lean: [-3, 2, -1, 3, -2, 1, -3, 2] };
+	const tally = $derived.by(() => {
+		const strokes: string[] = [];
+		let x = 0;
+		for (let i = 0; i < state.enemiesOut; i++) {
+			if (i % 5 === 4) {
+				const first = x - 4 * TALLY.gap;
+				strokes.push(`M${first - 6} 10L${first + 3 * TALLY.gap + 4} 34`);
+				x += TALLY.group;
+			} else {
+				const lean = TALLY.lean[i % TALLY.lean.length] / 2;
+				strokes.push(`M${x + lean} 4L${x - lean} 40`);
+				x += TALLY.gap;
+			}
+		}
+		return { strokes, width: x + 10 };
+	});
+
 	/* How high the blood stands in the image field: a fighter at half its Health is
 	   red to half its height. */
 	const wound = $derived(card.health.value > 0 ? Math.min(1, state.damage / card.health.value) : 0);
@@ -137,6 +161,19 @@
 			</h2>
 			{#if card.subtitle}<p class="subtitle">{card.subtitle}</p>{/if}
 		</div>
+		{#if tally.strokes.length}
+			<!-- The count itself stands in the State menu; this is the card's own record of it. -->
+			<svg class="tally" viewBox="{-8 - SKULL} 0 {tally.width + SKULL} 44" style:--tally-width={tally.width + SKULL} aria-hidden="true">
+				<g class="skull">
+					<path d="M-40.5 27.5C-45 24 -45.6 13.5 -39.5 7.8C-34 2.8 -23.5 3 -18.4 8.6C-13.6 13.8 -14.4 22.6 -18.6 26.4L-19 34.2C-24 36.4 -33 36.6 -38.2 34.6L-38.6 29.2C-39.6 28.6 -40.6 28 -41.8 26.6" />
+					<path class="fine" d="M-31.5 4.6C-30.6 7.6 -32.4 9.4 -31.2 11.8" />
+					<path class="eye" d="M-37.6 17.2C-35.4 15.2 -31.6 16.2 -31.6 19.4C-31.8 22.8 -35.8 23.4 -37.6 21.4C-38.6 20.2 -38.6 18.2 -37.6 17.2Z" />
+					<path class="eye" d="M-26.2 18.4C-25.2 15.4 -20.8 15.8 -20.4 19C-20.2 21.8 -23 23.2 -25.2 22.2C-26.4 21.4 -26.6 19.6 -26.2 18.4Z" />
+					<path class="fine" d="M-28.4 24.4L-30 28.4L-27 28.2M-33.4 30.6L-33.2 35.4M-28.8 31L-28.6 36M-24.2 30.6L-24 35.6" />
+				</g>
+				{#each tally.strokes as d, i (i)}<path {d} />{/each}
+			</svg>
+		{/if}
 	</div>
 
 	<div class="parchment">
@@ -204,6 +241,7 @@
 	/* ── Image section ─────────────────────────── */
 
 	.image-section {
+		position: relative;
 		display: flex;
 		gap: calc(12 * var(--u));
 		margin: calc(16 * var(--u)) calc(38 * var(--u)) 0 calc(30 * var(--u));
@@ -300,6 +338,40 @@
 		font-size: calc(20 * var(--t));
 		line-height: 1.3;
 		overflow-wrap: anywhere;
+	}
+
+	/* Scratched into the card in the lower right of its head, below the
+	   subtitle, rather than on a band: in the band's ink, held back, and
+	   multiplied into what lies under it, so it darkens with the veil of a
+	   fighter who has acted and reddens with one out of action. Leaning against
+	   the bands, and under them where a long list of marks reaches down. */
+	.tally {
+		position: absolute;
+		right: 0;
+		bottom: calc(-14 * var(--u));
+		width: calc(var(--tally-width) * 1.15 * var(--u));
+		height: calc(44 * 1.15 * var(--u));
+		transform: rotate(8deg);
+		--tally-ink: rgba(18, 18, 22, 0.4);
+		fill: none;
+		stroke: var(--tally-ink);
+		stroke-width: 3;
+		stroke-linecap: round;
+		mix-blend-mode: multiply;
+		pointer-events: none;
+	}
+
+	.tally .skull {
+		stroke-width: 2.4;
+	}
+
+	.tally .skull .fine {
+		stroke-width: 1.8;
+	}
+
+	.tally .skull .eye {
+		fill: var(--tally-ink);
+		stroke: none;
 	}
 
 	/* ── Parchment section ─────────────────────── */

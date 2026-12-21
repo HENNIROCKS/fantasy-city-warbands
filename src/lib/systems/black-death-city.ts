@@ -110,6 +110,8 @@ export const game: GameSystem = {
 		wounded: { label: 'Bloodied', at: (life) => life - 1 },
 		/* Before the battle each caster prepares a spell from each lore it knows (p. 35). */
 		rolls: 'Prepared spells',
+		/* Counted for the 5 experience each enemy taken down earns, in the fighter's activation or as the defender in a melee (p. 175). */
+		enemiesOut: { label: 'Took down an enemy', short: 'Took down' },
 		/* At the end of each round, 5 or more fighters bloodied or taken down make
 		   the warband take a Flee test: on a 1 it flees and the battle ends (p. 19). */
 		flee: { label: 'Flee test', breaks: (down) => down >= 5, roll: 'roll a dice', goOn: '2+', end: '1' }
@@ -120,7 +122,7 @@ export const game: GameSystem = {
 			counter: 'experience',
 			label: 'Experience',
 			short: 'exp',
-			note: 'Each fighter that took part earns d6 for surviving, d6 more if the warband lost, 5 for each enemy fighter taken down during its activation, and any bonus experience. Count it at the table and enter the total.',
+			note: 'Each fighter that took part earns d6 for surviving, d6 more if the warband lost, 5 for each enemy fighter taken down during its activation or as the defender in a melee, and any bonus experience. Count it at the table and enter the total.',
 			line: (_instance, before, after) => {
 				const from = rankOf(before);
 				const to = rankOf(after);
@@ -130,7 +132,8 @@ export const game: GameSystem = {
 				...(injuryExperience(injury) ? [`Heroic Escape: ${injuryExperience(injury)} bonus experience, counted in with Apply`] : []),
 				...(leading ? ['The Burden of Command: d6 bonus experience'] : [])
 			],
-			before: (instance) => (instance.fromRank === undefined ? { ...instance, fromRank: rankOf(instance.tally?.experience ?? 0) } : instance)
+			before: (instance) => (instance.fromRank === undefined ? { ...instance, fromRank: rankOf(instance.tally?.experience ?? 0) } : instance),
+			perEnemy: 5
 		},
 		modifiers: [],
 		marked: null,

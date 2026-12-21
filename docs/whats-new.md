@@ -4,6 +4,14 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 21 Dec 2026
+
+- **Black Death City**
+  - Count each enemy a fighter takes down: tap State, then Took down an enemy. The card keeps a tally of them, and the aftermath names the experience it earns, to count in.
+  - The experience page counts an enemy taken down as the defender in a melee too, as the rulebook does.
+- **Wyrdcry**
+  - Count each enemy a fighter takes out of action: tap State, then Took an enemy out of action. The card keeps a tally of them, and in the aftermath its renown roll starts with Took an enemy out of action switched on.
+
 ## 18 Dec 2026
 
 - **All games**

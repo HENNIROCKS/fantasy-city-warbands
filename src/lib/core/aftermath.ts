@@ -11,7 +11,7 @@
  * the same in every game and carried out here.
  */
 
-import { stateOf, type BattleState } from './battle';
+import { stateOf, type BattleState, type FighterBattleState } from './battle';
 import { carriedIds, heldUses } from './card';
 import { LEADER, activeEffects, recruitCost } from './effects';
 import { encountersOf, findsOf, hasEffect, noExploration, partyOf, type EncounterAnswer, type ExploreAnswer, type FighterFind, type Finds } from './explore';
@@ -67,6 +67,8 @@ export interface AftermathDraft extends BattleEnd {
 	afterUse: Record<string, boolean>;
 	/** For a fighter taken out of action that bears a unique piece, whether the opponent's roll stole it, by instance id. Missing reads as kept. */
 	stolen: Record<string, boolean>;
+	/** How many enemies each fighter took out, as the battle counted them, by instance id; missing is none. */
+	enemiesOut: Record<string, number>;
 	/** Who never rolls, named under the rows. */
 	excluded: string[];
 	/** Who was hired for the battle and leaves with it, and the fee that comes off the gold left. */
@@ -122,7 +124,7 @@ export function startAftermath(
 				tookPart: true,
 				keywordIds: f.keywordIds,
 				answers: Object.fromEntries(
-					rules.modifiers.map((q) => [q.key, q.start === 'not-out' ? !stateOf(battle, f.instanceId).out : q.start === 'yes'])
+					rules.modifiers.map((q) => [q.key, startAnswer(q.start, stateOf(battle, f.instanceId))])
 				),
 				levels: 0,
 				earned: 0
@@ -139,6 +141,9 @@ export function startAftermath(
 		used: {},
 		afterUse: {},
 		stolen: {},
+		enemiesOut: Object.fromEntries(
+			fighters.map((f) => [f.instanceId, stateOf(battle, f.instanceId).enemiesOut] as const).filter(([, count]) => count > 0)
+		),
 		marked: [],
 		successor: null,
 		shards: 0,
@@ -146,6 +151,13 @@ export function startAftermath(
 		seize: noSeizing(),
 		collect: noCollecting(),
 	};
+}
+
+/** The answer a modifier starts with, from what the battle left the fighter with. */
+function startAnswer(start: Aftermath['modifiers'][number]['start'], state: FighterBattleState): boolean {
+	if (start === 'not-out') return !state.out;
+	if (start === 'enemy-out') return state.enemiesOut > 0;
+	return start === 'yes';
 }
 
 /**

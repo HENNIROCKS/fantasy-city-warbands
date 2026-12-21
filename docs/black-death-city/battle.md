@@ -47,7 +47,9 @@ fighter is out of action, and you hear a scream. You can switch the scream off
 under the gear, in Settings.
 
 **State.** **State** marks a fighter as activated. The strokes above the deck
-show who has acted.
+show who has acted. When a fighter takes an enemy down, tap **State → Took
+down an enemy**. The card keeps a tally, and **Remove a tally mark** undoes
+a mistap. The aftermath reads the count.
 
 **Rounds.** The warband card shows the round, who still has to act and who is
 out. Tap **Battle → Next round** when the round ends. Tapped by mistake? **Back

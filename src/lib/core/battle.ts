@@ -44,6 +44,8 @@ export interface FighterBattleState {
 	used: UsedPiece[];
 	/** What it rolled before the battle, by the id of the fighter's `BattleRoll`. */
 	rolled: Record<string, number>;
+	/** How many enemies it took out, as counted for the aftermath. */
+	enemiesOut: number;
 }
 
 /** One single-use piece used in the battle. */
@@ -112,7 +114,7 @@ export interface Score {
 }
 
 /** What a fighter carries before anything has happened to it. */
-export const FRESH: FighterBattleState = { activated: false, waiting: false, damage: 0, out: false, marks: {}, used: [], rolled: {} };
+export const FRESH: FighterBattleState = { activated: false, waiting: false, damage: 0, out: false, marks: {}, used: [], rolled: {}, enemiesOut: 0 };
 
 export function start(): BattleState {
 	return { startedAt: new Date().toISOString(), round: 1, counter: 0, fighters: {}, undo: null, hired: [] };
@@ -240,6 +242,11 @@ export function useItem(battle: BattleState | null, instanceId: string, wargear:
 /** A use taken back, by its place in the fighter's `used`. */
 export function unuseItem(battle: BattleState | null, instanceId: string, at: number): BattleState {
 	return write(battle, instanceId, { used: stateOf(battle, instanceId).used.filter((_, i) => i !== at) });
+}
+
+/** Counts an enemy the fighter took out, or takes one back. It cannot fall below nothing. */
+export function countEnemyOut(battle: BattleState | null, instanceId: string, delta: number): BattleState {
+	return write(battle, instanceId, { enemiesOut: Math.max(0, stateOf(battle, instanceId).enemiesOut + delta) });
 }
 
 /** Counts the faction's count up or down, starting a battle if none is running. It cannot fall below nothing. */

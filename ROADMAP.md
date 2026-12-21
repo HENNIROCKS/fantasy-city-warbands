@@ -35,6 +35,7 @@
 - [x] ⚔️ Necropolis' battle: who is fielded within the Deployment Limit, the ten Victory Conditions with the Environments and the Dread Omens
 - [x] 🎨 Homebrew: a form to submit a warband, the homebrew heading folded, Homebrew on the warband card
 - [x] 🎨 Filter the list of warbands by game and faction
+- [x] ⚔️ Count the enemies each fighter takes out, for the aftermath of Black Death City and Wyrdcry
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 

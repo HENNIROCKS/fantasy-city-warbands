@@ -16,7 +16,10 @@ can switch the scream off under the gear, in Settings.
 
 **State.** **State** marks a fighter as activated or waiting, in cover,
 panicked, poisoned or with its heroic reaction used. The card shows every
-mark, and so do the strokes above the deck.
+mark, and so do the strokes above the deck. When a fighter takes an enemy out
+of action, tap **State → Took an enemy out of action**. The card keeps a
+tally, and **Remove a tally mark** undoes a mistap. The aftermath reads the
+count.
 
 **Items.** Under the weapons, the card lists what the fighter carries. Tap a
 name to read what it does. In a battle, a single-use item has a box: tick it

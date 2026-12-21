@@ -19,8 +19,9 @@ playing** takes you back to the battle.
    command. It leads until you recruit a new leader.
 5. **Experience.** Count each fighter's experience at the table – for
    surviving, for losing, for each enemy taken down, and any bonus – and enter
-   the total. The page shows the rank it reaches. Heroic Escape adds its
-   bonus by itself.
+   the total. The experience for the enemies you counted in the battle stands
+   under the fighter, to count in. The page shows the rank it reaches. Heroic
+   Escape adds its bonus by itself.
 6. **Explore the City.** Pick the scouting party: a leader or champion, one
    to three henchmen and a beast if you like. Tap what each exploration roll
    ran into, and then what it asks for: silver, a curiosity, a relic, a

@@ -274,6 +274,14 @@ export interface GameSystem {
 		/** What the fighters' `beforeBattle` rolls are called in the Battle menu: `Prepared spells`. */
 		rolls?: string;
 		/**
+		 * The enemies each fighter takes out, counted in the State menu and
+		 * kept as tally marks on its card, for the aftermath: the entry that
+		 * counts one, and the words the aftermath puts before the count where it
+		 * names what they earn (`Aftermath.experience.perEnemy`). Without it,
+		 * nothing is counted.
+		 */
+		enemiesOut?: { label: string; short?: string };
+		/**
 		 * When the warband tests whether it flees at the end of a round, as Black
 		 * Death City's Flee test: asked in place of the next round, its answers lead
 		 * on or end the battle. Whether it is due is worked out rather than latched,
@@ -578,13 +586,15 @@ export interface Aftermath {
 		besides?: (instance: FighterInstance, injury: string | null, leading: boolean) => string[];
 		/** The fighter as the first aftermath that counts it finds it, such as the rank it was recruited at; applied before it earns. */
 		before?: (instance: FighterInstance) => FighterInstance;
+		/** What each enemy the fighter took out in the battle earns, named under its figure to count in. */
+		perEnemy?: number;
 	};
 	/**
 	 * What adds 1 to a fighter's roll: `Not taken out of action`. `start` is the
-	 * answer it begins with: yes, no, or yes unless the battle left the fighter
-	 * out of action.
+	 * answer it begins with: yes, no, yes unless the battle left the fighter
+	 * out of action, or yes where the battle counted an enemy it took out.
 	 */
-	modifiers: { key: string; label: string; start: 'yes' | 'no' | 'not-out' }[];
+	modifiers: { key: string; label: string; start: 'yes' | 'no' | 'not-out' | 'enemy-out' }[];
 	/** What the one fighter of the warband's choosing who rolls twice is called: `Marked for greatness`. Null where none does. */
 	marked: string | null;
 	/**

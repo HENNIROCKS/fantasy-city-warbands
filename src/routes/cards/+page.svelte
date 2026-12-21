@@ -23,7 +23,7 @@
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import scream from '$lib/assets/sounds/wilhelm-scream.m4a';
 	import { deploymentRefusal } from '$lib/core/deployment';
-	import { adjustCounter, adjustScore, allocate, hire, isWavering, nextRound, release, rollFor, settingUp, start, stateOf, toggleActivated, toggleMark, toggleWaiting, undoRound, unuseItem, useItem, type BattleState } from '$lib/core/battle';
+	import { adjustCounter, adjustScore, allocate, countEnemyOut, hire, isWavering, nextRound, release, rollFor, settingUp, start, stateOf, toggleActivated, toggleMark, toggleWaiting, undoRound, unuseItem, useItem, type BattleState } from '$lib/core/battle';
 	import { applyAftermath, startAftermath, usedInBattle, type AftermathDraft } from '$lib/core/aftermath';
 	import { bonusBlocked, freeHireOpen, setOpponent, setTieWon, toggleBonus, underdogOf, underdogSide, type UnderdogState } from '$lib/core/underdog';
 	import { battleMarks, byRoll, ranged, scenarioOf, scoreOf, setScenario, setTwist, setupValues, takesFleeTest, twistsOf } from '$lib/core/scenario';
@@ -1119,6 +1119,7 @@
 				onwaiting={(instanceId) => setBattle(toggleWaiting(battle, instanceId))}
 				markRefusal={(instanceId, key) => (warband ? deploymentRefusal(system.game, warband, faction, battle, instanceId, key) : null)}
 				onmark={(instanceId, key) => setBattle(toggleMark(battle, instanceId, key, battleRules?.marks.find((m) => m.key === key)?.clears))}
+				onenemyout={(instanceId, delta) => setBattle(countEnemyOut(battle, instanceId, delta))}
 				onuse={(instanceId, wargear, on) => setBattle(useItem(battle, instanceId, wargear, on))}
 				onunuse={(instanceId, at) => setBattle(unuseItem(battle, instanceId, at))}
 				oncount={(delta) => setBattle(adjustCounter(battle, delta))}

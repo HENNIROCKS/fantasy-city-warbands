@@ -114,7 +114,7 @@ export const game: GameSystem = {
 		roll: { label: 'Renown roll', target: 6 },
 		modifiers: [
 			{ key: 'survived', label: 'Not taken out of action', start: 'not-out' },
-			{ key: 'enemy-out', label: 'Took an enemy out of action', start: 'no' }
+			{ key: 'enemy-out', label: 'Took an enemy out of action', start: 'enemy-out' }
 		],
 		marked: 'Marked for greatness',
 		/* Drillmaster (p. 12): one more HENCHMAN for each Drillmaster that came through. */
@@ -180,6 +180,8 @@ export const game: GameSystem = {
 	   attacker's side (core rules 1.0, p. 24). */
 	battle: {
 		waiting: true,
+		/* Counted for the renown roll's +1 (Campaign Book, p. 8). */
+		enemiesOut: { label: 'Took an enemy out of action' },
 		marks: [
 			{ key: 'heroic', label: 'Heroic reaction used', keyword: 'hero', lasts: 'battle' },
 			{

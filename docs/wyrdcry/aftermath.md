@@ -14,7 +14,9 @@ playing** takes you back to the battle.
 4. **Items used.** The single-use items you ticked on the cards are already
    switched on. Switch on any you forgot to tick.
 5. **Renown.** Each fighter rolls. Switch on what adds to the roll, and the
-   page says which score it needs. Switch on each roll that reached it.
+   page says which score it needs. *Took an enemy out of action* is already
+   on for each fighter you counted in the battle. Switch on each roll that
+   reached it.
 6. **Explore District.** Pick up to five fighters for the search party. The
    page lists what helps the roll, such as a Wyrdstone Pendulum one of them
    carries; switch on an Ornate Key you used, and it leaves the stash. Roll the

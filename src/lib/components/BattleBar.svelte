@@ -17,6 +17,7 @@
 		healthLabel = '',
 		waiting = false,
 		marks = [],
+		enemiesOut = null,
 		rounds,
 		counter,
 		stage = null,
@@ -30,6 +31,7 @@
 		onactivated,
 		onwaiting,
 		onmark,
+		onenemyout,
 		oncount,
 		onstart,
 		onnext,
@@ -69,6 +71,8 @@
 		waiting?: boolean;
 		/** The marks the fighter on top can carry, and whether it does. */
 		marks?: { key: string; label: string; on: boolean; refuse?: string | null }[];
+		/** What the entry that counts an enemy the fighter on top took out says, where the game counts them; null where it does not. */
+		enemiesOut?: string | null;
 		/** When the battle ends by the game's rules; without it, rounds go on until it is ended. */
 		rounds?: BattleRounds;
 		/** What the faction counts through the battle; the warband card counts it in place of the round. */
@@ -91,6 +95,7 @@
 		onactivated?: () => void;
 		onwaiting?: () => void;
 		onmark?: (key: string) => void;
+		onenemyout?: (delta: number) => void;
 		oncount?: (delta: number) => void;
 		onstart?: () => void;
 		onnext?: () => void;
@@ -220,6 +225,18 @@
 							<span class="tick" aria-hidden="true">{mark.on ? '✓' : ''}</span><span class:opacity-60={mark.refuse}>{mark.label}</span>{#if mark.refuse}<small class="block pl-[1.4em] text-zinc-400">{mark.refuse}</small>{/if}
 						</button>
 					{/each}
+					{#if enemiesOut}
+						<!-- A count rather than a state, under a line of its own: each tap adds one. -->
+						<hr />
+						<button onclick={() => onenemyout?.(1)}>
+							<span class="tick" aria-hidden="true">+</span>{enemiesOut}{#if fighter.enemiesOut > 0}{' '}({fighter.enemiesOut}){/if}
+						</button>
+						{#if fighter.enemiesOut > 0}
+							<button onclick={() => onenemyout?.(-1)}>
+								<span class="tick" aria-hidden="true">&minus;</span>Remove a tally mark
+							</button>
+						{/if}
+					{/if}
 				</MenuButton>
 				{#if editable}
 					<button class="action edit {BUTTON}" aria-label="Edit" onclick={() => onedit?.()}>

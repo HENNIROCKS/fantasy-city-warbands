@@ -29,6 +29,7 @@
 		onactivated,
 		onwaiting,
 		onmark,
+		onenemyout,
 		markRefusal,
 		onuse,
 		onunuse,
@@ -82,6 +83,7 @@
 		onactivated?: (instanceId: string) => void;
 		onwaiting?: (instanceId: string) => void;
 		onmark?: (instanceId: string, key: string) => void;
+		onenemyout?: (instanceId: string, delta: number) => void;
 		/** Why a mark cannot be set or taken off a fighter now, in a few words for its button; null where it can. */
 		markRefusal?: (instanceId: string, key: string) => string | null;
 		/** Ticks off a fighter's single-use piece, on the weapon picked where it picks one; offered while a battle runs. */
@@ -513,6 +515,8 @@
 			onactivated={() => topFighter && onactivated?.(topFighter.instanceId)}
 			onwaiting={() => topFighter && onwaiting?.(topFighter.instanceId)}
 			onmark={(key) => topFighter && onmark?.(topFighter.instanceId, key)}
+			enemiesOut={rules?.enemiesOut?.label ?? null}
+			onenemyout={(delta) => topFighter && onenemyout?.(topFighter.instanceId, delta)}
 			{oncount}
 			{onstart}
 			{onnext}

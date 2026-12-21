@@ -921,6 +921,13 @@
 										</div>
 									</div>
 								{/if}
+								{#if row.tookPart && experience.perEnemy && game.battle?.enemiesOut?.short && draft.enemiesOut[row.instanceId]}
+									{@const enemies = draft.enemiesOut[row.instanceId]}
+									<p class="hint">
+										{game.battle.enemiesOut.short} {enemies} {enemies === 1 ? 'enemy' : 'enemies'}: {enemies * experience.perEnemy}
+										{experience.short} to count in
+									</p>
+								{/if}
 								{#each besides as note (note)}
 									<p class="hint">{note}</p>
 								{/each}
