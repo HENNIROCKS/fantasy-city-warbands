@@ -36,6 +36,7 @@
 - [x] 🎨 Homebrew: a form to submit a warband, the homebrew heading folded, Homebrew on the warband card
 - [x] 🎨 Filter the list of warbands by game and faction
 - [x] ⚔️ Count the enemies each fighter takes out, for the aftermath of Black Death City and Wyrdcry
+- [x] 🎨 One menu per warband on the start page, with Show to opponent
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 

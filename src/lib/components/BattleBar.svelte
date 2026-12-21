@@ -51,7 +51,6 @@
 		groupsLabel = '',
 		onreinforce,
 		reinforceLabel = '',
-		onshow,
 		editing = false,
 		editable = true,
 		doneDisabled = false,
@@ -128,8 +127,6 @@
 		onreinforce?: () => void;
 		/** What the menu calls them, with how many are in reserve. */
 		reinforceLabel?: string;
-		/** Opens the code that shows the opponent the warband; given while no battle runs. */
-		onshow?: () => void;
 		/** Whether the card on top is turned over to be written on. */
 		editing?: boolean;
 		/** Whether the card on top has a back to write on; a hired fighter's has none. */
@@ -345,9 +342,6 @@
 					{/if}
 					{#if onreinforce && battle && !closed}
 						<button onclick={() => onreinforce?.()}>{reinforceLabel}</button>
-					{/if}
-					{#if onshow && !battle && !closed}
-						<button onclick={() => onshow?.()}>Show to opponent</button>
 					{/if}
 					{#if levelsOpen > 0}
 						{#if battle || !closed}<hr />{/if}

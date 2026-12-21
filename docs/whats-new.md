@@ -6,6 +6,8 @@ a cost, a rule, a new button. What is still to come is on the
 
 ## 21 Dec 2026
 
+- **All games**
+  - The buttons beside a warband on the start page are one menu now: tap ⋯ for Edit, Show to opponent, Roster PDF, Export as JSON and Delete. Show to opponent is no longer in the Battle menu.
 - **Black Death City**
   - Count each enemy a fighter takes down: tap State, then Took down an enemy. The card keeps a tally of them, and the aftermath names the experience it earns, to count in.
   - The experience page counts an enemy taken down as the defender in a melee too, as the rulebook does.

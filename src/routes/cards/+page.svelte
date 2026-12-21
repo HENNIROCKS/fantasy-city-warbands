@@ -30,7 +30,6 @@
 	import { applyGroups, arrive, groupRule, groupSide, groupsFor, inReserve, moveFighter, reinforcementTable, resetGroups, swapFighters, toggleStart } from '$lib/core/groups';
 	import { companyOf, fighterCard, warbandCard, type DeckCard } from '$lib/core/card';
 	import { gainsCounter } from '$lib/core/earns';
-	import { toFragment } from '$lib/core/link';
 	import { recordBattle, startBattleEnd, today, type BattleEnd } from '$lib/core/history';
 	import { deadLeaders, mayLead, takeLead } from '$lib/core/leader';
 	import { dismiss } from '$lib/core/manage';
@@ -41,7 +40,6 @@
 	import { newExcess, validate, warbandCost } from '$lib/core/validate';
 	import { newId, purse } from '$lib/core/warband';
 	import { photoLayout, type PhotoView, type StoredPhoto } from '$lib/photo';
-	import { shareLink } from '$lib/share';
 	import { startScreenGone } from '$lib/start-screen';
 	import { systems, upgraded } from '$lib/systems';
 
@@ -984,40 +982,6 @@
 		return fighter.choices?.find((c) => c.options.some((o) => o.id === id))?.noun?.one ?? 'pick';
 	}
 
-	/* The code an opponent scans to see the warband's cards, with the link it
-	   holds; `copied` and `failed` say what handing the link on came to. Without
-	   a code – a browser that cannot pack the warband, a link too long for one –
-	   the sheet says so in its place. */
-	let showing = $state<{ url: string; svg: string; result: 'copied' | 'failed' | null } | { error: string } | null>(null);
-
-	async function openShow() {
-		if (!warband) return;
-		const active = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-		const menu = active?.closest('[popover]');
-		opener = menu ? document.querySelector<HTMLElement>(`[popovertarget="${menu.id}"]`) : active;
-		try {
-			const url = location.origin + resolve('/view') + '#' + (await toFragment($state.snapshot(warband) as Warband));
-			/* Loaded on the first code, so the cards do not carry it. */
-			const QRCode = await import('qrcode');
-			const svg = await QRCode.toString(url, { type: 'svg', errorCorrectionLevel: 'L', margin: 4 });
-			showing = { url, svg, result: null };
-		} catch (error) {
-			showing = { error: `This browser could not make the code: ${error instanceof Error ? error.message : error}` };
-		}
-	}
-
-	async function shareShown() {
-		if (!showing || 'error' in showing) return;
-		const result = await shareLink(showing.url);
-		if (showing && !('error' in showing)) showing.result = result === 'copied' || result === 'failed' ? result : null;
-	}
-
-	async function closeShow() {
-		showing = null;
-		await tick();
-		opener?.focus();
-	}
-
 	function focusOnMount(node: HTMLElement) {
 		node.focus();
 	}
@@ -1088,11 +1052,10 @@
 		else if (hiringOpen) closeHiring();
 		else if (asking || ending) keepPlaying();
 		else if (spending) spending = false;
-		else if (showing) closeShow();
 	}}
 />
 
-<div class="flex h-dvh flex-col" inert={asking || ending !== null || dismissing !== null || hiringOpen || aftermath !== null || (spending && levels.length > 0) || showing !== null}>
+<div class="flex h-dvh flex-col" inert={asking || ending !== null || dismissing !== null || hiringOpen || aftermath !== null || (spending && levels.length > 0)}>
 	<PageHeader {title} back={resolve('/')} onback={back} />
 
 	{#if id && loadedId !== id}
@@ -1146,7 +1109,6 @@
 				groupsLabel="Battle groups"
 				onreinforce={groupRules && battle && battle.round >= groupRules.arrives && reserved.length ? openReinforce : undefined}
 				reinforceLabel="Reinforcements ({reserved.length} in reserve)"
-				onshow={openShow}
 				editing={editingId !== null}
 				doneDisabled={backBlocked}
 				onedit={edit}
@@ -1544,35 +1506,6 @@
 			</div>
 			<div class="sheet-actions">
 				<button type="button" class="btn" onclick={closeHiring} use:focusOnMount>Done</button>
-			</div>
-		</div>
-	</div>
-{/if}
-
-{#if showing}
-	<div class="sheet-backdrop">
-		<div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="show-title">
-			<h2 id="show-title">Show to opponent</h2>
-			<p class="count">{title} as it is now – without photos, notes, background or past battles</p>
-			{#if 'error' in showing}
-				<p class="notice">{showing.error}</p>
-			{:else}
-				<!-- White in either theme, as a camera reads a code: dark on light. -->
-				<div class="mx-auto w-full max-w-80 bg-white [&>svg]:block [&>svg]:h-auto [&>svg]:w-full" role="img" aria-label="QR code">
-					{@html showing.svg}
-				</div>
-				{#if showing.result === 'copied'}
-					<p class="mt-3 text-zinc-400">Link copied.</p>
-				{:else if showing.result === 'failed'}
-					<label class="field-label mt-3" for="show-link">Copy the link</label>
-					<input id="show-link" class="field-input" readonly value={showing.url} onfocus={(e) => e.currentTarget.select()} />
-				{/if}
-			{/if}
-			<div class="sheet-actions">
-				{#if !('error' in showing)}
-					<button type="button" class="btn" onclick={shareShown}>Share link</button>
-				{/if}
-				<button type="button" class="btn" onclick={closeShow} use:focusOnMount>Done</button>
 			</div>
 		</div>
 	</div>

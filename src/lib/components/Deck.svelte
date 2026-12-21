@@ -56,7 +56,6 @@
 		onreinforce,
 		reinforceLabel = '',
 		hiddenMarks = [],
-		onshow,
 		readonly = false,
 		editing = false,
 		doneDisabled = false,
@@ -128,8 +127,6 @@
 		reinforceLabel?: string;
 		/** Marks the State menu does not offer, as one only the app sets. */
 		hiddenMarks?: string[];
-		/** Opens the code that shows the opponent the warband, while no battle runs. */
-		onshow?: () => void;
 		/** Cards only to look at, as an opponent sees them: no battle bar, nothing to turn over. */
 		readonly?: boolean;
 		/** Whether the card on top is turned over to its back, to be written on. */
@@ -541,7 +538,6 @@
 			{groupsLabel}
 			{onreinforce}
 			{reinforceLabel}
-			{onshow}
 			{ondone}
 			{oncancel}
 		/>

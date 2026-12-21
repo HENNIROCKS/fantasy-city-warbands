@@ -5,6 +5,7 @@
 	import { DEFAULT_COLOUR } from '$lib/colour';
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import ReleaseBar from '$lib/components/ReleaseBar.svelte';
+	import ShowToOpponent from '$lib/components/ShowToOpponent.svelte';
 	import { MONTHS } from '$lib/core/history';
 	import { toRoster } from '$lib/core/roster';
 	import {
@@ -137,9 +138,51 @@
 		document.getElementById(`star-${id}`)?.focus();
 	}
 
+	/* The warband whose actions are open, and the warband shown to an opponent. */
+	let acting = $state<string | null>(null);
+	let presented = $state<{ warband: Warband; title: string } | null>(null);
+
+	function openActions(id: string, from: HTMLElement) {
+		opener = from;
+		acting = id;
+		notify(null);
+	}
+
+	/* Back to the row's button, once the page is no longer inert. */
+	async function closeActions() {
+		acting = null;
+		await tick();
+		opener?.focus();
+	}
+
+	/* The sheet goes first, so what the action says is not hidden behind it. */
+	function act(run: (w: Warband) => void) {
+		const w = warbands.find((x) => x.id === acting);
+		closeActions();
+		if (w) run(w);
+	}
+
+	function showToOpponent() {
+		const w = warbands.find((x) => x.id === acting);
+		presented = w ? { warband: w, title: summary(w.id).title } : null;
+		acting = null;
+	}
+
+	async function closeShow() {
+		presented = null;
+		await tick();
+		opener?.focus();
+	}
+
+	function askFromActions() {
+		const id = acting;
+		acting = null;
+		if (id && opener) ask(id, opener);
+	}
+
 	/* The warband a delete has been asked for, held until it is confirmed. */
 	let condemned = $state<string | null>(null);
-	/* The Delete it was asked with, where the focus goes back to when it is not. */
+	/* The row's actions button, where the focus goes back to when a sheet closes. */
 	let opener: HTMLElement | null = null;
 
 	/* What the export asked for from the sheet came to, said inside it. */
@@ -359,7 +402,7 @@
 </svelte:head>
 
 <!-- Out of reach while the sheet asks, so the keyboard and a screen reader stay in it. -->
-<div inert={condemned !== null || candidate !== null}>
+<div inert={acting !== null || presented !== null || condemned !== null || candidate !== null}>
 	<PageHeader title={APP_NAME} badge={STAGE} />
 	<ReleaseBar />
 
@@ -519,64 +562,22 @@
 									<span class="block" style="color: var(--ui-warn-text)">{s.status === 'excess' ? 'over its limits' : 'not valid yet'}</span>
 								{/if}
 							</a>
-							<!-- Two by two and as icons, so the summary keeps most of the row's width.
-							     The grid reaches to the row's edges, so its rules run from edge to edge
-							     and the actions share the row's height evenly. Delete sits in the corner
-							     furthest from Edit. A disabled action fades its icon, not its rules. -->
-							<div class="-my-3 -mr-3 grid shrink-0 grid-cols-2 grid-rows-2 self-stretch overflow-hidden rounded-r-md border-l border-zinc-700">
-								<a
-									href={resolve('/build') + `?id=${w.id}&step=finish`}
-									class="flex min-h-11 w-11 items-center justify-center border-r border-b border-zinc-700 text-zinc-400 transition hover:bg-zinc-700 hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white"
-									aria-label="Edit {s.title}"
-									title="Edit"
-								>
-									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-										<path d="M10.5 2.5l3 3L6 13H3v-3z" />
-										<line x1="9" y1="4" x2="12" y2="7" />
-									</svg>
-								</a>
-								<button
-									type="button"
-									class="flex min-h-11 w-11 items-center justify-center border-b border-zinc-700 text-zinc-400 transition enabled:hover:bg-zinc-700 enabled:hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white disabled:*:opacity-40"
-									aria-label="Roster PDF of {s.title}"
-									title="Roster PDF"
-									disabled={!s.known}
-									onclick={() => exportRoster(w)}
-								>
-									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-										<path d="M3.5 1.5h6l3 3v10h-9z" />
-										<path d="M9.5 1.5v3h3" />
-										<line x1="6" y1="8.5" x2="10" y2="8.5" />
-										<line x1="6" y1="11.5" x2="10" y2="11.5" />
-									</svg>
-								</button>
-								<button
-									type="button"
-									class="flex min-h-11 w-11 items-center justify-center border-r border-zinc-700 text-zinc-400 transition hover:bg-zinc-700 hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white"
-									aria-label="Export {s.title} as JSON"
-									title="Export as JSON"
-									onclick={() => exportWarband(w)}
-								>
-									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-										<line x1="8" y1="2" x2="8" y2="10" />
-										<polyline points="4.5 6.5 8 10 11.5 6.5" />
-										<path d="M2.5 10.5v3h11v-3" />
-									</svg>
-								</button>
-								<button
-									type="button"
-									class="flex min-h-11 w-11 items-center justify-center text-zinc-400 transition hover:bg-zinc-700 hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white"
-									aria-label="Delete {s.title}"
-									title="Delete"
-									onclick={(event) => ask(w.id, event.currentTarget)}
-								>
-									<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-										<line x1="2.5" y1="4" x2="13.5" y2="4" />
-										<path d="M6 4V2.5h4V4" />
-										<path d="M4 4l.8 9.5h6.4L12 4" />
-									</svg>
-								</button>
-							</div>
+							<!-- What can be done with the warband is behind one button, so the summary keeps
+							     most of the row's width. It reaches to the row's edges like the star. -->
+							<button
+								type="button"
+								class="-my-3 -mr-3 flex w-11 shrink-0 items-center justify-center self-stretch rounded-r-md border-l border-zinc-700 text-zinc-400 transition hover:bg-zinc-700 hover:text-white focus-visible:bg-zinc-700 focus-visible:text-white"
+								aria-label="Actions for {s.title}"
+								aria-haspopup="dialog"
+								title="Actions"
+								onclick={(event) => openActions(w.id, event.currentTarget)}
+							>
+								<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+									<circle cx="3" cy="8" r="1.5" />
+									<circle cx="8" cy="8" r="1.5" />
+									<circle cx="13" cy="8" r="1.5" />
+								</svg>
+							</button>
 						</li>
 					{/each}
 				</ul>
@@ -590,8 +591,39 @@
 		if (event.key !== 'Escape') return;
 		if (condemned) cancel();
 		else if (candidate) candidate = null;
+		else if (presented) closeShow();
+		else if (acting) closeActions();
 	}}
 />
+
+{#if acting}
+	{@const s = summary(acting)}
+	<div class="sheet-backdrop">
+		<div class="bottom-sheet" role="dialog" aria-modal="true" aria-labelledby="actions-title">
+			<h2 id="actions-title">{s.title}</h2>
+			<p class="count">{s.label} · {s.fighters}</p>
+			<!-- Labels, not icons; where an action cannot be taken, its button says why. -->
+			<div class="sheet-actions stacked">
+				<a class="btn" href={resolve('/build') + `?id=${acting}&step=finish`} use:focusOnMount>Edit</a>
+				<button type="button" class="btn" disabled={!s.known || s.status === 'disbanded'} onclick={showToOpponent}>
+					Show to opponent{!s.known ? ' – unknown game' : s.status === 'disbanded' ? ' – disbanded' : ''}
+				</button>
+				<button type="button" class="btn" disabled={!s.known} onclick={() => act(exportRoster)}>
+					Roster PDF{s.known ? '' : ' – unknown game'}
+				</button>
+				<button type="button" class="btn" onclick={() => act(exportWarband)}>Export as JSON</button>
+			</div>
+			<div class="sheet-actions stacked border-t border-zinc-700 pt-3.5">
+				<button type="button" class="btn danger" onclick={askFromActions}>Delete</button>
+				<button type="button" class="btn" onclick={closeActions}>Cancel</button>
+			</div>
+		</div>
+	</div>
+{/if}
+
+{#if presented}
+	<ShowToOpponent warband={presented.warband} title={presented.title} onclose={closeShow} />
+{/if}
 
 {#if condemned}
 	{@const s = summary(condemned)}
@@ -676,7 +708,7 @@
 <!-- At the foot, in the look of the sheet above, but without its backdrop: the
      page stays usable. Never beside an open sheet – that one speaks for itself.
      Tapped, it goes. -->
-{#if message && !condemned && !candidate}
+{#if message && !acting && !presented && !condemned && !candidate}
 	<div class="pointer-events-none fixed inset-x-0 bottom-0 z-30 flex justify-center p-3" style="padding-bottom: calc(12px + env(safe-area-inset-bottom))">
 		<button type="button" class="bottom-sheet message pointer-events-auto" class:error={message.error} onclick={() => notify(null)}>
 			{message.text}

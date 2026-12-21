@@ -15,7 +15,7 @@
 	<div class="bottom-sheet" role="alertdialog" aria-modal="true" aria-labelledby="storage-title" aria-describedby="storage-text">
 		<h2 id="storage-title">This browser is not keeping your warbands</h2>
 		<p id="storage-text" class="notice danger mt-3">
-			Export the ones you want to keep, with the arrow beside each on the start page, before you leave.
+			Export the ones you want to keep, with Export as JSON under ⋯ beside each on the start page, before you leave.
 		</p>
 		<div class="sheet-actions">
 			<button type="button" class="btn" onclick={onclose} use:focusOnMount>OK</button>
