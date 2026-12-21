@@ -29,7 +29,8 @@ it has.
 
 **Obols.** A gathering starts with 300. Miserly adds 50, and the header shows
 the new sum. The Deployment Limit of 350 stands on the warband's card and on the
-roster; the app does not count the models you field yet.
+roster. You pick the models you field when the battle starts – see
+[The battle](battle.md).
 
 **Equipment.** Each model gets a checklist of what its entry allows, with the
 rules for the slots – weapons, armour, a shield, one piece of Miscellaneous
