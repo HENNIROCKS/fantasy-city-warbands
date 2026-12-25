@@ -4,6 +4,11 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 25 Dec 2026
+
+- **Wyrdcry**
+  - New homebrew warband: Kislev by Liver, with the Bear, its Bear Hug and Bear Claw, and the Handgun for the Streltsi only.
+
 ## 21 Dec 2026
 
 - **All games**

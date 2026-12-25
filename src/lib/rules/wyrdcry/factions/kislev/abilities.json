@@ -1,0 +1,44 @@
+[
+  {
+    "id": "cold-glare",
+    "name": "Cold Glare",
+    "type": "reaction",
+    "text": "Use this reaction when a visible enemy fighter within 6\" of this fighter uses an action. That fighter must take a Bravery test. If the test fails, they must forfeit that action."
+  },
+  {
+    "id": "glorious-speech",
+    "name": "Glorious Speech",
+    "type": "triple",
+    "text": "Until the end of the battle round, add (X/2) to the Move characteristic of friendly fighters while they make a move action that starts within 6\" of this fighter."
+  },
+  {
+    "id": "martial-discipline",
+    "name": "Martial Discipline",
+    "type": "trait",
+    "text": "When this fighter is recruited to the warband you may increase its Fight or Shoot characteristic by 1."
+  },
+  {
+    "id": "close-the-gap",
+    "name": "Close the Gap",
+    "type": "double",
+    "text": "A fighter can only use this ability if there is a visible enemy fighter within 6\" of them. This fighter makes a free move action and must finish closer to the closest visible enemy fighter than they were at the start of that move action."
+  },
+  {
+    "id": "streltsis-rest",
+    "name": "Streltsi's Rest",
+    "type": "trait",
+    "text": "Once per battle round, when this fighter makes a ranged attack action with a Handgun and hasn't made a Move action yet in their activation, the weapon ignores the **Unreliable** special rule, and has a range of **24\"**. Only applies if this fighter is also equipped with a Halberd."
+  },
+  {
+    "id": "claw-and-hug",
+    "name": "Claw and Hug",
+    "type": "trait",
+    "text": "This fighter can choose whether to use its Bear Hug weapon or its Bear Claw weapon whenever it fights in melee. It cannot Dual Wield."
+  },
+  {
+    "id": "bone-chilling-growl",
+    "name": "Bone-Chilling Growl",
+    "type": "triple",
+    "text": "Select each enemy fighter within 3 + (X)\" of this fighter. Until the end of the battle round, those fighters cannot make reactions."
+  }
+]

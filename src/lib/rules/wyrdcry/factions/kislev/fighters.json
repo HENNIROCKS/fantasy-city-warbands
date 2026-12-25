@@ -1,0 +1,103 @@
+[
+  {
+    "id": "druzhina",
+    "name": "Druzhina",
+    "cost": 120,
+    "limit": { "min": 1, "max": 1 },
+    "description": "Druzhina are the minor nobles of Kislev. During times of war these nobles form their own regiments in a Kislevite army.",
+    "profile": {
+      "move": 5,
+      "fight": 4,
+      "shoot": 4,
+      "defense": 0,
+      "health": 14,
+      "bravery": 4
+    },
+    "keywords": ["human", "kislev", "hero", "leader"],
+    "abilities": ["cold-glare", "glorious-speech"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "esaul",
+    "name": "Esaul",
+    "cost": 100,
+    "limit": { "min": 0, "max": 3 },
+    "description": "Esaul is an ancient Kossar term that means 'Best Warrior', and was traditionally given to the most powerful fighter in the tribe.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 14,
+      "bravery": 4
+    },
+    "keywords": ["human", "kislev", "hero"],
+    "abilities": ["martial-discipline", "close-the-gap"],
+    "gear": [],
+    "choose": {
+      "source": "martial-discipline",
+      "kind": "stat",
+      "pick": 1,
+      "characteristics": ["fight", "shoot"],
+      "bonus": 1
+    }
+  },
+  {
+    "id": "kossar",
+    "name": "Kossar",
+    "cost": 65,
+    "limit": { "min": 0, "max": null },
+    "description": "Kossars are renowned for their skills in both combat and riding, and their favoured weapons are the scimitar, bow, and spear.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["human", "kislev", "henchman"],
+    "abilities": ["close-the-gap"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "streltsi",
+    "name": "Streltsi",
+    "cost": 75,
+    "limit": { "min": 0, "max": 4 },
+    "description": "The berdiche and handgun are the most widely recognised symbols of the Streltsi. In combat Streltsi are able to use their berdiches as rests for their handguns.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 4
+    },
+    "keywords": ["human", "kislev", "henchman"],
+    "abilities": ["streltsis-rest"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "bear",
+    "name": "Bear",
+    "cost": 185,
+    "limit": { "min": 0, "max": 1 },
+    "description": "Since ancient times, bears have featured in Kislevite myths and legends. Kislevites have a deep respect for these mighty beasts.",
+    "profile": {
+      "move": 6,
+      "fight": 4,
+      "shoot": 3,
+      "defense": 1,
+      "health": 20,
+      "bravery": 5
+    },
+    "keywords": ["bear", "kislev", "terrifying", "beast"],
+    "abilities": ["claw-and-hug", "bone-chilling-growl"],
+    "gear": ["weapon:bear-hug", "weapon:bear-claw"],
+    "choose": null
+  }
+]

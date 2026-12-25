@@ -1,0 +1,11 @@
+{
+  "id": "kislev",
+  "name": "Kislev",
+  "keyword": "KISLEV",
+  "warband_size": { "min": 3, "max": 15 },
+  "origin": "homebrew",
+  "version": "1.1",
+  "may_hire": ["freelance-knight", "ogre-bodyguard", "thief", "troll-slayer"],
+  "author": "Liver",
+  "source": { "name": "Kislev","url": "https://drive.google.com/file/d/1DRmKfcDjJCoioYnOF_T7_kxLmZCEMpi5/view" }
+}

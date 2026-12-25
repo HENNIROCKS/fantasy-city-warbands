@@ -382,8 +382,10 @@ interface RawFaction {
 
 /**
  * A row of a faction's `equipment.json`: `hero` sells to fighters with that
- * keyword only. `cost` is the faction's own price, such as the Shadow Warriors'
- * Elven Cloak; the piece is then sold in the faction's entry without a Rarity roll.
+ * keyword only. `restrict` narrows it further, to a keyword or a fighter's id,
+ * such as Kislev's Handgun for the Streltsi only. `cost` is the faction's own
+ * price, such as the Shadow Warriors' Elven Cloak; the piece is then sold in the
+ * faction's entry without a Rarity roll.
  */
 interface Allowance {
 	id: string;
@@ -853,7 +855,8 @@ function refuse(raw: RawFighter, equipment: Allowance[], held: string[], id: str
 	const same = (message: string) => ({ message, short: message });
 
 	const allowance = equipment.find((e) => e.id === id);
-	if (allowance?.restrict && !raw.keywords.includes(allowance.restrict)) return same(`${allowance.restrict.toUpperCase()} only`);
+	const restrict = allowance?.restrict;
+	if (restrict && !raw.keywords.includes(restrict) && raw.id !== restrict) return same(`${restrict.toUpperCase()} only`);
 	if (allowance && allowance.allow !== 'all' && !raw.keywords.includes(allowance.allow)) {
 		return same(`${allowance.allow.toUpperCase()} only`);
 	}

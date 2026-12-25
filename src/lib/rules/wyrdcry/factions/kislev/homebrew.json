@@ -1,0 +1,40 @@
+{
+  "keywords": [
+    { "id": "kislev", "name": "KISLEV", "type": "faction", "rules": [] },
+    { "id": "bear", "name": "BEAR", "type": "race", "rules": [] }
+  ],
+  "racial-limits": [],
+  "weapon-rules": [
+    {
+      "id": "kislev-grappling-2",
+      "name": "GRAPPLING 2",
+      "text": "When making an attack action with this weapon, unless used as an off-hand weapon, subtract 2 from the target's Fight characteristic (to a minimum of 1).",
+      "effect": null
+    }
+  ],
+  "weapons": [
+    {
+      "id": "bear-hug",
+      "name": "Bear Hug",
+      "type": "melee",
+      "range": { "min": 0, "max": 1 },
+      "attacks": 3,
+      "hit": 3,
+      "crit": 4,
+      "rules": ["kislev-grappling-2", "pierce-1"],
+      "cost": 0
+    },
+    {
+      "id": "bear-claw",
+      "name": "Bear Claw",
+      "type": "melee",
+      "range": { "min": 0, "max": 1 },
+      "attacks": 3,
+      "hit": 3,
+      "crit": 4,
+      "rules": ["brutal", "pierce-2"],
+      "cost": 0
+    }
+  ],
+  "items": []
+}

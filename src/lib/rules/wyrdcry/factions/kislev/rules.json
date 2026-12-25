@@ -1,0 +1,11 @@
+[
+  {
+    "id": "unrelenting-resolve",
+    "name": "Unrelenting Resolve",
+    "phase": "battle",
+    "text": "[Faction Trait] A Kislevite Warband begins a game with 6 Resolve Dice, rolled at the start of the game. When you roll your Initiative Dice, you may spend any of your Resolve Dice for this game and use their result. This replaces one of your Initiative Dice and removes the spent Resolve Dice.",
+    "pick": null,
+    "options": [],
+    "effect": null
+  }
+]
