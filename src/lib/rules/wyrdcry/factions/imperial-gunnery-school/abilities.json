@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shoot-first-ask-later",
+    "name": "Shoot First, Ask Later",
+    "type": "trait",
+    "text": "While this fighter is on the battlefield, you may roll 7 dice in each initiative phase, instead of 6."
+  },
+  {
+    "id": "eagle-eye-shot",
+    "name": "Eagle Eye Shot",
+    "type": "triple",
+    "text": "For this fighter's next ranged attack action, add 2 to the damage points allocated to the target by each hit and critical hit."
+  },
+  {
+    "id": "hawk-eye-shot",
+    "name": "Hawk Eye Shot",
+    "type": "double",
+    "text": "For this fighter's next ranged attack action, add 1 to the damage points allocated to the target by each hit and critical hit."
+  },
+  {
+    "id": "crack-shot",
+    "name": "Crack Shot",
+    "type": "trait",
+    "text": "When using weapons with the Point Blank rule in melee, this fighter may use their Shoot characteristic."
+  }
+]

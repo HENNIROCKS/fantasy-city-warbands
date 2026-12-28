@@ -1,0 +1,97 @@
+[
+  {
+    "id": "senior-gunnery-officer",
+    "name": "Senior Gunnery Officer",
+    "cost": 120,
+    "limit": { "min": 1, "max": 1 },
+    "description": "A veteran of many excursions, extremely skilled and a deadly foe, these Officers have seen a lot of action, and have partially retired from the front line to teach.",
+    "profile": {
+      "move": 5,
+      "fight": 4,
+      "shoot": 4,
+      "defense": 0,
+      "health": 14,
+      "bravery": 4
+    },
+    "keywords": ["human", "imperial-gunnery-school", "hero", "leader"],
+    "abilities": ["shoot-first-ask-later", "eagle-eye-shot"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "senior-student",
+    "name": "Senior Student",
+    "cost": 100,
+    "limit": { "min": 0, "max": 3 },
+    "description": "The upperclassmen at the school are well acquainted with the forms of combat and mechanics used by the Empire.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 4,
+      "defense": 0,
+      "health": 14,
+      "bravery": 4
+    },
+    "keywords": ["human", "imperial-gunnery-school", "hero"],
+    "abilities": ["eagle-eye-shot"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "gunnery-marksman",
+    "name": "Gunnery Marksman",
+    "cost": 65,
+    "limit": { "min": 0, "max": null },
+    "description": "It is said that some of the finest marksmen in the Empire have graduated from the Gunnery School, though many backwoodsmen in Hochland disagree.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["human", "imperial-gunnery-school", "henchman"],
+    "abilities": ["hawk-eye-shot"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "pistolier",
+    "name": "Pistolier",
+    "cost": 65,
+    "limit": { "min": 0, "max": 4 },
+    "description": "Part of any student's tutoring involves learning pistols and pistol maintenance and many become crack shots with repeated practice.",
+    "profile": {
+      "move": 5,
+      "fight": 3,
+      "shoot": 3,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["human", "imperial-gunnery-school", "henchman"],
+    "abilities": ["crack-shot"],
+    "gear": [],
+    "choose": null
+  },
+  {
+    "id": "underclassman",
+    "name": "Underclassman",
+    "cost": 50,
+    "limit": { "min": 0, "max": null },
+    "description": "This is the first excursion for these freshmen, who have had maybe only months of training and shooting.",
+    "profile": {
+      "move": 5,
+      "fight": 2,
+      "shoot": 2,
+      "defense": 0,
+      "health": 10,
+      "bravery": 5
+    },
+    "keywords": ["human", "imperial-gunnery-school", "henchman"],
+    "abilities": [],
+    "gear": [],
+    "choose": null
+  }
+]

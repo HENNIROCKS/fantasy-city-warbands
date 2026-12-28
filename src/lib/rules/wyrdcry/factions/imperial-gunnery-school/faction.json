@@ -1,0 +1,11 @@
+{
+  "id": "imperial-gunnery-school",
+  "name": "Imperial Gunnery School",
+  "keyword": "IMPERIAL GUNNERY SCHOOL",
+  "warband_size": { "min": 3, "max": 12 },
+  "origin": "homebrew",
+  "version": "1.0",
+  "may_hire": ["freelance-knight", "ogre-bodyguard", "thief", "troll-slayer"],
+  "author": "Liver",
+  "source": { "name": "Imperial Gunnery School","url": "https://drive.google.com/file/d/1ThWwrY96Pyj5SP6keHst_ybsDdP70O60/view" }
+}

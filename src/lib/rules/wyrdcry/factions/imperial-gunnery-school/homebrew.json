@@ -1,0 +1,54 @@
+{
+  "keywords": [
+    { "id": "imperial-gunnery-school", "name": "IMPERIAL GUNNERY SCHOOL", "type": "faction", "rules": [] }
+  ],
+  "racial-limits": [],
+  "weapon-rules": [],
+  "weapons": [
+    {
+      "id": "repeating-pistol",
+      "name": "Repeating Pistol",
+      "type": "ranged",
+      "range": { "min": 0, "max": 6 },
+      "attacks": 3,
+      "hit": 4,
+      "crit": 6,
+      "rules": ["reload", "unreliable", "brace", "pierce-2", "point-blank"],
+      "cost": 40
+    },
+    {
+      "id": "repeating-handgun",
+      "name": "Repeating Handgun",
+      "type": "ranged",
+      "range": { "min": 0, "max": 18 },
+      "attacks": 3,
+      "hit": 4,
+      "crit": 6,
+      "rules": ["reload", "unreliable", "pierce-2"],
+      "cost": 65
+    },
+    {
+      "id": "handheld-mortar",
+      "name": "Handheld Mortar",
+      "type": "ranged",
+      "range": { "min": 3, "max": 18 },
+      "attacks": 3,
+      "hit": 5,
+      "crit": 7,
+      "rules": ["blast", "reload", "unreliable", "pierce-2"],
+      "cost": 70
+    },
+    {
+      "id": "hochland-long-rifle",
+      "name": "Hochland Long Rifle",
+      "type": "ranged",
+      "range": { "min": 0, "max": 48 },
+      "attacks": 2,
+      "hit": 6,
+      "crit": 8,
+      "rules": ["reload", "unreliable", "pierce-2"],
+      "cost": 100
+    }
+  ],
+  "items": []
+}

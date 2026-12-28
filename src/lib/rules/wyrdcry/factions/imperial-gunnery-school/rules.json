@@ -1,0 +1,11 @@
+[
+  {
+    "id": "quick-reload",
+    "name": "Quick Reload",
+    "phase": "battle",
+    "text": "[Triple] All `IMPERIAL GUNNERY SCHOOL` fighters have this ability. This fighter may immediately reload one of their equipped weapons with the reload special rule.",
+    "pick": null,
+    "options": [],
+    "effect": null
+  }
+]

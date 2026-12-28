@@ -4,6 +4,11 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 28 Dec 2026
+
+- **Wyrdcry**
+  - New homebrew warband: Imperial Gunnery School by Liver, with Quick Reload for every fighter and four new guns, among them the Handheld Mortar and the Hochland Long Rifle.
+
 ## 25 Dec 2026
 
 - **Wyrdcry**
