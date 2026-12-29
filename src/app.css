@@ -274,6 +274,41 @@
 /* ── Form elements ────────────────────────────────────────────────────────── */
 
 @layer components {
+	/*
+	 * A fold in the app's style: <details class="accordion">, its summary a
+	 * row with a chevron at the right in place of the marker. Closed points
+	 * down, open points up. Nothing animates, so there is nothing a
+	 * reduced-motion setting would have to switch off.
+	 */
+	.accordion > summary {
+		list-style: none;
+	}
+
+	.accordion > summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.accordion > summary::after {
+		content: '';
+		flex: none;
+		width: 7px;
+		height: 7px;
+		margin-bottom: 3px;
+		border-right: 1.5px solid var(--ui-text-subtle);
+		border-bottom: 1.5px solid var(--ui-text-subtle);
+		transform: rotate(45deg);
+	}
+
+	.accordion[open] > summary::after {
+		margin: 3px 0 0;
+		transform: rotate(-135deg);
+	}
+
+	.accordion > summary:focus-visible {
+		outline: 2px solid #16754a;
+		outline-offset: 1px;
+	}
+
 	.field-label {
 		display: block;
 		font-size: 0.7rem;

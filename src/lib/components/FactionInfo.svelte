@@ -49,8 +49,8 @@
 			<p class="field-label">Rules</p>
 			<div class="space-y-1">
 				{#each faction.rules as rule (rule.name)}
-					<details>
-						<summary class="cursor-pointer py-1 font-semibold text-zinc-200">{rule.name}</summary>
+					<details class="accordion">
+						<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 font-semibold text-zinc-200">{rule.name}</summary>
 						<div class="pb-2 text-zinc-300"><RichText text={rule.text} /></div>
 					</details>
 				{/each}

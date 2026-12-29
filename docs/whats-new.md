@@ -8,6 +8,7 @@ a cost, a rule, a new button. What is still to come is on the
 
 - **All games**
   - What’s new shows the last two weeks and every day marked New; older days fold under Earlier.
+  - Earlier on What’s new and the rules of a faction and a fighter in the builder fold like the questions in Settings, with the arrow at the right and a row as large as a button.
 
 ## 28 Dec 2026
 

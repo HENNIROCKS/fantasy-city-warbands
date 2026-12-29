@@ -74,7 +74,7 @@
 
 <!-- One question of the accordion: its answer as text, or as markup where it needs a list or a warning. -->
 {#snippet question(title: string, answer: string | Snippet)}
-	<details class="border-b border-zinc-700">
+	<details class="accordion border-b border-zinc-700">
 		<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-px py-2 font-semibold text-zinc-200">
 			{title}
 		</summary>
@@ -266,37 +266,3 @@
 		href={resolve('/')}>Back to your warbands</a
 	>
 </main>
-
-<style>
-	/* The chevron below stands in for the marker. */
-	summary {
-		list-style: none;
-	}
-
-	summary::-webkit-details-marker {
-		display: none;
-	}
-
-	/* Closed points down, open points up. Nothing animates, so there is nothing
-	   a reduced-motion setting would have to switch off. */
-	summary::after {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		margin-bottom: 3px;
-		border-right: 1.5px solid var(--ui-text-subtle);
-		border-bottom: 1.5px solid var(--ui-text-subtle);
-		transform: rotate(45deg);
-	}
-
-	details[open] summary::after {
-		margin: 3px 0 0;
-		transform: rotate(-135deg);
-	}
-
-	summary:focus-visible {
-		outline: 2px solid #16754a;
-		outline-offset: 1px;
-	}
-</style>

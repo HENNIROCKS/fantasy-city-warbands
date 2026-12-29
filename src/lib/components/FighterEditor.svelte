@@ -350,8 +350,8 @@
 		</div>
 
 		{#if fighter.rules.length}
-			<details>
-				<summary class="cursor-pointer text-zinc-400">
+			<details class="accordion">
+				<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-zinc-400">
 					{fighter.rules.map((r) => r.name).join(', ')}
 				</summary>
 				{#each fighter.rules as rule (rule.name)}
