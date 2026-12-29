@@ -31,7 +31,9 @@ stehen als Fließtext. Ein geänderter Wert nennt den alten in
 Klammern („150 silver (was 120)“), abgelesen am Diff der Daten, nicht an der
 Commit-Message. Doku, Kommentare und Arbeit unter der Haube, die man beim
 Spielen nicht bemerkt, kommen nicht hinein. Die Seite markiert Tage ab dem
-Build, für den die Leiste zuletzt weggeklickt wurde, als „New“.
+Build, für den die Leiste zuletzt weggeklickt wurde, als „New“. Offen stehen
+die 14 Tage bis zum neuesten Tag und jeder als „New“ markierte, ältere unter
+„Earlier“.
 
 Wo die App bewusst anders steht als das, was ein Spiel druckt oder als Daten
 mitbringt, oder einen Widerspruch darin in eine Richtung auflöst, führt
@@ -209,7 +211,8 @@ Auf Kartenrückseiten und Sheets runden alle Buttons mit `--card-button-radius`,
 Felder und Kästen nicht. Ein Ja oder Nein ist eine `.switch-row`, eine Wahl
 zwischen mehreren Antworten ein Segment oder gestapelte Buttons. `.switch` ist
 der Schalter der Settings im App-Stil, global in `@layer components` – nicht für
-Karten.
+Karten. Ein Aufklapper im Stil der App ist `<details class="accordion">`,
+ebenfalls dort; Karten falten mit eigenen Stilen.
 
 Auswahl als Button-Matrix oder Buttons über die volle Breite, nicht als Select.
 Beschriftungen enden nie auf „…“, auch wenn der Button erst ein Sheet öffnet
