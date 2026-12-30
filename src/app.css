@@ -235,10 +235,10 @@
 }
 
 /*
- * The start screen's etching behind every page, faint as in the posts: over
- * the first screen, fading out below it and scrolling with the page. It is not
- * fixed, since Safari tints its bars after fixed elements at the screen's edge.
- * Dark lines on the light page, light ones on the dark page.
+ * The start screen's etching behind every page, faint as in the posts: fixed
+ * to the screen while the page scrolls over it, fading out towards the bottom.
+ * It holds the smallest screen height, so it does not rescale as Safari's bars
+ * come and go. Dark lines on the light page, light ones on the dark page.
  */
 .etched {
 	position: relative;
@@ -247,7 +247,7 @@
 
 .etched::before {
 	content: '';
-	position: absolute;
+	position: fixed;
 	z-index: -1;
 	top: 0;
 	left: 0;
