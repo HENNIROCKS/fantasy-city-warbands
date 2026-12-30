@@ -234,6 +234,35 @@
 	list-style: disc outside;
 }
 
+/*
+ * The start screen's etching behind every page, faint as in the posts: over
+ * the first screen, fading out below it and scrolling with the page. It is not
+ * fixed, since Safari tints its bars after fixed elements at the screen's edge.
+ * Dark lines on the light page, light ones on the dark page.
+ */
+.etched {
+	position: relative;
+	isolation: isolate;
+}
+
+.etched::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 100dvh;
+	pointer-events: none;
+	background: var(--etching) 30% 0 / cover no-repeat;
+	opacity: 0.06;
+	mask-image: linear-gradient(#000 60%, transparent);
+}
+
+[data-theme='dark'] .etched::before {
+	filter: invert(1);
+}
+
 /* ── Tailwind class overrides for light theme ─────────────────────────────── */
 
 [data-theme='light'] .bg-zinc-900 { background-color: #e4ddd3; }
@@ -249,7 +278,8 @@
 [data-theme='light'] .text-white { color: #1c1810; }
 [data-theme='light'] .text-zinc-200 { color: #2e2620; }
 [data-theme='light'] .text-zinc-300 { color: #4a3e32; }
-[data-theme='light'] .text-zinc-400 { color: #6a5e52; }
+/* A step darker than --ui-text-muted: over a line of the etching it holds 4.5:1. */
+[data-theme='light'] .text-zinc-400 { color: #5a5048; }
 [data-theme='light'] .text-zinc-500 { color: #5a5048; }
 
 [data-theme='light'] .hover\:text-white:hover { color: #1c1810; }
@@ -268,8 +298,6 @@
 [data-theme='light'] .bg-\[\#125E3C\].text-white,
 [data-theme='light'] .bg-\[\#16754A\].text-white { color: #ffffff; }
 
-/* Muted text on a picked option lies on the green tint; a step darker holds 4.5:1 there. */
-[data-theme='light'] .choice[aria-pressed='true'] .text-zinc-400 { color: #5a5048; }
 
 /* ── Form elements ────────────────────────────────────────────────────────── */
 

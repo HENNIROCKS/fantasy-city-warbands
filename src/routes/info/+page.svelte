@@ -252,7 +252,7 @@
 				Workshop.
 			</p>
 			<p class="text-zinc-400">
-				The start screen shows an etching after Urs Graf, 1524, from the Wellcome Collection, in the
+				The start screen, and faintly every page, shows an etching after Urs Graf, 1524, from the Wellcome Collection, in the
 				public domain. The game logos belong to their games and are used with their permission.
 			</p>
 		</section>
