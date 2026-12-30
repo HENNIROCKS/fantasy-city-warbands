@@ -111,11 +111,11 @@
 	{#each data.page.blocks.slice(0, fold) as block, b (b)}{@render part(block)}{/each}
 
 	{#if fold < data.page.blocks.length}
-		<details class="accordion border-b border-zinc-700">
-			<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-px py-2 font-semibold text-zinc-200">
+		<details class="accordion">
+			<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 border-b border-zinc-700 px-px py-2 font-semibold text-zinc-200">
 				Earlier
 			</summary>
-			<div class="space-y-4 px-px pb-3">
+			<div class="space-y-4 px-px py-3">
 				{#each data.page.blocks.slice(fold) as block, b (b)}{@render part(block)}{/each}
 			</div>
 		</details>

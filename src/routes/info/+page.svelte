@@ -74,11 +74,11 @@
 
 <!-- One question of the accordion: its answer as text, or as markup where it needs a list or a warning. -->
 {#snippet question(title: string, answer: string | Snippet)}
-	<details class="accordion border-b border-zinc-700">
-		<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-px py-2 font-semibold text-zinc-200">
+	<details class="accordion">
+		<summary class="flex min-h-11 cursor-pointer items-center justify-between gap-3 border-b border-zinc-700 px-px py-2 font-semibold text-zinc-200">
 			{title}
 		</summary>
-		<div class="space-y-3 px-px pb-3 text-zinc-400">
+		<div class="space-y-3 px-px py-3 text-zinc-400">
 			{#if typeof answer === 'string'}
 				<p>{answer}</p>
 			{:else}
