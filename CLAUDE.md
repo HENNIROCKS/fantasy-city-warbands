@@ -30,7 +30,10 @@ die Änderungen als Unterpunkte, eine Fraktion als Präfix („Guild Mercenaries
 stehen als Fließtext. Ein geänderter Wert nennt den alten in
 Klammern („150 silver (was 120)“), abgelesen am Diff der Daten, nicht an der
 Commit-Message. Doku, Kommentare und Arbeit unter der Haube, die man beim
-Spielen nicht bemerkt, kommen nicht hinein. Die Seite markiert Tage ab dem
+Spielen nicht bemerkt, kommen nicht hinein. Kleine Anpassungen am Design –
+eine Linie, ein Abstand, ein Hintergrund – auch nicht einzeln: Sie sammeln
+sich in der Memory (`pending-design-tweaks`) und kommen auf Wunsch gebündelt
+als eine Zeile. Die Seite markiert Tage ab dem
 Build, für den die Leiste zuletzt weggeklickt wurde, als „New“. Offen stehen
 die 14 Tage bis zum neuesten Tag und jeder als „New“ markierte, ältere unter
 „Earlier“.
