@@ -37,6 +37,7 @@
 - [x] 🎨 Filter the list of warbands by game and faction
 - [x] ⚔️ Count the enemies each fighter takes out, for the aftermath of Black Death City and Wyrdcry
 - [x] 🎨 One menu per warband on the start page, with Show to opponent
+- [x] 🎨 Keep the screen on during a battle
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 
@@ -48,7 +49,6 @@ Nothing promised, nothing planned.
 - 🃏 Faction rules on the warband card as well, not only on every fighter card
 - ⚙️ A desktop mode that really saves, over the File System Access API
 - 🎨 Filter the list by a group of its own, such as a campaign, rather than by the deck's colour
-- 🎨 Keep the screen awake, or make it easy to jump back to where you were – both just soften the screen going dark
 - 📄 Photos in the JSON export beside the warband, their crop kept, the file's version unchanged
 - 📦 Ready-to-go warbands for each game, to start playing at once and tweak later
 - 📈 Black Death City: turn a Skeleton Warrior into a Skeleton Guard, or a Grave Wretch into a Warden, in the aftermath

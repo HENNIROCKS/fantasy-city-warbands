@@ -295,6 +295,19 @@ export function saveSound(on: boolean): Promise<boolean> {
 	});
 }
 
+/** Whether the screen stays on while a battle runs. On unless switched off on this device. */
+export async function loadKeepAwake(): Promise<boolean> {
+	return (await read<boolean | undefined>(META, (s) => s.get('keep-awake'), undefined)) !== false;
+}
+
+export function saveKeepAwake(on: boolean): Promise<boolean> {
+	return write([META], (tx) => {
+		const s = tx.objectStore(META);
+		if (on) s.delete('keep-awake');
+		else s.put(false, 'keep-awake');
+	});
+}
+
 /** Whether the cards come out of a tuck box as a warband opens. On unless switched off on this device. */
 export async function loadTuckBox(): Promise<boolean> {
 	return (await read<boolean | undefined>(META, (s) => s.get('tuck-box'), undefined)) !== false;

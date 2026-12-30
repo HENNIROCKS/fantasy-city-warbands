@@ -912,8 +912,14 @@
 		transition: box-shadow 0.15s;
 	}
 
-	.switch:hover .switch-track {
+	.switch:hover:not(:disabled) .switch-track {
 		box-shadow: 0 0 0 1px var(--ui-text-subtle);
+	}
+
+	/* A setting this browser cannot carry out: its reason stands beside it. */
+	.switch:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
 	}
 
 	.switch:focus-visible {

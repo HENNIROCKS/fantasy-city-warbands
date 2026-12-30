@@ -3,7 +3,8 @@
 The cards count the battle for you. You still roll the dice and move the models.
 
 **Start.** Tap **Battle → Start battle** under the warband card. Your first
-tap on a fighter starts it too.
+tap on a fighter starts it too. While the battle runs, the screen stays on;
+you can switch that off in Settings.
 
 **Before the battle.** Tap **Battle → Before the battle** and enter your
 opponent's rating: the app says who is the underdog, and asks who won the

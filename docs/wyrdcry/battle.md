@@ -3,7 +3,8 @@
 The cards count the battle for you. You still roll the dice and move the models.
 
 **Start.** Tap **Battle → Start battle** under the warband card. Your first
-tap on a fighter starts it too.
+tap on a fighter starts it too. While the battle runs, the screen stays on;
+you can switch that off in Settings.
 
 **From the last exploring.** What your search party left for this battle,
 such as the Mad Prophet's Bravery, stands on the warband card. The fighters'

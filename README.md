@@ -98,7 +98,7 @@ are still to come.
   opponent – see the same guides
 - Keep Wyrdcry's magic items: one to a fighter, never sold, 5 reputation each,
   and stolen on a 4+ from a bearer taken out of action
-- Track a battle on the cards: damage, states, enemies taken out, rounds with one step back, in
+- Track a battle on the cards, with the screen kept on: damage, states, enemies taken out, rounds with one step back, in
   Black Death City the underdog, the scenario and its twist (in Necropolis the victory condition and its dread omen), both warbands' points, treasure held and escaped with, battle groups with the reserve and its reinforcements, bloodied fighters,
   the flee test and the prepared spells, and
   in Wyrdcry morale, Zeal and the single-use items ticked off; end it with its
@@ -135,8 +135,8 @@ are still to come.
 - Delete a warband after a question that says what is lost and offers the
   export first
 - Dark and light mode, under the gear
-- Settings, docs and about under the gear: the scream and the tuck box on or
-  off, the guides, the games, where their rules come from, and answers to the
+- Settings, docs and about under the gear: the scream, the screen kept on in a battle and the
+  tuck box on or off, the guides, the games, where their rules come from, and answers to the
   first questions
 
 ## Games and their rules

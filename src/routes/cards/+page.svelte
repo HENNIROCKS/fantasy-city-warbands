@@ -34,12 +34,13 @@
 	import { deadLeaders, mayLead, takeLead } from '$lib/core/leader';
 	import { dismiss } from '$lib/core/manage';
 	import { applyBack, emptyPending, openSales, type WarbandBackDraft } from '$lib/core/stash';
-	import { loadBattle, loadPhotos, loadSound, loadTuckBox, loadWarband, savePhoto, saveBattle, saveWarband } from '$lib/core/storage.svelte';
+	import { loadBattle, loadKeepAwake, loadPhotos, loadSound, loadTuckBox, loadWarband, savePhoto, saveBattle, saveWarband } from '$lib/core/storage.svelte';
 	import type { Advancement, Counter, Faction, Fighter, FighterInstance, Warband } from '$lib/core/types';
 	import { applyAttempt, attemptBlocked } from '$lib/core/upgrades';
 	import { newExcess, validate, warbandCost } from '$lib/core/validate';
 	import { newId, purse } from '$lib/core/warband';
 	import { photoLayout, type PhotoView, type StoredPhoto } from '$lib/photo';
+	import { holdScreen } from '$lib/wake-lock';
 	import { startScreenGone } from '$lib/start-screen';
 	import { systems, upgraded } from '$lib/systems';
 
@@ -606,6 +607,16 @@
 
 	let sound = $state(true);
 	loadSound().then((on) => (sound = on));
+
+	/* The screen stays on from the battle's start to its end, aftermath included.
+	   Read from a flag, since every tap sets a new battle and the lock should not
+	   go and come back with each. */
+	let keepAwake = $state(true);
+	loadKeepAwake().then((on) => (keepAwake = on));
+	const fighting = $derived(battle !== null);
+	$effect(() => {
+		if (keepAwake && fighting) return holdScreen();
+	});
 	let audio: HTMLAudioElement | undefined;
 
 	/* Written on every tap: at the table the screen goes dark long before anyone

@@ -3,7 +3,8 @@
 The cards count the battle for you. You still roll the dice and move the models.
 
 **Start.** Tap **Battle → Start battle** under the gathering's card. Your first
-tap on a model starts it too.
+tap on a model starts it too. While the battle runs, the screen stays on;
+you can switch that off in Settings.
 
 **Who is fielded.** A gathering may field models up to the Deployment Limit of
 350 obols. Before the first round, open a model's card, tap **State** and tick

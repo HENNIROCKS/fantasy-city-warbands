@@ -4,18 +4,44 @@
 	import PageHeader from '$lib/components/PageHeader.svelte';
 	import { APP_NAME, APP_TITLE, BUILD_DATE, REPO, STAGE, domain } from '$lib/app';
 	import { systems } from '$lib/systems';
-	import { loadSound, loadTuckBox, saveSound, saveTuckBox } from '$lib/core/storage.svelte';
+	import { loadKeepAwake, loadSound, loadTuckBox, saveKeepAwake, saveSound, saveTuckBox } from '$lib/core/storage.svelte';
+	import { tryScreen } from '$lib/wake-lock';
 	import { theme } from '$lib/theme.svelte';
 
 	/* Kept on this device, as the theme is; the cards read them as they open.
-	   Both are null until read, their switches hidden meanwhile and made anew
-	   once known, so they do not slide from a guess to what is stored. */
+	   Each is null until read, its switch hidden meanwhile and made anew
+	   once known, so it does not slide from a guess to what is stored. */
 	let sound = $state<boolean | null>(null);
 	loadSound().then((on) => (sound = on));
 
 	function toggleSound() {
 		sound = !sound;
 		saveSound(sound);
+	}
+
+	let keepAwake = $state<boolean | null>(null);
+	/* Without the API the switch is locked, its reason beside it, and what is
+	   stored stays for another browser. A refusal – battery saver, say – holds
+	   for the moment only, so the switch stays free and a trial lock, asked
+	   for as the page opens and as the switch goes on, says so beside it. */
+	const noScreenLock = 'wakeLock' in navigator ? null : 'This browser cannot keep the screen on.';
+	let screenHint = $state<string | null>(noScreenLock);
+
+	async function tryKeepAwake() {
+		screenHint = noScreenLock;
+		if (!keepAwake || noScreenLock) return;
+		screenHint = (await tryScreen()) === 'refused' ? 'This browser refused to keep the screen on just now, for example in battery saver.' : null;
+	}
+
+	loadKeepAwake().then((on) => {
+		keepAwake = on;
+		tryKeepAwake();
+	});
+
+	function toggleKeepAwake() {
+		keepAwake = !keepAwake;
+		saveKeepAwake(keepAwake);
+		tryKeepAwake();
 	}
 
 	let tuckBox = $state<boolean | null>(null);
@@ -160,6 +186,20 @@
 			</div>
 			{#key sound === null}
 				<button type="button" class="switch" class:invisible={sound === null} role="switch" aria-checked={sound === true} aria-labelledby="sound-label" onclick={toggleSound}>
+					<span class="switch-track"><span class="switch-knob"></span></span>
+				</button>
+			{/key}
+		</div>
+		<div class="flex items-center justify-between gap-4">
+			<div>
+				<p id="keep-awake-label" class="font-semibold text-zinc-200">Keep the screen on during a battle</p>
+				<div id="keep-awake-note" class="text-zinc-400">
+					<p>Only while a battle runs. Elsewhere the screen dims as usual.</p>
+					{#if screenHint}<p>{screenHint}</p>{/if}
+				</div>
+			</div>
+			{#key keepAwake === null}
+				<button type="button" class="switch" class:invisible={keepAwake === null} role="switch" aria-checked={keepAwake === true && !noScreenLock} aria-labelledby="keep-awake-label" aria-describedby="keep-awake-note" disabled={noScreenLock !== null} onclick={toggleKeepAwake}>
 					<span class="switch-track"><span class="switch-knob"></span></span>
 				</button>
 			{/key}

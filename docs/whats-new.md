@@ -4,6 +4,11 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 30 Dec 2026
+
+- **All games**
+  - The screen stays on while a battle runs. Settings can switch that off.
+
 ## 29 Dec 2026
 
 - **All games**
