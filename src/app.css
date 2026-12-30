@@ -252,7 +252,7 @@
 	top: 0;
 	left: 0;
 	right: 0;
-	height: 100dvh;
+	height: 100svh;
 	pointer-events: none;
 	background: var(--etching) 30% 0 / cover no-repeat;
 	opacity: 0.06;
@@ -297,7 +297,6 @@
 /* Keep white text on the green buttons regardless of the text-white override. */
 [data-theme='light'] .bg-\[\#125E3C\].text-white,
 [data-theme='light'] .bg-\[\#16754A\].text-white { color: #ffffff; }
-
 
 /* ── Form elements ────────────────────────────────────────────────────────── */
 
