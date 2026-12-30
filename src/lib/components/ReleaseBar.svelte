@@ -26,8 +26,10 @@
 </script>
 
 {#if open && BUILD_DATE}
-	<!-- Green as the app's own colour, not a signal: nothing here asks for action. -->
-	<div class="border-b text-sm" style="background: var(--ui-sel-bg); border-color: var(--ui-sel-border); color: var(--ui-sel-text)">
+	<!-- Green as the app's own colour, not a signal: nothing here asks for action.
+	     Half the page colour lies under it, so the etching shows through more
+	     faintly than elsewhere. -->
+	<div class="border-b text-sm" style="background: linear-gradient(var(--ui-sel-bg), var(--ui-sel-bg)), color-mix(in srgb, var(--ui-page) 50%, transparent); border-color: var(--ui-sel-border); color: var(--ui-sel-text)">
 		<div class="mx-auto flex max-w-2xl items-center gap-2 py-0.5 pr-1 pl-5">
 			<p class="min-w-0 flex-1">
 				Updated {BUILD_DATE} ·
