@@ -20,6 +20,13 @@ warband. The builder keeps your Origin's limits for you.
 **The warband rating** stands on the warband card: what your fighters cost with
 their equipment, and their experience. The stash does not count.
 
+**Tallies.** The tallies of your stronghold upgrades stand beside the rating.
+Correct one on the back of the warband card. There you also count the
+curiosities a Disenchantment Hall has sold.
+
+**The Armourer.** With the Armourer, three henchmen can buy Full-plate in the
+builder; with the Scrap-heap Armourer, a Cuirass.
+
 **The back of the warband card.** Name, colour, fluff and notes. You can also
 add silver, sell or throw away what lies in the stash, and add or strike
 battles. Wargear sells for half its cost and a relic for its price. A

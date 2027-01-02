@@ -4,7 +4,7 @@
  */
 
 import { LEADER, pickedStats, recruitCost, type ActiveEffect } from './effects';
-import type { Faction, Fighter, FighterChoice, FighterChoiceOption, FighterInstance, GameSystem, Span, StatDef, Warband } from './types';
+import type { Advance, Faction, Fighter, FighterChoice, FighterChoiceOption, FighterInstance, GameSystem, Span, StatDef, Warband } from './types';
 
 /** Where a faction's rules come from, as the app labels it, in the order factions are listed. */
 export const ORIGIN_LABEL: Record<Faction['origin'], string> = { official: 'Official', playtest: 'Playtest', homebrew: 'Homebrew' };
@@ -93,6 +93,39 @@ export function purse(warband: Warband, game: GameSystem, faction: Faction): num
 export function warbandSize(warband: Warband, faction: Faction): number {
 	const counts = new Map(faction.fighters.map((f) => [f.id, f.counts ?? 1]));
 	return warband.fighters.reduce((sum, f) => sum + (counts.get(f.fighterId) ?? 1), 0);
+}
+
+/**
+ * The wargear the warband's stronghold upgrades let this fighter carry beyond
+ * its own lists, such as the Armourer's Full-plate for a henchman, with how
+ * many fighters may carry it so.
+ */
+export function openedTo(warband: Pick<Warband, 'upgrades'>, game: GameSystem, faction: Faction, fighter: Fighter) {
+	const held = new Set(warband.upgrades ?? []);
+	return (game.holdings?.upgrades(faction) ?? [])
+		.filter((u) => held.has(u.id))
+		.flatMap((u) => (u.opens ?? []).map((o) => ({ ...o, source: u.name })))
+		.filter((o) => fighter.keywords.includes(o.keyword) && !fighter.wargear.includes(o.wargear));
+}
+
+/** The fighter type with what the stronghold opens to it among its wargear, as the builder offers it and `validate` allows it. */
+export function withOpened(warband: Pick<Warband, 'upgrades'>, game: GameSystem, faction: Faction, fighter: Fighter): Fighter {
+	const opened = openedTo(warband, game, faction, fighter).map((o) => o.wargear);
+	return opened.length ? { ...fighter, wargear: [...fighter.wargear, ...opened.filter((id, i) => opened.indexOf(id) === i)] } : fighter;
+}
+
+/**
+ * Characteristics set to figures the rules print, as level-0 advances named
+ * after `source`: each the difference to the fighter's profile with its picks,
+ * none where a figure is already there. An encounter's recruit and a promoted
+ * Skeleton Guard are written so.
+ */
+export function advancesSetting(instance: FighterInstance, fighter: Fighter, effects: ActiveEffect[], set: Record<string, number>, source: string): Advance[] {
+	const profile = profileOf(instance, fighter, effects);
+	return Object.entries(set).flatMap(([key, value]) => {
+		const start = profile[key];
+		return typeof start === 'number' && value !== start ? [{ level: 0, stat: key, bonus: value - start, source }] : [];
+	});
 }
 
 /** The warband with its whole purse at `total`, its `gold` written without what its picks add while they count. */

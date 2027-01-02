@@ -35,7 +35,7 @@
 		type SurgeonAnswer
 	} from '$lib/core/aftermath';
 	import { AWAY_LABELS } from '$lib/core/card';
-	import { holdingOf, holdingsAfter, incomeOf, jarsFor, levelGained, ordinal } from '$lib/core/holdings';
+	import { holdingOf, holdingsAfter, incomeOf, jarsFor, levelGained, ordinal, promotable, tallySteps, upgradesAfter } from '$lib/core/holdings';
 	import {
 		amountAt,
 		needsFighter,
@@ -58,7 +58,7 @@
 	} from '$lib/core/explore';
 	import { activeEffects, recruitCost } from '$lib/core/effects';
 	import { newExcess, validate } from '$lib/core/validate';
-	import { withFighter } from '$lib/core/warband';
+	import { fighterName, withFighter } from '$lib/core/warband';
 	import type { Aftermath, Encounter, Faction, FighterInstance, FindGain, GameSystem, Warband } from '$lib/core/types';
 
 	/*
@@ -101,7 +101,14 @@
 	const marks = $derived(marksOf(draft, extra));
 	const injuries = $derived(game.injuries);
 
-	const nameOf = (instanceId: string) => warband.fighters.find((f) => f.instanceId === instanceId)?.name.trim() || 'Unnamed fighter';
+	/* A fighter by its name, else by its type, numbered where several of one type have none: Unnamed Skeleton Warrior 2. */
+	const nameOf = (instanceId: string) => {
+		const instance = warband.fighters.find((f) => f.instanceId === instanceId);
+		if (!instance) return 'Unnamed fighter';
+		if (instance.name.trim()) return instance.name.trim();
+		const alike = warband.fighters.filter((f) => !f.name.trim() && f.fighterId === instance.fighterId);
+		return alike.length > 1 ? `${fighterName(instance, faction)} ${alike.indexOf(instance) + 1}` : fighterName(instance, faction);
+	};
 
 	/* Each fighter out of action with its type, in the warband's order. */
 	const outFighters = $derived(
@@ -167,13 +174,46 @@
 		leech ? warband.fighters.filter((f) => (f.tally?.[leech.counter] ?? 0) > 0 && f.away !== 'dead' && !diesOf(draft, game, faction, f)) : []
 	);
 	const upgradeGives = $derived(
+		upgradesAfter(warband, game, faction, counted, draft.seize).flatMap((u) =>
+			(u.gives ?? []).map((g) => `${g.count} ${faction.wargear.find((w) => w.id === g.wargear)?.name ?? g.wargear} (${u.name})`)
+		)
+	);
+
+	/* The tallies of the stronghold's upgrades, each moved on by the dice entered, and the fighters an upgrade may promote. */
+	const tallies = $derived(holdings ? tallySteps(warband, game, faction, counted, draft.seize, draft.collect) : []);
+	const promotions = $derived(
 		holdings
-			? holdings
-					.upgrades(faction)
-					.filter((u) => [...(warband.upgrades ?? []), ...(levelUp && draft.seize.upgrade ? [draft.seize.upgrade] : [])].includes(u.id))
-					.flatMap((u) => (u.gives ?? []).map((g) => `${g.count} ${faction.wargear.find((w) => w.id === g.wargear)?.name ?? g.wargear} (${u.name})`))
+			? upgradesAfter(warband, game, faction, counted, draft.seize).flatMap((u) => {
+					const found = promotable(warband, u, (id) => {
+						const instance = warband.fighters.find((f) => f.instanceId === id);
+						return !!instance && diesOf(draft, game, faction, instance);
+					});
+					return found ? [{ upgrade: u, ...found }] : [];
+				})
 			: []
 	);
+	/* A fighter a tally brings that would take the warband past a limit stays away, as recruiting in the builder refuses it:
+	   held against the warband as the aftermath leaves it – without those who die in the battle, with who the exploration
+	   recruits –, and against the tallies before it that bring one. By upgrade id. */
+	const recruitRefusals = $derived.by(() => {
+		let after: Warband = { ...warband, fighters: warband.fighters.filter((f) => !diesOf(draft, game, faction, f)) };
+		for (const recruit of earned.found?.recruits ?? []) after = withFighter(after, recruit.fighterId, faction, game);
+		const refusals = new Map<string, string>();
+		for (const step of tallies) {
+			const brings = step.tally.brings;
+			if (!step.reached || !('recruit' in brings)) continue;
+			const next = withFighter(after, brings.recruit, faction, game);
+			const refused = newExcess(validate(after, game, faction), next, game, faction)?.short;
+			if (refused) refusals.set(step.upgrade.id, refused);
+			else if (!draft.collect.declined.includes(step.upgrade.id)) after = next;
+		}
+		return refusals;
+	});
+	$effect(() => {
+		for (const id of recruitRefusals.keys()) {
+			if (!draft.collect.declined.includes(id)) draft.collect.declined = [...draft.collect.declined, id];
+		}
+	});
 
 	/* What the scenario leaves the warband, picked from its find table. */
 	const spoils = $derived(spoilRows(game, draft));
@@ -190,7 +230,7 @@
 		...(fallen && !fallenInBattle ? ['leader'] : []),
 		...(holdings ? ['collect'] : []),
 		...(healing.length ? ['recover'] : []),
-		...(holdings && (leechable.length || upgradeGives.length) ? ['downtime'] : []),
+		...(holdings && (leechable.length || upgradeGives.length || tallies.length || promotions.length) ? ['downtime'] : []),
 		...(rules.income ? ['income'] : [])
 	]);
 	let page = $state('battle');
@@ -1257,6 +1297,99 @@
 							<p class="note">Into the stash: {upgradeGives.join(', ')}.</p>
 						</section>
 					{/if}
+					{#each tallies as step (step.upgrade.id)}
+						{@const id = step.upgrade.id}
+						{@const brings = step.tally.brings}
+						<section>
+							<h3 class="heading"><span>{step.upgrade.name}</span><span class="rule"></span></h3>
+							<p class="note">
+								{step.tally.label} {step.before} of {step.tally.at}.{step.tally.roll ? ' Roll a dice and add it.' : ' Counted by hand on the back of the warband card.'}
+							</p>
+							{#if step.paused}
+								<p class="hint">{step.paused}</p>
+							{:else if step.tally.roll}
+								<div class="results" role="group" aria-label="{step.tally.label}: the dice">
+									{#each [1, 2, 3, 4, 5, 6] as n (n)}
+										<button
+											class="segment"
+											aria-pressed={draft.collect.tallied[id] === n}
+											onclick={() => {
+												if (draft.collect.tallied[id] === n) delete draft.collect.tallied[id];
+												else draft.collect.tallied[id] = n;
+											}}>{n}</button
+										>
+									{/each}
+								</div>
+							{/if}
+							{#if step.reached}
+								{#if 'pick' in brings}
+									<p class="caption" id="pick-{id}">Take one</p>
+									<div class="toggles stacked" role="group" aria-labelledby="pick-{id}">
+										{#each brings.pick as set, n (n)}
+											<button
+												class="toggle"
+												aria-pressed={draft.collect.chosen[id] === n}
+												onclick={() => {
+													if (draft.collect.chosen[id] === n) delete draft.collect.chosen[id];
+													else draft.collect.chosen[id] = n;
+												}}>{wargearName(set.wargear)}{set.count > 1 ? ` ×${set.count}` : ''}</button
+											>
+										{/each}
+									</div>
+								{:else}
+									{@const refused = recruitRefusals.get(id) ?? null}
+									{@const what =
+										'recruit' in brings
+											? `Recruit a ${faction.fighters.find((t) => t.id === brings.recruit)?.name ?? brings.recruit} for 0 ${game.currency}`
+											: `${wargearName(brings.wargear)}${brings.count > 1 ? ` ×${brings.count}` : ''} to the stash`}
+									<div class="switches">
+										<button
+											class="switch-row"
+											role="switch"
+											aria-checked={!draft.collect.declined.includes(id)}
+											disabled={!!refused}
+											onclick={() => (draft.collect.declined = toggleIn(draft.collect.declined, id))}
+										>
+											{what}{refused ? ` – ${refused}` : ''}<span class="track" aria-hidden="true"></span>
+										</button>
+									</div>
+								{/if}
+							{/if}
+							{#if step.tally.roll || step.reached}
+								<p class="hint">
+									{step.tally.once && step.reached
+										? `Stands at ${step.after}, and is counted no more.`
+										: `Stands at ${step.after} after the downtime.`}
+								</p>
+							{/if}
+						</section>
+					{/each}
+					{#each promotions as promotion (promotion.upgrade.id)}
+						{@const id = promotion.upgrade.id}
+						{@const from = faction.fighters.find((t) => t.id === promotion.rule.from)?.name ?? promotion.rule.from}
+						<section>
+							<h3 class="heading"><span>{promotion.upgrade.name}</span><span class="rule"></span></h3>
+							<p class="note">Pick one {from} to become a {promotion.rule.name}. The warband can have up to {promotion.rule.most} at a time.</p>
+							{#if promotion.full}
+								<p class="hint">{promotion.full}</p>
+							{:else if !promotion.fighters.length}
+								<p class="hint">No {from} to pick.</p>
+							{:else}
+								<div class="toggles" role="group" aria-label="{promotion.rule.name}: the fighter">
+									{#each promotion.fighters as fighter (fighter.instanceId)}
+										<button
+											class="toggle"
+											aria-pressed={draft.collect.promoted[id] === fighter.instanceId}
+											onclick={() => {
+												if (draft.collect.promoted[id] === fighter.instanceId) delete draft.collect.promoted[id];
+												else draft.collect.promoted[id] = fighter.instanceId;
+											}}>{nameOf(fighter.instanceId)}</button
+										>
+									{/each}
+								</div>
+							{/if}
+						</section>
+					{/each}
 				</div>
 			</div>
 

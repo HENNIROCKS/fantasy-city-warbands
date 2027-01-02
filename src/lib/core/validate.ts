@@ -13,7 +13,7 @@
 import { LEADER, activeEffects, isGrouped, limitOf } from './effects';
 import { canLead, keywordsOf, lostLeader, recruitedLeader } from './leader';
 import { findIssues } from './finds';
-import { chosenOptions, fighterCost, fighterName, offeredOptions, pickOf, purse, warbandSize } from './warband';
+import { chosenOptions, fighterCost, fighterName, offeredOptions, openedTo, pickOf, purse, warbandSize } from './warband';
 import type { Faction, Fighter, FighterChoice, GameSystem, Issue, Span, Warband } from './types';
 
 function describe(span: Span): string {
@@ -94,6 +94,8 @@ export function validate(warband: Warband, game: GameSystem, faction: Faction): 
 	   dead leader still on the roster counts for nothing, and a fighter that
 	   took the lead counts as a LEADER. */
 	const resolved: { fighter: Fighter; keywords: string[] }[] = [];
+	/* Who carries a piece an upgrade opens to them beyond their own lists, by its id. */
+	const carriedOpen = new Map<string, { keyword: string; most: number; source: string; instanceId: string }[]>();
 	const successor = warband.fighters.find((f) => f.leader);
 	/* Who has each option of a unique choice, by its id. */
 	const held = new Map<string, string>();
@@ -117,7 +119,9 @@ export function validate(warband: Warband, game: GameSystem, faction: Faction): 
 			resolved.push({ fighter, keywords: instance.leader && !kept.includes(LEADER) ? [...kept, LEADER] : kept });
 		}
 
-		const allowed = new Set(fighter.wargear);
+		const opened = openedTo(warband, game, faction, fighter);
+		const allowed = new Set([...fighter.wargear, ...opened.map((o) => o.wargear)]);
+		for (const o of opened.filter((o) => instance.wargear.includes(o.wargear))) carriedOpen.set(o.wargear, [...(carriedOpen.get(o.wargear) ?? []), { ...o, instanceId: instance.instanceId }]);
 		for (const id of instance.wargear) {
 			if (!allowed.has(id)) {
 				const name = faction.wargear.find((w) => w.id === id)?.name ?? id;
@@ -233,6 +237,20 @@ export function validate(warband: Warband, game: GameSystem, faction: Faction): 
 				instanceId: instance.instanceId
 			});
 		}
+	}
+
+	/* What an upgrade opens beyond a fighter's lists goes to as many as it says; the Armourer's Full-plate to three henchmen. */
+	for (const [id, carriers] of carriedOpen) {
+		const most = Math.max(...carriers.map((c) => c.most));
+		if (carriers.length <= most) continue;
+		const { keyword, source } = carriers[0];
+		const name = faction.wargear.find((w) => w.id === id)?.name ?? id;
+		issues.push({
+			code: 'wargear-opened',
+			kind: 'excess',
+			message: `${name}: with the ${source}, ${most} ${keyword.toUpperCase()} ${most === 1 ? 'fighter' : 'fighters'} may carry it, ${carriers.length} do.`,
+			short: `Only ${most} with the ${source}`
+		});
 	}
 
 	for (const wargear of faction.wargear) {

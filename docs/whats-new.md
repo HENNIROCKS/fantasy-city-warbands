@@ -10,6 +10,9 @@ a cost, a rule, a new button. What is still to come is on the
   - The roster PDF names a talent or a skill that changes a weapon figure once, in the list of rules, no longer among the weapon's traits as well.
 - **Black Death City**
   - Rumours of Relics: the aftermath asks for the relic of each vault you claim and puts it into the stash.
+  - The tallies of the stronghold upgrades, such as the Kennels and the Armourer, stand on the warband card. The downtime asks for their dice and brings what a full one gives.
+  - The Ossuary and the Warden Chambers: the downtime turns a Skeleton Warrior into a Skeleton Guard, or a Grave Wretch into a Warden.
+  - The Armourer and the Scrap-heap Armourer let three henchmen buy Full-plate or a Cuirass in the builder.
   - A skill that always changes a weapon figure is counted on the card: Marksman's range, Chill Touch's critical damage, Reaper's attacks with the Scythe and Purveyor of Poisons' rend on a Poison weapon. Tapping the figure names the skill.
 
 ## 30 Dec 2026

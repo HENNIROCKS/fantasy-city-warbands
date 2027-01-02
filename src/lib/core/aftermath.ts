@@ -15,14 +15,14 @@ import { stateOf, type BattleState, type FighterBattleState } from './battle';
 import { carriedIds, heldUses } from './card';
 import { LEADER, activeEffects, recruitCost } from './effects';
 import { encountersOf, findsOf, hasEffect, noExploration, partyOf, tableOf, type EncounterAnswer, type ExploreAnswer, type FighterFind, type Finds } from './explore';
-import { applyHoldings, noCollecting, noSeizing, type CollectAnswer, type SeizeAnswer } from './holdings';
+import { applyHoldings, noCollecting, noSeizing, tallyRecruits, tallySteps, type CollectAnswer, type SeizeAnswer } from './holdings';
 import { battleRecord, startBattleEnd, type BattleEnd } from './history';
 import { neverEarns, ruleIdsOf } from './earns';
 import { canLead, disbandedAfter, keywordsOf, leaderOf } from './leader';
 import { priceOf } from './stash';
 import { warbandCost } from './validate';
 import { standingRaised, type UnderdogState } from './underdog';
-import { profileOf, purse, withFighter, withPurse } from './warband';
+import { advancesSetting, purse, withFighter, withPurse } from './warband';
 import type { Aftermath, BattleRecord, Faction, Fighter, FighterInstance, GameSystem, InjuryResolution, Scenario, ScenarioSpoils, Warband, Wargear } from './types';
 
 /** Whether a surgeon was paid and what the roll said, for a result that needs one: none, and the fighter dies; else the roll. */
@@ -559,10 +559,10 @@ function withFind(fighter: FighterInstance, find: FighterFind, rules: Aftermath)
  * search party found comes in with the income (`earnedOf`); what an encounter
  * does to the fighter it picked, its injury roll included, comes after the
  * fighter's renown, as exploring follows the renown roll; a fighter it brings
- * joins last, and what it leaves for the next battle replaces what the battle
- * before left. The battle
- * ends the searches made since the one before, whether or not it goes into
- * the history.
+ * joins last, with one a stronghold upgrade's tally brings, and what it leaves
+ * for the next battle replaces what the battle before left. The battle ends
+ * the searches made since the one before, whether or not it goes into the
+ * history.
  */
 export function applyAftermath(warband: Warband, game: GameSystem, faction: Faction, draft: AftermathDraft, at = new Date()): Warband {
 	const rules = game.aftermath;
@@ -689,17 +689,14 @@ export function applyAftermath(warband: Warband, game: GameSystem, faction: Fact
 		faction,
 		earned.gold - spent
 	);
-	/* A fighter an encounter brings joins last, its characteristics set as level-0 advances naming the encounter; one that comes for nothing raises the purse by its cost. */
-	for (const recruit of earned.found?.recruits ?? []) {
+	/* A fighter an encounter or an upgrade's tally brings joins last, its characteristics set as level-0 advances naming the encounter; one that comes for nothing raises the purse by its cost. */
+	const tallied = tallyRecruits(tallySteps(warband, game, faction, !!record, draft.seize, draft.collect)).map((r) => ({ ...r, free: true, set: {} }));
+	for (const recruit of [...(earned.found?.recruits ?? []), ...tallied]) {
 		const type = faction.fighters.find((f) => f.id === recruit.fighterId);
 		if (!type) continue;
 		const known = new Set(applied.fighters.map((f) => f.instanceId));
 		applied = withFighter(applied, recruit.fighterId, faction, game);
-		const profile = profileOf({ instanceId: '', fighterId: type.id, name: '', wargear: [] }, type, effects);
-		const advances = Object.entries(recruit.set).flatMap(([key, value]) => {
-			const start = profile[key];
-			return typeof start === 'number' && value !== start ? [{ level: 0, stat: key, bonus: value - start, source: recruit.source }] : [];
-		});
+		const advances = advancesSetting({ instanceId: '', fighterId: type.id, name: '', wargear: [] }, type, effects, recruit.set, recruit.source);
 		applied = {
 			...applied,
 			...(recruit.free ? { gold: (applied.gold ?? 0) + recruitCost(type, effects) } : {}),

@@ -33,7 +33,10 @@ playing** takes you back to the battle.
 8. **Recuperate.** Roll for each temporary injury a fighter already had.
    Switch on the ones that heal.
 9. **Downtime.** Leech a fighter's Black Rot with a Jar of Canal Leeches and
-   tap whether the roll took a level.
+   tap whether the roll took a level. Tap the dice for each tally your
+   stronghold upgrades keep, such as the Kennels; once it is full, take what it
+   brings, a fighter for nothing or a piece for the stash. With the Ossuary or
+   the Warden Chambers, pick who becomes a Skeleton Guard or a Warden.
 
 **Apply** writes it all into the warband: the injuries, Black Rot, the
 experience, the dead, the holdings, the silver, the finds in the stash and the

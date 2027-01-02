@@ -3,6 +3,7 @@
 	import { DEFAULT_COLOUR, PALETTE, readColour, readable } from '$lib/colour';
 	import { RESULT_LABELS, displayDate, newestFirst, opponent } from '$lib/core/history';
 	import { findsOf } from '$lib/core/finds';
+	import { warbandCounters } from '$lib/core/holdings';
 	import { goldIn, rollValues, saleOf, saleRollOf, toRecord, type WarbandBackDraft } from '$lib/core/stash';
 	import { fighterName, purse } from '$lib/core/warband';
 	import type { BattleRecord, Faction, GameSystem, Warband } from '$lib/core/types';
@@ -100,7 +101,7 @@
 	}
 
 	/* The warband's counters, and under them what the warband card works out from them, on the counters as the draft leaves them. */
-	const counters = $derived(game.campaign?.warband ?? []);
+	const counters = $derived(warbandCounters(warband, game, faction));
 	const worked = $derived.by(() => {
 		const own = new Set(counters.map((c) => c.key));
 		return (game.campaign?.values?.({ ...warband, tally: draft.tally, stash: [...stash, ...draft.stashIn] }) ?? []).filter((v) => !own.has(v.key));

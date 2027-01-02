@@ -16,6 +16,7 @@
 	import { deadLeaders } from '$lib/core/leader';
 	import { paidFor } from '$lib/core/manage';
 	import { buy, copied, findsOf, leftOf, search, searchers, targetOf } from '$lib/core/finds';
+	import { warbandCounters } from '$lib/core/holdings';
 	import { loadWarband, requestPersistence, saveWarband } from '$lib/core/storage.svelte';
 	import type { Faction, FighterInstance, Issue, Warband } from '$lib/core/types';
 	import { newExcess, validate, warbandCost } from '$lib/core/validate';
@@ -627,6 +628,7 @@
 						{instance}
 						game={system.game}
 						{faction}
+						upgrades={warband.upgrades ?? []}
 						{effects}
 						issues={issues.filter((i) => i.instanceId === instance.instanceId)}
 						blocked={(wargearId) => blockedBy(withWargear(warband!, instance.instanceId, wargearId))}
@@ -735,13 +737,15 @@
 
 		<!-- The warband's campaign counters, such as Wyrdcry's favour, for what the
 		     aftermath did not count, as the Warband Deck has it in its finish step;
-		     under them what the warband card works out from them, on their own where
-		     the game keeps no counter for the warband, as Black Death City's rating. -->
+		     then the tallies of its stronghold upgrades; under the last what the
+		     warband card works out from them, on their own where the warband keeps
+		     no counter, as Black Death City's rating. -->
 		{#if system.game.campaign}
 			{@const campaign = system.game.campaign}
-			{@const own = new Set(campaign.warband.map((c) => c.key))}
+			{@const counters = warbandCounters(warband, system.game, faction)}
+			{@const own = new Set(counters.map((c) => c.key))}
 			{@const derived = (campaign.values?.(warband) ?? []).filter((v) => !own.has(v.key))}
-			{#each campaign.warband as counter (counter.key)}
+			{#each counters as counter, i (counter.key)}
 				{@const value = warband.tally?.[counter.key] ?? 0}
 				<section>
 					<p class="field-label" id="tally-{counter.key}">{counter.label}</p>
@@ -761,7 +765,7 @@
 							onclick={() => stepTally(counter.key, 1)}>+</button
 						>
 					</div>
-					{#if derived.length}
+					{#if derived.length && i === counters.length - 1}
 						<p class="mt-2 text-zinc-400">{derived.map((v) => `${v.label} ${v.value}`).join(' · ')}</p>
 					{/if}
 				</section>

@@ -11,6 +11,7 @@ import { LEADER, activeEffects, pickedStats, reaches, type ActiveEffect } from '
 import { gainsCounter, ruleIdsOf } from './earns';
 import { keywordsOf } from './leader';
 import { RESULT_LABELS, displayDate, newestFirst, opponent, results, tally } from './history';
+import { talliesOf } from './holdings';
 import { upgradeEffects } from './upgrades';
 import { warbandCost } from './validate';
 import { chosenOptions, fighterCost, fighterSections, fighterType, formatStat, profileOf, purse, warbandSize } from './warband';
@@ -580,6 +581,7 @@ export function fighterCard(
 	).filter((s) => s.entries.length);
 
 	const statConditions = conditionsOf(carried.map((c) => c.wargear));
+	const promoted = promotedTo(instance, game, faction);
 
 	return {
 		kind: 'fighter',
@@ -588,8 +590,8 @@ export function fighterCard(
 		weight: (fighter?.counts ?? 1) * (faction.weights?.[instance.fighterId] ?? 1),
 		name: instance.name.trim() || 'Unnamed fighter',
 		unnamed: !instance.name.trim(),
-		/* Named after its role where it picked one: River Troll. */
-		subtitle: options.find((o) => o.title)?.title ?? type,
+		/* Named after its role where it picked one, River Troll, or what an upgrade made of it. */
+		subtitle: options.find((o) => o.title)?.title ?? promoted ?? type,
 		keywords: keywords.map((k) => k.replaceAll('-', ' ')),
 		keywordIds: keywords,
 		ruleIds,
@@ -772,12 +774,19 @@ export interface WarbandCardData {
 
 export type DeckCard = WarbandCardData | FighterCardData;
 
+/** What a stronghold upgrade made of the fighter, as the Ossuary's Skeleton Guard, by the advances it set and named after it; undefined for none. */
+function promotedTo(instance: FighterInstance, game: GameSystem, faction: Faction): string | undefined {
+	return (game.holdings?.upgrades(faction) ?? [])
+		.map((u) => u.promotes)
+		.find((p) => p?.from === instance.fighterId && (instance.advances ?? []).some((a) => a.level === 0 && a.source === p.name))?.name;
+}
+
 export function warbandCard(warband: Warband, faction: Faction, game: GameSystem): WarbandCardData {
 	const cost = warbandCost(warband, faction);
 	const entry = (instance: FighterInstance, leader = false): RosterEntry => ({
 		instanceId: instance.instanceId,
 		name: instance.name.trim() || 'Unnamed fighter',
-		type: fighterType(instance, faction),
+		type: promotedTo(instance, game, faction) ?? fighterType(instance, faction),
 		leader
 	});
 	/* A henchman its levels made a HERO stands among the heroes, where the game names them. */
@@ -817,6 +826,8 @@ export function warbandCard(warband: Warband, faction: Faction, game: GameSystem
 	const unknown = warband.fighters.filter((i) => !placed.has(i.instanceId)).map((f) => entry(f));
 
 	const values = game.campaign?.values?.(warband) ?? [];
+	/* Each tally of the stronghold's upgrades against where it brings something: `3 / 5`. */
+	const tallies = talliesOf(warband, game, faction).map(({ tally }) => ({ key: tally.key, label: tally.short, value: `${warband.tally?.[tally.key] ?? 0} / ${tally.at}` }));
 
 	/* As on the Warband Deck's card: the gold left, then the weapons ahead of the
 	   rest, each in the order the warband stores them; an id the faction does not
@@ -854,7 +865,8 @@ export function warbandCard(warband: Warband, faction: Faction, game: GameSystem
 							: `${warbandSize(warband, faction)} / ${faction.size.max}`
 				},
 				...(game.deployment ? [{ key: 'deployment', label: 'Deployment', value: String(game.deployment) }] : []),
-				...values
+				...values,
+				...tallies
 			],
 			[
 				/* As on the Warband Deck's card: what is left to spend, what the warband

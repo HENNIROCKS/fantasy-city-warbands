@@ -4,10 +4,14 @@
  * after the battle, the stronghold's level and upgrade, the income of the
  * stronghold and each holding with the treasure claimed, what is ransacked or
  * turns into another holding, and the downtime's leeching and what the
- * upgrades bring. The dice are rolled at the table; the app is handed the totals.
+ * upgrades bring – pieces, their tallies, fighters they promote. The dice are
+ * rolled at the table; the app is handed the totals.
  */
 
-import type { Faction, GameSystem, Holding, Warband } from './types';
+import { activeEffects } from './effects';
+import { priceOf } from './stash';
+import type { Counter, Faction, GameSystem, Holding, StrongholdUpgrade, UpgradeTally, Warband } from './types';
+import { advancesSetting } from './warband';
 
 /** What the first step of the aftermath answers about holdings. */
 export interface SeizeAnswer {
@@ -27,9 +31,10 @@ export interface SeizeAnswer {
 
 /**
  * What the income and the downtime answer: totals by source, holdings that
- * turn, d6 tables, counts rolled, fighters leeched. A holding is answered
- * under its `place` from `holdingsAfter`, which stays the same when the
- * seizing changes; an answer whose holding has gone counts for nothing.
+ * turn, d6 tables, counts rolled, fighters leeched, the dice of the upgrades'
+ * tallies, what a full one brings and who an upgrade promotes. A holding is
+ * answered under its `place` from `holdingsAfter`, which stays the same when
+ * the seizing changes; an answer whose holding has gone counts for nothing.
  */
 export interface CollectAnswer {
 	/** Silver by source key: `stronghold`, `holding:<place>`, `treasure`. */
@@ -42,10 +47,18 @@ export interface CollectAnswer {
 	counts: Record<string, number>;
 	/** For each fighter given a Jar of Canal Leeches, whether the leeching roll took a level of Black Rot. */
 	leeched: Record<string, boolean>;
+	/** The dice added to an upgrade's tally, by upgrade id. */
+	tallied: Record<string, number>;
+	/** The upgrades, by id, whose tally reached what it brings and the warband leaves it. */
+	declined: string[];
+	/** Of an upgrade's sets of pieces to pick, the one taken, by upgrade id. */
+	chosen: Record<string, number>;
+	/** The fighter an upgrade promotes, by upgrade id. */
+	promoted: Record<string, string>;
 }
 
 export const noSeizing = (): SeizeAnswer => ({ prize: null, take: null, enemy: null, lost: [], forfeit: [], upgrade: null });
-export const noCollecting = (): CollectAnswer => ({ silver: {}, turned: [], tabled: {}, counts: {}, leeched: {} });
+export const noCollecting = (): CollectAnswer => ({ silver: {}, turned: [], tabled: {}, counts: {}, leeched: {}, tallied: {}, declined: [], chosen: {}, promoted: {} });
 
 /** A holding on the game's table, by id. */
 export const holdingOf = (game: GameSystem, id: string): Holding | undefined => game.holdings?.table.find((h) => h.id === id);
@@ -83,6 +96,87 @@ export function holdingsAfter(
 				: [];
 	const held = [...kept, ...taken, ...found.map((id, n) => ({ id, place: `found:${n}` }))];
 	return { held, ids: held.map((h) => h.id), over: Math.max(0, kept.length + taken.length - max) };
+}
+
+/** The tallies the warband's upgrades keep, each with its upgrade. */
+export function talliesOf(warband: Pick<Warband, 'upgrades'>, game: GameSystem, faction: Faction): { upgrade: StrongholdUpgrade; tally: UpgradeTally }[] {
+	const held = new Set(warband.upgrades ?? []);
+	return (game.holdings?.upgrades(faction) ?? []).flatMap((upgrade) => (held.has(upgrade.id) && upgrade.tally ? [{ upgrade, tally: upgrade.tally }] : []));
+}
+
+/** The warband's counters: the game's, then the tallies of its upgrades, as the card back and the builder let them be set by hand. */
+export function warbandCounters(warband: Pick<Warband, 'upgrades'>, game: GameSystem, faction: Faction): Counter[] {
+	return [...(game.campaign?.warband ?? []), ...talliesOf(warband, game, faction).map(({ tally }) => ({ key: tally.key, label: tally.label }))];
+}
+
+/** The upgrades the stronghold has in the downtime: those taken before, and the one the battle's new level brings. */
+export function upgradesAfter(warband: Warband, game: GameSystem, faction: Faction, counted: boolean, seize: SeizeAnswer): StrongholdUpgrade[] {
+	const ids = [...(warband.upgrades ?? []), ...(seize.upgrade && levelGained(warband, game, counted) ? [seize.upgrade] : [])];
+	return game.holdings?.upgrades(faction).filter((u) => ids.includes(u.id)) ?? [];
+}
+
+/** A tally as the downtime leaves it. */
+export interface TallyStep {
+	upgrade: StrongholdUpgrade;
+	tally: UpgradeTally;
+	before: number;
+	/** Why no dice is added this time, as a sentence; null where one is, or the tally is counted by hand. */
+	paused: string | null;
+	/** Whether it reached what it brings, this time or before. */
+	reached: boolean;
+	/** Whether the warband takes it: reached, not declined, and a set of pieces picked where there are several. */
+	taken: boolean;
+	/** What it stands at afterwards. */
+	after: number;
+}
+
+/** Each tally of the upgrades as the downtime's answers leave it. One that `once` stopped is counted no more and left out. */
+export function tallySteps(warband: Warband, game: GameSystem, faction: Faction, counted: boolean, seize: SeizeAnswer, collect: CollectAnswer): TallyStep[] {
+	return upgradesAfter(warband, game, faction, counted, seize).flatMap((upgrade): TallyStep[] => {
+		const tally = upgrade.tally;
+		if (!tally) return [];
+		const before = warband.tally?.[tally.key] ?? 0;
+		if (tally.once && before >= tally.at) return [];
+		const fewer = tally.fewer;
+		const has = fewer ? warband.fighters.filter((f) => f.away !== 'dead' && faction.fighters.find((t) => t.id === f.fighterId)?.keywords.includes(fewer.keyword)).length : 0;
+		const paused = fewer && has >= fewer.than ? `Not while the warband has ${fewer.than} or more ${fewer.keyword.toUpperCase()} fighters.` : null;
+		const total = before + (tally.roll && !paused ? (collect.tallied[upgrade.id] ?? 0) : 0);
+		const reached = total >= tally.at;
+		const picked = !('pick' in tally.brings) || collect.chosen[upgrade.id] !== undefined;
+		const taken = reached && picked && !collect.declined.includes(upgrade.id);
+		return [{ upgrade, tally, before, paused, reached, taken, after: taken && !tally.once ? 0 : total }];
+	});
+}
+
+/** The pieces the tallies taken bring into the stash, one id per copy. */
+export function tallyPieces(steps: TallyStep[], collect: CollectAnswer): string[] {
+	return steps
+		.filter((s) => s.taken)
+		.flatMap(({ upgrade, tally }) => {
+			const brings = tally.brings;
+			const set = 'pick' in brings ? brings.pick[collect.chosen[upgrade.id]] : 'wargear' in brings ? brings : null;
+			return set ? Array.from({ length: set.count }, () => set.wargear) : [];
+		});
+}
+
+/** The fighters the tallies taken recruit for nothing, by type, each named after its upgrade. */
+export function tallyRecruits(steps: TallyStep[]): { fighterId: string; source: string }[] {
+	return steps.flatMap(({ upgrade, tally, taken }) => (taken && 'recruit' in tally.brings ? [{ fighterId: tally.brings.recruit, source: upgrade.name }] : []));
+}
+
+/**
+ * The fighters an upgrade may promote this downtime, with why one cannot be:
+ * of its type, not yet promoted, and not dead or dying in this battle (`gone`);
+ * none while the warband has `most` of them.
+ */
+export function promotable(warband: Warband, upgrade: StrongholdUpgrade, gone: (instanceId: string) => boolean) {
+	const rule = upgrade.promotes;
+	if (!rule) return null;
+	const promoted = (f: Warband['fighters'][number]) => (f.advances ?? []).some((a) => a.level === 0 && a.source === rule.name);
+	const standing = warband.fighters.filter((f) => f.fighterId === rule.from && f.away !== 'dead' && !gone(f.instanceId) && promoted(f)).length;
+	const full = standing >= rule.most ? `The warband has ${rule.most} ${rule.name}s already.` : null;
+	const fighters = warband.fighters.filter((f) => f.fighterId === rule.from && f.away !== 'dead' && !gone(f.instanceId) && !promoted(f));
+	return { rule, full, fighters };
 }
 
 /** Where the battle that ends now raises the stronghold a level: the level it reaches. */
@@ -128,9 +222,11 @@ export const silverOf = (collect: CollectAnswer, sources: IncomeSource[]) => sou
  * The warband with its holdings, upgrade, income and downtime written in: the
  * holdings as the seizing leaves them, a ransacked one and one its income
  * roll turns replaced or removed after the income; the silver into the purse;
- * what the holdings and the upgrades give into the stash; a Jar of Canal
- * Leeches used up for each fighter leeched, a level of Black Rot gone where
- * the roll took it.
+ * what the holdings and the upgrades give into the stash; each upgrade's
+ * tally moved on, what one taken brings into the stash raising the purse by
+ * its price, and the fighter an upgrade promotes; a Jar of Canal Leeches used
+ * up for each fighter leeched, a level of Black Rot gone where the roll took
+ * it. A fighter a tally recruits joins with the aftermath's recruits.
  */
 export function applyHoldings(
 	warband: Warband,
@@ -145,9 +241,9 @@ export function applyHoldings(
 ): Warband {
 	const rules = game.holdings;
 	if (!rules) return warband;
-	const { held } = holdingsAfter(before, game, result, seize, found);
+	const { held: holdingsHeld } = holdingsAfter(before, game, result, seize, found);
 	const stash = [...(warband.stash ?? [])];
-	const holdings = held.flatMap(({ id, place }): string[] => {
+	const holdings = holdingsHeld.flatMap(({ id, place }): string[] => {
 		const holding = holdingOf(game, id);
 		if (!holding) return [id];
 		for (const give of holding.gives ?? []) {
@@ -161,23 +257,34 @@ export function applyHoldings(
 		return [id];
 	});
 	const upgrades = [...(warband.upgrades ?? []), ...(seize.upgrade && levelGained(before, game, counted) ? [seize.upgrade] : [])];
-	for (const upgrade of rules.upgrades(faction).filter((u) => upgrades.includes(u.id))) {
+	const held = upgradesAfter(before, game, faction, counted, seize);
+	for (const upgrade of held) {
 		for (const give of upgrade.gives ?? []) for (let n = 0; n < give.count; n++) stash.push(give.wargear);
 	}
+	const steps = tallySteps(before, game, faction, counted, seize, collect);
+	const pieces = tallyPieces(steps, collect);
+	stash.push(...pieces);
+	const tally = { ...warband.tally, ...Object.fromEntries(steps.map((s) => [s.tally.key, s.after])) };
+	const effects = activeEffects(warband, faction);
 	const leech = rules.leech;
 	const leeched = leech ? Object.keys(collect.leeched).filter((id) => warband.fighters.some((f) => f.instanceId === id)) : [];
 	for (const _ of leeched) {
 		const at = stash.indexOf(leech!.wargear);
 		if (at >= 0) stash.splice(at, 1);
 	}
+	const promotions = held.flatMap((u) => (u.promotes && collect.promoted[u.id] ? [{ rule: u.promotes, instanceId: collect.promoted[u.id] }] : []));
 	const fighters = warband.fighters.map((f) => {
-		if (!leech || !collect.leeched[f.instanceId]) return f;
-		const level = f.tally?.[leech.counter] ?? 0;
-		return level > 0 ? { ...f, tally: { ...f.tally, [leech.counter]: level - 1 } } : f;
+		const promotion = promotions.find((p) => p.instanceId === f.instanceId && p.rule.from === f.fighterId);
+		const type = promotion && faction.fighters.find((t) => t.id === f.fighterId);
+		const raised = type ? { ...f, advances: [...(f.advances ?? []), ...advancesSetting(f, type, effects, promotion!.rule.set, promotion!.rule.name)] } : f;
+		if (!leech || !collect.leeched[f.instanceId]) return raised;
+		const level = raised.tally?.[leech.counter] ?? 0;
+		return level > 0 ? { ...raised, tally: { ...raised.tally, [leech.counter]: level - 1 } } : raised;
 	});
 	return {
 		...warband,
-		gold: (warband.gold ?? 0) + silverOf(collect, incomeOf(before, game, faction, held, counted)),
+		gold: (warband.gold ?? 0) + silverOf(collect, incomeOf(before, game, faction, holdingsHeld, counted)) + pieces.reduce((sum, id) => sum + priceOf(id, faction), 0),
+		...(steps.length ? { tally } : {}),
 		...(holdings.length || warband.holdings ? { holdings } : {}),
 		...(upgrades.length ? { upgrades } : {}),
 		...(stash.length || warband.stash ? { stash } : {}),

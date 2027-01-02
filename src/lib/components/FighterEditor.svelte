@@ -2,13 +2,14 @@
 	import RichText from '$lib/components/RichText.svelte';
 	import type { ActiveEffect } from '$lib/core/effects';
 	import type { Faction, FighterChoice, FighterInstance, GameSystem, Issue, Wargear, WargearKind } from '$lib/core/types';
-	import { fighterCost, fighterName, formatStat, neverCarried, pickOf, profileOf } from '$lib/core/warband';
+	import { fighterCost, fighterName, formatStat, neverCarried, pickOf, profileOf, withOpened } from '$lib/core/warband';
 	import { tick } from 'svelte';
 
 	let {
 		instance,
 		game,
 		faction,
+		upgrades = [],
 		effects,
 		issues,
 		blocked,
@@ -27,6 +28,8 @@
 		instance: FighterInstance;
 		game: GameSystem;
 		faction: Faction;
+		/** The warband's stronghold upgrades, by id, for the wargear they open to the fighter. */
+		upgrades?: string[];
 		/** What the warband's picks change, such as a cheaper fighter or a raised characteristic. */
 		effects: ActiveEffect[];
 		/** Only the issues that belong to this fighter. */
@@ -78,7 +81,11 @@
 		{ kind: 'item', label: 'Items' }
 	];
 
-	const fighter = $derived(faction.fighters.find((f) => f.id === instance.fighterId));
+	/* With what the stronghold opens to it, such as the Armourer's Full-plate for a henchman. */
+	const fighter = $derived.by(() => {
+		const type = faction.fighters.find((f) => f.id === instance.fighterId);
+		return type ? withOpened({ upgrades }, game, faction, type) : undefined;
+	});
 	const label = $derived(fighterName(instance, faction));
 	/* An open choice or roll says so under its own buttons. */
 	const listed = $derived(issues.filter((i) => (i.code !== 'fighter-choice' && i.code !== 'start-roll') || i.kind === 'excess'));

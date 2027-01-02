@@ -723,6 +723,47 @@ export interface StrongholdUpgrade {
 	/** No longer offered; a warband that has it keeps it and its rules. */
 	retired?: true;
 	gives?: { wargear: string; count: number }[];
+	/** A count the warband keeps for it, and what reaching it brings in the downtime. */
+	tally?: UpgradeTally;
+	/** Fighters of a type it turns into another, one each downtime, such as the Ossuary's Skeleton Guards. */
+	promotes?: UpgradePromotion;
+	/** Wargear it lets fighters with a keyword carry beyond their own lists, up to `most` of them: the Armourer's Full-plate for three henchmen. */
+	opens?: { wargear: string; keyword: string; most: number }[];
+}
+
+/**
+ * A stronghold upgrade's tally, stored under the warband's `tally` by `key`:
+ * a dice added each downtime where `roll` is set, else counted by hand, as the
+ * Curiosities a Disenchantment Hall has sold. Once it stands at `at`, the
+ * warband may take what it brings, and it starts again at 0; `once` keeps it
+ * where it stands instead, to be counted no more, as the Oubliette's prisoner.
+ */
+export interface UpgradeTally {
+	key: string;
+	/** `Kennels tally`. */
+	label: string;
+	/** The figure's label on the warband card: `Kennels`. */
+	short: string;
+	roll?: 'd6';
+	at: number;
+	/** A fighter for nothing, pieces into the stash, or one of several sets of pieces, picked. */
+	brings: { recruit: string } | { wargear: string; count: number } | { pick: { wargear: string; count: number }[] };
+	/** Rolled only while the warband has fewer than `than` fighters with the keyword, as the Oubliette's *Brutes*. */
+	fewer?: { keyword: string; than: number };
+	once?: true;
+}
+
+/**
+ * Fighters of the type `from` an upgrade turns into `name`, up to `most` in the
+ * warband at a time: the characteristics as the upgrade prints them, written
+ * as level-0 advances named after it, the fighter otherwise as it was.
+ */
+export interface UpgradePromotion {
+	from: string;
+	/** `Skeleton Guard`. */
+	name: string;
+	most: number;
+	set: Record<string, number>;
 }
 
 /** A count a find brings: fixed, or a roll made at the table and tapped, such as `D3 × 10` for 10, 20 or 30. */
@@ -1527,6 +1568,7 @@ export interface Issue {
 		| 'wargear-not-allowed'
 		| 'wargear-carry'
 		| 'wargear-rare'
+		| 'wargear-opened'
 		| 'wargear-unfound'
 		| 'wargear-unique'
 		| 'legendary'
