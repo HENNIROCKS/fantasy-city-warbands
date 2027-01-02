@@ -62,7 +62,4 @@ Transcribed from the Rulebook v0.9, a draft that still carries placeholders and 
 - [ ] A bracket after a trait, such as Blood/Bone, reads as "at least one of these keywords", checked against the keywords the model has with its element (pp. 19–26)
 - [ ] A Revenant's cap of 4 spells and 4 mana points is not checked, since a recruit reaches 3 spells and 4 mana points at most (p. 30)
 - [x] The Victory Conditions are rolled on a d10, as there are ten and the Dread Omens are rolled the same way; the rulebook says only "roll for or pick" (p. 55)
-
-### Open upstream
-
-- [ ] Whether the Covenant's trait for the leader counts towards the 3 traits a leader may have; the app lets a leader have the Basic Leader Trait, the Covenant's trait and one more (pp. 17, 19–23)
+- [x] A leader's Covenant trait counts towards the 3 traits a leader may have, so a leader has the Basic Leader Trait, the Covenant's trait and one more (pp. 17, 19–23)
