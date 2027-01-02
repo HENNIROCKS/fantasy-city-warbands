@@ -21,6 +21,24 @@ make build    # static site into build/
 make check    # type check
 ```
 
+## Code layout
+
+The code is split into what every game shares and what each game brings:
+
+- `src/lib/core/` – the warband, the checks on it, and what a choice changes
+- `src/lib/systems/` – one module per game: its characteristics, budget and
+  groups, and the translation of its data into the shared shape
+- `src/lib/pdf/` – the roster as a PDF; its title and columns come from each
+  game's module, as `roster`
+- `src/routes/dev/` – the page `make dev` opens: the dev server's address on
+  the network as a QR code. Empty in a build
+- `src/lib/fixtures/` – warbands to test with, as the app stores them: put one
+  into localStorage under `fantasy-city-warbands:warbands` as an array, and
+  the next visit carries it over into IndexedDB. Taken from the
+  Wyrdcry Warband Deck's fixtures with their campaign, so both have fought;
+  `maximum.json` breaks the limits on purpose, and Crixxit's Pack leaves its
+  sorcerer's spell open
+
 ## Architecture constraints
 
 **No backend.** Everything runs client-side and the build is a static site on
