@@ -117,6 +117,8 @@ export interface CardEntry {
 	note?: string;
 	/** A faction rule that leaves this fighter out, its text a hint in the rule's place. */
 	leftOut?: true;
+	/** A weapon's line that says a figure of its row counts a talent or a skill in; the roster leaves it out, the rule standing there once already. */
+	counted?: true;
 	/** The heading an explanation folds it under with the entries after it that share the heading: `During the battle`. Without it, it stands open. */
 	group?: string;
 }
@@ -363,12 +365,13 @@ export function fighterCard(
 		const rules = [
 			...own,
 			...gained,
-			...raised.map((w) => ({ name: w.source, text: `Counted into the ${game.weaponStats.find((s) => s.key === w.stat)?.label ?? w.stat} above.` }))
+			...raised.map((w) => ({ name: w.source, text: `Counted into the ${game.weaponStats.find((s) => s.key === w.stat)?.label ?? w.stat} above.`, counted: true as const }))
 		]
 			/* A rule of the game's that changes the row says it is in the row already. */
 			.map((r): CardEntry => {
 				const off = stripped.find((s) => s.rule === r.name);
 				if (off) return { label: r.name, text: `Not in this battle: ${off.source}.` };
+				if ('counted' in r) return { label: r.name, text: r.text, counted: true };
 				return { label: r.name, text: r.text, ...(adjusted.some((a) => a.rule.name === r.name && a.amount) ? { note: 'Already included.' } : {}) };
 			})
 			.sort((a, b) => a.label.localeCompare(b.label));

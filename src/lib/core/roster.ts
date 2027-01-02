@@ -103,7 +103,8 @@ function toFighter(card: FighterCardData, split: number, counters: string[], mar
 		weapons: card.weapons.map((w) => ({
 			name: w.name,
 			values: split < 0 ? w.values : w.values.flatMap((v, i) => (i === split ? splitValue(v) : [v])),
-			traits: (w.explanation?.rules ?? []).map((r) => r.label).join(', ')
+			/* A line that only says a figure counts a talent or a skill in is no trait of the weapon. */
+			traits: (w.explanation?.rules ?? []).filter((r) => !r.counted).map((r) => r.label).join(', ')
 		})),
 		items: card.items.map((i) => (i.count > 1 ? `${i.name} ×${i.count}` : i.name)).join(', '),
 		/* Why the fighter sits out, as the band across its card says it, ahead of the player's own notes. */
@@ -148,7 +149,7 @@ function collectRules(cards: FighterCardData[]): RosterRule[] {
 		for (const weapon of card.weapons) {
 			/* The row's name carries the count, `Sword ×2`; the rule belongs to the sword. */
 			const name = weapon.name.replace(/ ×\d+$/, '');
-			for (const e of weapon.explanation?.rules ?? []) add(e, 'Weapon rule', card.instanceId, name);
+			for (const e of weapon.explanation?.rules ?? []) if (!e.counted) add(e, 'Weapon rule', card.instanceId, name);
 		}
 		for (const item of card.items) if (item.text) add({ label: item.name, text: item.text }, 'Item', card.instanceId);
 	}
