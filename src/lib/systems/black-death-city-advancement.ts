@@ -16,14 +16,54 @@ import ranks from '$lib/rules/black-death-city/ranks.json';
  * A skill table as the data writes it: `keywords` are those a fighter needs
  * for it, none for any fighter, and `leaders` keeps it to Leaders and
  * Champions. A skill with `only` can only be picked for a fighter with one of
- * those keywords, and one with `blackRot` stops the levels at its `max`.
+ * those keywords, one with `blackRot` stops the levels at its `max`, and one
+ * with `weapons` changes a figure of the weapons it names, as Marksman does.
  */
 export interface SkillTable {
 	id: string;
 	name: string;
 	keywords?: string[];
 	leaders?: boolean;
-	skills: { id: string; name: string; text: string; only?: string[]; blackRot?: { max: number } }[];
+	skills: { id: string; name: string; text: string; only?: string[]; blackRot?: { max: number }; weapons?: WeaponSkill }[];
+}
+
+/**
+ * What a skill always does to a figure of the fighter's weapons: those of a
+ * `kind`, or the one piece `wargear`; only those with the weapon trait
+ * `trait`, none with `except`. `by` is how far the figure improves: a range
+ * in inches grows, Attacks grow, Rend grows more negative, and with `part`
+ * `critical` only the Critical Damage after the slash grows. A figure the
+ * skill cannot move, such as a critical of `–`, stays as printed.
+ */
+export interface WeaponSkill {
+	kind?: 'melee' | 'ranged';
+	wargear?: string;
+	trait?: string;
+	except?: string;
+	stat: 'range' | 'attacks' | 'rend' | 'damage';
+	part?: 'critical';
+	by: number;
+}
+
+/** A figure improved by `by`: `24"` → `27"`, `-1` → `-2`, `–` → `-1`, `1/d3` → `1/d3+1`; null where it does not read as one. */
+export function improved(value: string, skill: Pick<WeaponSkill, 'stat' | 'part' | 'by'>): string | null {
+	const { stat, part, by } = skill;
+	if (stat === 'range') {
+		const [, inches] = value.match(/^(\d+)"$/) ?? [];
+		return inches ? `${Number(inches) + by}"` : null;
+	}
+	if (stat === 'attacks') return /^\d+$/.test(value) ? String(Number(value) + by) : null;
+	if (stat === 'rend') {
+		if (value === '–') return `-${by}`;
+		const [, rend] = value.match(/^-(\d+)$/) ?? [];
+		return rend ? `-${Number(rend) + by}` : null;
+	}
+	if (part !== 'critical') return null;
+	const [, hit, crit] = value.match(/^([^/]+)\/(.+)$/) ?? [];
+	if (!crit) return null;
+	if (/^\d+$/.test(crit)) return `${hit}/${Number(crit) + by}`;
+	const [, dice, plus] = crit.match(/^(d\d+)(?:\+(\d+))?$/) ?? [];
+	return dice ? `${hit}/${dice}+${Number(plus ?? 0) + by}` : null;
 }
 
 /** The rank a fighter's experience gives it, 1 to 20. */
@@ -61,9 +101,11 @@ interface Deps {
 	stats: () => StatDef[];
 	/** The skill tables of the fighter's faction, the Veteran Skills first. */
 	skills: (faction: Faction) => SkillTable[];
+	/** The weapon traits of a piece of the faction's wargear, by trait id: `flame`, `poison`. */
+	traits: (faction: Faction, wargear: string) => string[];
 }
 
-export function blackDeathCityAdvancement({ stats, skills }: Deps): Advancement {
+export function blackDeathCityAdvancement({ stats, skills, traits }: Deps): Advancement {
 	const spentLevels = (instance: FighterInstance) => new Set((instance.advances ?? []).filter((a) => a.level > 0).map((a) => a.level));
 
 	function open(instance: FighterInstance, fighter: Fighter): OpenLevel[] {
@@ -150,10 +192,38 @@ export function blackDeathCityAdvancement({ stats, skills }: Deps): Advancement 
 		return null;
 	}
 
-	/** The skills and spells the advances took; the characteristics they raised the card counts from the advances itself. */
+	/**
+	 * The skills and spells the advances took, and the weapon figures that a
+	 * skill the fighter has changes – one picked on recruitment or given with
+	 * its type as well as one an advance took. The characteristics the advances
+	 * raised the card counts from the advances itself.
+	 */
 	function effects(instance: FighterInstance, fighter: Fighter, faction: Faction): AdvanceEffects {
 		const rules = (instance.advances ?? []).flatMap((a) => (a.rule ? (ruleOf(fighter, faction, a.rule) ?? []) : []));
-		return { rules, keywords: [], stats: [], weapons: [] };
+		return { rules, keywords: [], stats: [], weapons: weaponsOf(instance, fighter, faction) };
+	}
+
+	/** The weapon figures the fighter's skills change, each carried weapon once, by the skill's name. */
+	function weaponsOf(instance: FighterInstance, fighter: Fighter, faction: Faction): AdvanceEffects['weapons'] {
+		const ids = new Set([
+			...(instance.picks ?? []),
+			...(fighter.choices ?? []).flatMap((c) => c.given ?? []),
+			...(instance.advances ?? []).flatMap((a) => (a.rule ? [a.rule] : []))
+		]);
+		const held = skills(faction)
+			.flatMap((t) => t.skills)
+			.filter((s, i, all) => s.weapons && ids.has(s.id) && all.findIndex((o) => o.id === s.id) === i);
+		if (!held.length) return [];
+		const carried = [...new Set([...fighter.gear, ...instance.wargear])].flatMap((id) => faction.wargear.find((w) => w.id === id) ?? []);
+		return held.flatMap(({ name, weapons: skill }) =>
+			carried.flatMap((piece) => {
+				const { kind, wargear, trait, except, stat } = skill!;
+				const has = traits(faction, piece.id);
+				if ((kind && piece.kind !== kind) || (wargear && piece.id !== wargear) || (trait && !has.includes(trait)) || (except && has.includes(except))) return [];
+				const value = piece.profile?.[stat] && improved(piece.profile[stat], skill!);
+				return value ? [{ wargear: piece.id, stat, value, source: name }] : [];
+			})
+		);
 	}
 
 	function describe(instance: FighterInstance, fighter: Fighter, faction: Faction, index: number, _warband: Warband): string {

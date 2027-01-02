@@ -22,7 +22,7 @@
 		"skills": [
 			{ "id": "lingering-essence", "name": "Lingering Essence", "text": "Each time this fighter activates, if it has suffered any damage, roll a dice. On a 4+, they heal 1 life point." },
 			{ "id": "rise-from-below", "name": "Rise from Below", "text": "When making a reinforcement roll for this fighter, they automatically Outflank (do not roll a dice). In addition, you can set them up anywhere on the battlefield floor, more than 6\" away from all enemy fighters." },
-			{ "id": "reaper", "name": "Reaper", "text": "If this fighter is equipped with a Scythe, add 1 to its Attacks value." },
+			{ "id": "reaper", "name": "Reaper", "text": "If this fighter is equipped with a Scythe, add 1 to its Attacks value.", "weapons": { "wargear": "scythe", "stat": "attacks", "by": 1 } },
 			{ "id": "fade-from-existence", "name": "Fade from Existence", "text": "Once per battle, this fighter can use the following bonus action:\n\n**Fade from Existence [Bonus Action]:** This fighter's activation ends. Mark their location with a token and remove them from the battlefield. At the start of the next round, set them up on the battlefield, in their previous location or as close to it as possible." },
 			{ "id": "spectral-guardian", "name": "Spectral Guardian", "only": ["champion", "henchman", "brute"], "text": "This skill cannot be picked for a *Leader*.\n\nAdd 1 to the Attacks value of this fighter's melee weapons while they are within 3\" of your warband's Leader." },
 			{ "id": "incorporeal", "name": "Incorporeal", "text": "This fighter can move through terrain features as if they were not there. It cannot end its move in a terrain feature." }

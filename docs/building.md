@@ -49,7 +49,9 @@ has fought, it stays as picked.
 
 **Skills and spells.** In Black Death City some fighters pick skills or
 signature spells when they are recruited, each skill under the table it comes
-from. A skill one fighter has is greyed out for the others.
+from. A skill one fighter has is greyed out for the others. A skill that
+always changes a weapon, such as Marksman or Chill Touch, is counted into the
+weapon's figures on the card, from recruitment or from an advancement roll.
 
 **Another of the same.** Duplicate beside a fighter recruits another of its
 kind with the same equipment and choice, at its full price. A skill stays open

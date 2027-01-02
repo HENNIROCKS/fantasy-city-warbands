@@ -38,6 +38,7 @@
 - [x] ⚔️ Count the enemies each fighter takes out, for the aftermath of Black Death City and Wyrdcry
 - [x] 🎨 One menu per warband on the start page, with Show to opponent
 - [x] 🎨 Keep the screen on during a battle
+- [x] 🃏 Black Death City: a skill that always changes a weapon figure, as Marksman and Chill Touch, counted on the card
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 
@@ -53,5 +54,5 @@ Nothing promised, nothing planned.
 - 📦 Ready-to-go warbands for each game, to start playing at once and tweak later
 - 📈 Black Death City: turn a Skeleton Warrior into a Skeleton Guard, or a Grave Wretch into a Warden, in the aftermath
 - 📈 Black Death City: count the stronghold upgrades’ tallies on the warband card
-- 🃏 Black Death City: a skill that changes a weapon figure, as Marksman and Chill Touch, counted on the card
+- 🃏 Black Death City: a skill that gives or takes a weapon trait, as Unholy Strength and Great Weapon Master, on the weapon
 - 📈 Black Death City: the relic of a vault in Rumours of Relics into the stash in the aftermath

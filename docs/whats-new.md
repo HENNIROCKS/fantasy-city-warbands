@@ -4,6 +4,11 @@ What changed in the app, newest first. Only what you notice at the table –
 a cost, a rule, a new button. What is still to come is on the
 [roadmap](https://github.com/HENNIROCKS/fantasy-city-warbands/blob/main/ROADMAP.md).
 
+## 2 Jan 2027
+
+- **Black Death City**
+  - A skill that always changes a weapon figure is counted on the card: Marksman's range, Chill Touch's critical damage, Reaper's attacks with the Scythe and Purveyor of Poisons' rend on a Poison weapon. Tapping the figure names the skill.
+
 ## 30 Dec 2026
 
 - **All games**

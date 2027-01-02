@@ -58,17 +58,23 @@ export interface StatLayer {
 
 /**
  * How a level moved a weapon's figure, as the explanation names it: `+1
- * critical` from `2/3` to `2/4`, `-1"` from `2"` to `1"`. Null where the two
- * do not read as numbers.
+ * critical` from `2/3` to `2/4` or from `1/d3` to `1/d3+1`, `-1"` from `2"`
+ * to `1"`. Null where the two do not read as numbers.
  */
 function moved(from: string, to: string): string | null {
 	const signed = (d: number) => (d > 0 ? `+${d}` : String(d));
-	const pair = (v: string) => v.match(/^(\d+)\/(\d+)$/);
+	/* A part of a pair is a number or a die with what is added to it, `d3+1`; only the number moves. */
+	const term = (v: string) => v.match(/^(d\d+)?\+?(\d*)$/);
+	const pair = (v: string) => {
+		const [, hit, crit] = v.match(/^([^/]+)\/([^/]+)$/) ?? [];
+		const [h, c] = [hit, crit].map((p) => (p ? term(p) : null));
+		return h && c ? [h, c] : null;
+	};
 	const [a, b] = [pair(from), pair(to)];
-	if (a && b) {
+	if (a && b && a.every((p, i) => p[1] === b[i][1])) {
 		const parts = [
-			[Number(b[1]) - Number(a[1]), 'hit'],
-			[Number(b[2]) - Number(a[2]), 'critical']
+			[Number(b[0][2]) - Number(a[0][2]), 'hit'],
+			[Number(b[1][2]) - Number(a[1][2]), 'critical']
 		] as const;
 		const changed = parts.filter(([d]) => d).map(([d, name]) => `${signed(d)} ${name}`);
 		return changed.length ? changed.join(', ') : null;

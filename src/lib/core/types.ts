@@ -906,7 +906,7 @@ export interface AdvanceEffects {
 	keywords: string[];
 	/** What they add to a characteristic, each by the rule's name. */
 	stats: { stat: string; bonus: number; source: string }[];
-	/** A weapon column the levels change, by wargear id: its new figure and why. */
+	/** A weapon column the levels or the fighter's skills change, by wargear id: its new figure and why. */
 	weapons: { wargear: string; stat: string; value: string; source: string }[];
 }
 

@@ -22,7 +22,7 @@
 		"skills": [
 			{ "id": "blackpowder-specialist", "name": "Blackpowder Specialist", "text": "You can re-roll misfire rolls made for this fighter." },
 			{ "id": "shield-expert", "name": "Shield Expert", "text": "If this fighter is equipped with a shield, improve their Armour value by an additional 1 (to a maximum of 2+), while they are the defending fighter and the attacking fighter made a Charge move this activation." },
-			{ "id": "marksman", "name": "Marksman", "text": "Add 3\" to the Range value of this fighter's ranged weapons (excluding those with the *Flame* weapon trait)." },
+			{ "id": "marksman", "name": "Marksman", "text": "Add 3\" to the Range value of this fighter's ranged weapons (excluding those with the *Flame* weapon trait).", "weapons": { "kind": "ranged", "except": "flame", "stat": "range", "by": 3 } },
 			{ "id": "fight-till-the-end", "name": "Fight Till the End", "text": "If this fighter is taken down during a melee attack action, they are not taken down until the action ends and can continue to make attacks and parry." },
 			{ "id": "blessed-by-the-saints", "name": "Blessed by the Saints", "text": "Each round, the first time this fighter is hit by an attack that is a critical hit, the attack is not a critical hit." },
 			{ "id": "stand-ground", "name": "Stand Ground", "text": "Once per battle, at the start of a melee attack action in which this fighter is the defending fighter and the attacking fighter charged in the same activation, this fighter can *stand their ground*. If they do so, their melee weapons gain the *Brace* and *Bludgeon* weapon traits until the end of the activation." }

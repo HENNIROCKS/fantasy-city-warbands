@@ -171,7 +171,11 @@ export const game: GameSystem = {
 		}
 	},
 	/* An advancement roll for each rank gained, spent on the back of the card (p. 175). */
-	advancement: blackDeathCityAdvancement({ stats: () => game.stats, skills: (faction) => skillTables.get(faction.id) ?? [] }),
+	advancement: blackDeathCityAdvancement({
+		stats: () => game.stats,
+		skills: (faction) => skillTables.get(faction.id) ?? [],
+		traits: (faction, wargear) => (rows.get(faction.id)?.get(wargear)?.traits ?? []).map((t) => t.split(':')[0])
+	}),
 	/* Death of a Leader: a Champion assumes command until a new Leader is recruited (p. 174). */
 	succession: {
 		keyword: 'champion',
