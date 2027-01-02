@@ -24,6 +24,7 @@
 - [x] 📄 Files: export and import as JSON, from the Warband Deck and the Warband Builder too with its talents, the roster as a PDF with Black Death City's sheet's fields, a read-only link as a QR code for the opponent
 - [x] 🎨 The interface: light and dark mode in the Card Creator's design, the app icon, an about page, guides under the gear, the update bar, a ring per game for how much of it the app carries, a start screen after Urs Graf and the tuck box, Homebrew on the warband card
 - [x] ⚙️ Under the hood: deploy to GitHub Pages, storage in IndexedDB, offline once opened, a new version offered as soon as it is deployed
+- [x] 📈 Black Death City: the relic of a vault in Rumours of Relics into the stash in the aftermath
 - [ ] 📄 The roster per game, as each game's own sheet has it
 - [ ] 📈 Necropolis' campaign
 
@@ -39,5 +40,5 @@ Nothing promised, nothing planned.
 - 🛠️ Ready-to-go warbands for each game, to start playing at once and tweak later
 - 📈 Black Death City: turn a Skeleton Warrior into a Skeleton Guard, or a Grave Wretch into a Warden, in the aftermath
 - 📈 Black Death City: count the stronghold upgrades’ tallies on the warband card
+- 📈 Black Death City: a line in the aftermath for what goes into the stash, the search party's finds and the scenario's spoils
 - 🃏 Black Death City: a skill that gives or takes a weapon trait, as Unholy Strength and Great Weapon Master, on the weapon
-- 📈 Black Death City: the relic of a vault in Rumours of Relics into the stash in the aftermath

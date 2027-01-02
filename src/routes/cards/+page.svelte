@@ -719,7 +719,9 @@
 			name: cards.find((c) => c.kind === 'fighter' && c.instanceId === h.instanceId)?.name ?? h.fighterId,
 			fee: hiredFees[i] ?? 0
 		}));
-		aftermath = { ...startAftermath(rules, fighters, battle, warband.history ?? [], hired, underdog), used: faction ? usedInBattle(warband, faction, battle) : {} };
+		/* What the scenario leaves the warband, such as the relics of the vaults, is asked with the rest. */
+		const scenario = system ? (scenarioOf(system.game, battle)?.scenario ?? null) : null;
+		aftermath = { ...startAftermath(rules, fighters, battle, warband.history ?? [], hired, underdog, scenario), used: faction ? usedInBattle(warband, faction, battle) : {} };
 	}
 
 	/* The warband first: only once it is stored does the battle go, so a failed

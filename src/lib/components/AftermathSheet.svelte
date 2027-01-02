@@ -22,9 +22,12 @@
 		rollsOf,
 		scoreNeeded,
 		singleUseOf,
+		spoilRows,
+		spoilsOf,
 		stealable,
 		staysDead,
 		toggleOut,
+		toggleSpoil,
 		toggleUsed,
 		usedKey,
 		type AftermathDraft,
@@ -172,8 +175,12 @@
 			: []
 	);
 
+	/* What the scenario leaves the warband, picked from its find table. */
+	const spoils = $derived(spoilRows(game, draft));
+
 	const pages = $derived([
 		'battle',
+		...(spoils ? ['spoils'] : []),
 		...(holdings ? ['seize'] : []),
 		...(injuries ? ['out', ...rolling.map((r) => r.page)] : []),
 		...(fallenInBattle ? ['leader'] : []),
@@ -560,6 +567,46 @@
 			<div class="foot">
 				<button class="plain" onclick={onclose} use:focusOnMount>Keep playing</button>
 				<button class="add" disabled={!draft.result} onclick={() => step(1)}>{draft.result ? 'Next' : 'Pick the result'}</button>
+			</div>
+		{:else if current === 'spoils' && spoils && draft.spoils}
+			{@const picked = draft.spoils.picked}
+			{@const most = draft.spoils.rule.most}
+			<div class="scroll">
+				<h2 class="name" id="aftermath-title">{draft.spoils.rule.label}</h2>
+				<p class="page-count">Aftermath · {at + 1} of {pages.length}</p>
+				<div class="parchment">
+					<section>
+						<p class="note">{draft.spoils.rule.note}</p>
+						<p class="caption" id="spoils-table">{spoils.table.name} · {spoils.table.dice}</p>
+						<div class="results-table" role="group" aria-labelledby="spoils-table">
+							{#each spoils.rows as row (row.roll)}
+								{@const open = picked.includes(row.roll)}
+								{@const full = !open && picked.length >= most}
+								<div class="unfold" class:open>
+									<button class="unfold-head" aria-pressed={open} disabled={full} onclick={() => toggleSpoil(draft, row.roll)}>
+										<span class="roll">{row.roll}</span>
+										<span class="line">{row.name}{full ? ` – ${most} at most` : ''}</span>
+									</button>
+									{#if open}
+										<div class="unfold-detail">
+											<p class="unfold-text"><RichText text={row.text} /></p>
+										</div>
+									{/if}
+								</div>
+							{/each}
+						</div>
+						{#if spoilsOf(game, draft).length}
+							<p class="hint">To the stash on the back of the warband card.</p>
+						{:else if !picked.length}
+							<p class="hint">None picked: the warband carries off nothing from {draft.spoils.source}.</p>
+						{/if}
+					</section>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button class="plain" onclick={() => step(-1)}>Back</button>
+				<button class="add" onclick={() => step(1)} use:focusOnMount>Next</button>
 			</div>
 		{:else if current === 'out'}
 			<div class="scroll">

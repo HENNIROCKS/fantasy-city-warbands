@@ -5,7 +5,8 @@ and tap what they show. Nothing is saved until you tap **Apply** – **Keep
 playing** takes you back to the battle.
 
 1. **The battle.** Pick win, draw or loss. Leave *Add to the battle history*
-   on to write the battle down.
+   on to write the battle down. After Rumours of Relics, tap the relic of each
+   vault you claim; it goes into the stash.
 2. **Holdings.** The winner rolls for the prize holding; tap it. Then take
    it, seize one of your opponent's holdings, or stand your ground. If you
    lost, tap the holdings your opponent seized. With more than five, pick

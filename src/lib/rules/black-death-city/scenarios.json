@@ -277,6 +277,7 @@
 			"marks": [
 				{ "key": "reserve", "label": "In reserve", "lasts": "battle", "off": true }
 			],
+			"spoils": { "label": "Relics from the vaults", "note": "Pick the relic of each vault your warband claims as the battle ends; a vault not yet opened is opened then. A warband that fled claims none.", "table": "relics", "most": 2 },
 			"intro": "Your warband has heard rumours of a relic housed here in the old City. As you scour the ruins for it, you learn your rivals are just a few steps behind. Seize the relic for yourself and make sure it does not fall into the hands of the enemy.",
 			"sections": [
 				{ "phase": "before", "name": "The Rumours", "text": "The underdog rolls 3 times on the Relic table and announces the results. These are the **rumours** of the Relic to be found here. The underdog has learned one of the rumours to be false, they pick one of rumours and it is removed. They label the remaining two rumours as the **1st rumour** and the **2nd rumour**.\nIf either rumour is the Legendary Blade, do not determine its properties until after the battle." },

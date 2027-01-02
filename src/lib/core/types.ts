@@ -380,12 +380,29 @@ export interface Scenario {
 	marks?: BattleMark[];
 	/** The side whose warband takes no flee test in this battle, as Street of Death's Defender, the underdog's opponent. Without it, both take it. */
 	noFleeTest?: 'underdog' | 'other';
+	/** What the warband carries off the battlefield when it ends, asked in the aftermath. Without it, nothing. */
+	spoils?: ScenarioSpoils;
 	intro: string;
 	sections: ScenarioSection[];
 	/** What its twist is rolled with: `d6`, `d3`. Missing where the game's scenarios share their twists. */
 	twistRoll?: string;
 	/** Missing where the game's scenarios share their twists. */
 	twists?: Twist[];
+}
+
+/**
+ * What a scenario leaves the warband when the battle ends, rows of one of the
+ * game's find tables, as Rumours of Relics' relics from the vaults it claims:
+ * up to `most` rows, each picked once, what they bring into the stash.
+ */
+export interface ScenarioSpoils {
+	/** The page's heading: `Relics from the vaults`. */
+	label: string;
+	/** Which rows the warband takes, as the scenario says it. */
+	note: string;
+	/** The find table, by id among the game's `explore.tables`. */
+	table: string;
+	most: number;
 }
 
 /**

@@ -14,7 +14,7 @@
 import { stateOf, type BattleState, type FighterBattleState } from './battle';
 import { carriedIds, heldUses } from './card';
 import { LEADER, activeEffects, recruitCost } from './effects';
-import { encountersOf, findsOf, hasEffect, noExploration, partyOf, type EncounterAnswer, type ExploreAnswer, type FighterFind, type Finds } from './explore';
+import { encountersOf, findsOf, hasEffect, noExploration, partyOf, tableOf, type EncounterAnswer, type ExploreAnswer, type FighterFind, type Finds } from './explore';
 import { applyHoldings, noCollecting, noSeizing, type CollectAnswer, type SeizeAnswer } from './holdings';
 import { battleRecord, startBattleEnd, type BattleEnd } from './history';
 import { neverEarns, ruleIdsOf } from './earns';
@@ -23,7 +23,7 @@ import { priceOf } from './stash';
 import { warbandCost } from './validate';
 import { standingRaised, type UnderdogState } from './underdog';
 import { profileOf, purse, withFighter, withPurse } from './warband';
-import type { Aftermath, BattleRecord, Faction, Fighter, FighterInstance, GameSystem, InjuryResolution, Warband, Wargear } from './types';
+import type { Aftermath, BattleRecord, Faction, Fighter, FighterInstance, GameSystem, InjuryResolution, Scenario, ScenarioSpoils, Warband, Wargear } from './types';
 
 /** Whether a surgeon was paid and what the roll said, for a result that needs one: none, and the fighter dies; else the roll. */
 export type SurgeonAnswer = 'none' | 'died' | 'survived';
@@ -87,6 +87,8 @@ export interface AftermathDraft extends BattleEnd {
 	seize: SeizeAnswer;
 	/** The income, what the holdings turn into, and the downtime's leeching, where the game has holdings. */
 	collect: CollectAnswer;
+	/** What the scenario leaves the warband, named after it, with the rows picked by their roll; null where it leaves nothing. */
+	spoils: { source: string; rule: ScenarioSpoils; picked: string[] } | null;
 }
 
 /** A fighter as the aftermath needs it: its name, and the keywords it carries and the ids of the rules it has, as the rules write them. */
@@ -111,7 +113,8 @@ export function startAftermath(
 	battle: BattleState | null,
 	history: BattleRecord[] = [],
 	hired: AftermathDraft['hired'] = [],
-	underdog: UnderdogState | null = null
+	underdog: UnderdogState | null = null,
+	scenario: Pick<Scenario, 'name' | 'spoils'> | null = null
 ): AftermathDraft {
 	const earns = (f: AftermathFighter) => !neverEarns(rules, f.keywordIds, f.ruleIds);
 	return {
@@ -150,7 +153,31 @@ export function startAftermath(
 		explore: noExploration(),
 		seize: noSeizing(),
 		collect: noCollecting(),
+		spoils: scenario?.spoils ? { source: scenario.name, rule: scenario.spoils, picked: [] } : null
 	};
+}
+
+/** The rows of its find table that the scenario's spoils can be picked from; none where it leaves nothing. */
+export function spoilRows(game: GameSystem, draft: AftermathDraft) {
+	const table = draft.spoils && game.aftermath?.explore ? tableOf(game.aftermath.explore, draft.spoils.rule.table) : undefined;
+	return table ? { table, rows: table.rows } : null;
+}
+
+/** The wargear ids the rows picked bring into the stash, a copy each; a row that brings none, as a Legendary Blade, adds nothing. */
+export function spoilsOf(game: GameSystem, draft: AftermathDraft): string[] {
+	const found = spoilRows(game, draft);
+	if (!found || !draft.spoils) return [];
+	return found.rows
+		.filter((r) => draft.spoils!.picked.includes(r.roll))
+		.flatMap((r) => r.gains.flatMap((g) => ('wargear' in g ? Array.from({ length: typeof g.copies === 'number' ? g.copies : 1 }, () => g.wargear) : [])));
+}
+
+/** Taps a row of the spoils in or out; none beyond the most the scenario allows. */
+export function toggleSpoil(draft: AftermathDraft, roll: string) {
+	const spoils = draft.spoils;
+	if (!spoils) return;
+	if (spoils.picked.includes(roll)) spoils.picked = spoils.picked.filter((r) => r !== roll);
+	else if (spoils.picked.length < spoils.rule.most) spoils.picked = [...spoils.picked, roll];
 }
 
 /** The answer a modifier starts with, from what the battle left the fighter with. */
@@ -470,9 +497,10 @@ export function spentOf(warband: Warband, game: GameSystem, faction: Faction, dr
 /**
  * What the battle brings in, the finds of the search party first: a counter
  * such as favour raised before the income is collected on it, the shards
- * delivered with the battle's, and the gold. A piece into the stash raises the
- * purse by its price, and one given up on the exploration roll lowers it, so
- * the gold left stays where it was.
+ * delivered with the battle's, and the gold. A piece into the stash – found
+ * by the search party or left by the scenario – raises the purse by its
+ * price, and one given up on the exploration roll lowers it, so the gold left
+ * stays where it was.
  */
 export function earnedOf(warband: Warband, game: GameSystem, faction: Faction, draft: AftermathDraft) {
 	const rules = game.aftermath!;
@@ -485,7 +513,9 @@ export function earnedOf(warband: Warband, game: GameSystem, faction: Faction, d
 		: { tally, gold: 0, lines: [] };
 	const spent = spentOf(warband, game, faction, draft);
 	const kept = found ? found.gold + found.stash.reduce((sum, id) => sum + priceOf(id, faction), 0) - spent.reduce((sum, id) => sum + priceOf(id, faction), 0) : 0;
-	return { ...earned, gold: purse(warband, game, faction) + earned.gold + kept, found };
+	const spoils = spoilsOf(game, draft);
+	const left = spoils.reduce((sum, id) => sum + priceOf(id, faction), 0);
+	return { ...earned, gold: purse(warband, game, faction) + earned.gold + kept + left, found, spoils };
 }
 
 /**
@@ -553,7 +583,7 @@ export function applyAftermath(warband: Warband, game: GameSystem, faction: Fact
 		const at = stash.indexOf(id);
 		if (at >= 0) stash.splice(at, 1);
 	}
-	stash.push(...(earned.found?.stash ?? []));
+	stash.push(...(earned.found?.stash ?? []), ...earned.spoils);
 	const rolls = exploreRolls(warband, game, faction, draft);
 	/* A roll on the injury table as answered, the battle's or an encounter's: the fighter as it comes out of it, or null where it leaves the roster. */
 	const injure = (fighter: FighterInstance, type: Fighter, roll: InjuryAt): FighterInstance | null => {
