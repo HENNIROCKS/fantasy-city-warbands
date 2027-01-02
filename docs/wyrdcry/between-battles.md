@@ -1,8 +1,8 @@
 # Between battles
 
-**Recruit and buy in the builder.** Tap the warband in the list. Add fighters
-and give them equipment, as when you first built the warband. The
-Trading Post is in the same list. Before you buy a rare piece, the app asks
+**Recruit and buy in the builder.** Tap **⋯** beside the warband,
+then **Edit**. Add fighters and give them equipment, as when you first built the
+warband. The Trading Post is in the same list. Before you buy a rare piece, the app asks
 which heroes searched for it and whether they found it.
 
 **What you had is paid.** Once your warband has fought, the builder no longer

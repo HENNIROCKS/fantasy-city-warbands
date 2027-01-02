@@ -1,8 +1,8 @@
 # Between battles
 
-**Recruit and buy in the builder.** Tap the warband in the list. Add fighters
-and give them equipment, as when you first built the warband. The builder
-keeps your Origin's limits for you.
+**Recruit and buy in the builder.** Tap **⋯** beside the warband,
+then **Edit**. Add fighters and give them equipment, as when you first built the
+warband. The builder keeps your Origin's limits for you.
 
 **The back of a fighter's card.** Tap the pencil under the card. There you can:
 

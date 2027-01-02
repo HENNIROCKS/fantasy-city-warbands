@@ -15,7 +15,8 @@ game's books – these pages say where the app helps with them.
 A game night, from start to end: [start here](black-death-city/README.md).
 
 1. [The battle](black-death-city/battle.md)
-2. [Between battles](black-death-city/between-battles.md)
+2. [The aftermath](black-death-city/aftermath.md)
+3. [Between battles](black-death-city/between-battles.md)
 
 ## Necropolis
 
@@ -28,8 +29,9 @@ Building a gathering and the start of a battle, so far: [start here](necropolis/
 
 A game night, from start to end: [start here](wyrdcry/README.md).
 
-1. [Hired swords](wyrdcry/hired-swords.md)
-2. [The battle](wyrdcry/battle.md)
-3. [The aftermath](wyrdcry/aftermath.md)
-4. [Between battles](wyrdcry/between-battles.md)
-5. [From the Warband Deck or the Builder](wyrdcry/from-the-deck.md)
+1. [The underdog](wyrdcry/underdog.md)
+2. [Hired swords](wyrdcry/hired-swords.md)
+3. [The battle](wyrdcry/battle.md)
+4. [The aftermath](wyrdcry/aftermath.md)
+5. [Between battles](wyrdcry/between-battles.md)
+6. [From the Warband Deck or the Builder](wyrdcry/from-the-deck.md)
